@@ -1,0 +1,101 @@
+"""CLI entrypoint for the AI Intelligence Hub pipeline."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from .collect import collect_all
+from .export import export_feed, write_json_atomic
+from .process import dedupe_and_score, merge_with_cache
+from .summarize import score_and_enrich
+
+
+def _load_yaml(path: Path) -> dict[str, Any]:
+    with path.open("r", encoding="utf-8") as fh:
+        return yaml.safe_load(fh) or {}
+
+
+def _load_json(path: Path, default: Any) -> Any:
+    if not path.exists():
+        return default
+    try:
+        with path.open("r", encoding="utf-8") as fh:
+            return json.load(fh)
+    except (json.JSONDecodeError, OSError):
+        return default
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Run AI Intelligence Hub pipeline")
+    parser.add_argument("--config", type=Path, default=Path("pipeline/config.yaml"))
+    parser.add_argument("--sources", type=Path, default=Path("pipeline/sources.yaml"))
+    parser.add_argument("--state-dir", type=Path, default=Path("data"))
+    parser.add_argument("--output", type=Path, default=Path("data/feed.json"))
+    parser.add_argument("--dry-run", action="store_true", help="Skip LLM calls")
+    args = parser.parse_args()
+
+    cfg = _load_yaml(args.config)
+    sources_cfg = _load_yaml(args.sources)
+    sources = sources_cfg.get("sources", [])
+
+    state_file = args.state_dir / "state.json"
+    state = _load_json(state_file, {"items": [], "page_hashes": {}})
+    cached_items = state.get("items", [])
+    prev_hashes = state.get("page_hashes", {})
+
+    raw_items, health, new_hashes = collect_all(
+        sources, cfg.get("http", {}), page_hashes=prev_hashes
+    )
+    fresh = dedupe_and_score(raw_items, cfg.get("keywords", []))
+    retention_cfg = cfg.get("retention", {})
+    all_items, new_for_llm = merge_with_cache(
+        fresh,
+        cached_items,
+        retention_days=int(retention_cfg.get("days", 30)),
+    )
+
+    llm_stats = {"requests_used": 0, "requests_cap": cfg.get("budget", {}).get("max_requests", 80), "scored": 0, "enriched": 0}
+    if not args.dry_run and new_for_llm:
+        llm_stats = score_and_enrich(
+            new_for_llm,
+            cfg.get("ai", {}),
+            cfg.get("budget", {}),
+        )
+        all_items.sort(
+            key=lambda x: (
+                x["ai_score"] if x.get("ai_score") is not None else -1,
+                x.get("score", 0),
+                x.get("published_at", ""),
+            ),
+            reverse=True,
+        )
+
+    wrote, payload = export_feed(
+        args.output,
+        all_items,
+        health,
+        min_ok_ratio=float(retention_cfg.get("min_source_ok_ratio", 0.5)),
+    )
+    write_json_atomic(
+        state_file,
+        {"items": payload["items"], "page_hashes": new_hashes},
+    )
+
+    ok_count = sum(1 for h in health if h.ok)
+    print(f"Sources: {ok_count}/{len(health)} ok")
+    for h in health:
+        if not h.ok:
+            print(f"  FAIL {h.source}: {h.error}")
+    print(f"Collected: {len(raw_items)} raw -> {len(fresh)} unique -> {len(new_for_llm)} new")
+    print(f"LLM: {llm_stats['scored']} scored, {llm_stats['enriched']} enriched ({llm_stats['requests_used']}/{llm_stats['requests_cap']} reqs)")
+    print(f"Feed: {'wrote' if wrote else 'preserved previous'} {args.output} ({len(payload['items'])} items)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
