@@ -45,6 +45,7 @@ export const FeedItemSchema = z.object({
   summary: z.string().nullable(),
   why_it_matters: z.string().nullable(),
   term: z.string().nullable(),
+  snippet: z.string().nullable().optional(),
 });
 
 export const FeedSchema = z.object({
@@ -68,4 +69,20 @@ export function formatRelativeTime(iso: string): string {
   if (diffHr < 24) return `${diffHr}h ago`;
   const diffDays = Math.floor(diffHr / 24);
   return `${diffDays}d ago`;
+}
+
+export function formatFullDate(iso: string): string {
+  const ts = Date.parse(iso);
+  if (Number.isNaN(ts)) return iso;
+  try {
+    return new Date(ts).toLocaleString(undefined, {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  } catch {
+    return iso;
+  }
 }

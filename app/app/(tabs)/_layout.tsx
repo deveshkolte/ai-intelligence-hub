@@ -1,5 +1,6 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { Tabs, useRouter } from 'expo-router';
 import { useFeed } from '@/lib/FeedContext';
 import { X } from '@/lib/theme';
@@ -30,6 +31,14 @@ function HealthDotButton() {
 }
 
 export default function TabLayout() {
+  const { feed, bookmarks, readIds } = useFeed();
+  const unreadAlerts = (feed?.items ?? []).filter(
+    (item) => item.category === 'alerts' && !readIds.has(item.id),
+  ).length;
+  const savedCount = (feed?.items ?? []).filter((item) =>
+    bookmarks.has(item.id),
+  ).length;
+
   return (
     <Tabs
       screenOptions={{
@@ -50,8 +59,9 @@ export default function TabLayout() {
           backgroundColor: X.bg,
           borderTopWidth: StyleSheet.hairlineWidth,
           borderTopColor: X.border,
-          height: 58,
+          height: 60,
           paddingTop: 6,
+          paddingBottom: 6,
         },
         tabBarActiveTintColor: X.text,
         tabBarInactiveTintColor: X.textMuted,
@@ -67,9 +77,11 @@ export default function TabLayout() {
           title: 'AI Hub',
           tabBarLabel: 'For you',
           tabBarIcon: ({ color, focused }) => (
-            <Text style={{ color, fontSize: 18, fontWeight: focused ? '900' : '400' }}>
-              ⌂
-            </Text>
+            <Ionicons
+              name={focused ? 'home' : 'home-outline'}
+              size={22}
+              color={typeof color === 'string' ? color : X.textMuted}
+            />
           ),
         }}
       />
@@ -79,9 +91,11 @@ export default function TabLayout() {
           title: 'Explore',
           tabBarLabel: 'Explore',
           tabBarIcon: ({ color, focused }) => (
-            <Text style={{ color, fontSize: 17, fontWeight: focused ? '900' : '400' }}>
-              ⌕
-            </Text>
+            <Ionicons
+              name={focused ? 'search' : 'search-outline'}
+              size={22}
+              color={typeof color === 'string' ? color : X.textMuted}
+            />
           ),
         }}
       />
@@ -90,10 +104,19 @@ export default function TabLayout() {
         options={{
           title: 'Alerts',
           tabBarLabel: 'Alerts',
+          tabBarBadge: unreadAlerts > 0 ? unreadAlerts : undefined,
+          tabBarBadgeStyle: {
+            backgroundColor: X.red,
+            color: '#FFFFFF',
+            fontSize: 10,
+            fontWeight: '700',
+          },
           tabBarIcon: ({ color, focused }) => (
-            <Text style={{ color, fontSize: 16, fontWeight: focused ? '900' : '400' }}>
-              ▲
-            </Text>
+            <Ionicons
+              name={focused ? 'warning' : 'warning-outline'}
+              size={22}
+              color={typeof color === 'string' ? color : X.textMuted}
+            />
           ),
         }}
       />
@@ -102,10 +125,19 @@ export default function TabLayout() {
         options={{
           title: 'Bookmarks',
           tabBarLabel: 'Saved',
+          tabBarBadge: savedCount > 0 ? savedCount : undefined,
+          tabBarBadgeStyle: {
+            backgroundColor: X.blue,
+            color: '#FFFFFF',
+            fontSize: 10,
+            fontWeight: '700',
+          },
           tabBarIcon: ({ color, focused }) => (
-            <Text style={{ color, fontSize: 17, fontWeight: focused ? '900' : '400' }}>
-              {focused ? '★' : '☆'}
-            </Text>
+            <Ionicons
+              name={focused ? 'bookmark' : 'bookmark-outline'}
+              size={21}
+              color={typeof color === 'string' ? color : X.textMuted}
+            />
           ),
         }}
       />

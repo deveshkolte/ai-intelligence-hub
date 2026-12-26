@@ -9,9 +9,11 @@ import {
   Text,
   View,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
 import { useLocalSearchParams } from 'expo-router';
 import { useFeed } from '@/lib/FeedContext';
-import { formatRelativeTime, isSafeHttpUrl } from '@/lib/schema';
+import { formatFullDate, isSafeHttpUrl } from '@/lib/schema';
 import { sourceColor, sourceInitials, X } from '@/lib/theme';
 import { EmptyView } from '@/components/StateBanner';
 
@@ -74,6 +76,8 @@ export default function DetailScreen() {
 
       {item.summary ? (
         <Text style={styles.body}>{item.summary}</Text>
+      ) : item.snippet ? (
+        <Text style={styles.muted}>{item.snippet}</Text>
       ) : (
         <Text style={styles.muted}>
           Unscored item — no AI summary generated yet.
@@ -81,25 +85,49 @@ export default function DetailScreen() {
       )}
 
       <Text style={styles.timestamp}>
-        {formatRelativeTime(item.published_at)} · Prefilter score {item.score}
+        {formatFullDate(item.published_at)} · Prefilter score {item.score}
       </Text>
 
       <View style={styles.actionBar}>
-        <Pressable onPress={() => toggleRead(item.id)} style={styles.actionBtn}>
+        <Pressable
+          onPress={() => {
+            void Haptics.selectionAsync();
+            toggleRead(item.id);
+          }}
+          style={styles.actionBtn}
+        >
+          <Ionicons
+            name={isRead ? 'checkmark-circle' : 'ellipse-outline'}
+            size={18}
+            color={isRead ? X.blue : X.textMuted}
+          />
           <Text style={[styles.actionText, isRead && styles.blue]}>
-            {isRead ? '✓ Read' : '○ Unread'}
+            {isRead ? 'Read' : 'Unread'}
           </Text>
         </Pressable>
-        <Pressable onPress={() => toggleBookmark(item.id)} style={styles.actionBtn}>
+        <Pressable
+          onPress={() => {
+            void Haptics.selectionAsync();
+            toggleBookmark(item.id);
+          }}
+          style={styles.actionBtn}
+        >
+          <Ionicons
+            name={isBookmarked ? 'bookmark' : 'bookmark-outline'}
+            size={18}
+            color={isBookmarked ? X.blue : X.textMuted}
+          />
           <Text style={[styles.actionText, isBookmarked && styles.blue]}>
-            {isBookmarked ? '★ Saved' : '☆ Save'}
+            {isBookmarked ? 'Saved' : 'Save'}
           </Text>
         </Pressable>
         <Pressable onPress={handleShare} style={styles.actionBtn}>
-          <Text style={styles.actionText}>↥ Share</Text>
+          <Ionicons name="share-outline" size={18} color={X.textMuted} />
+          <Text style={styles.actionText}>Share</Text>
         </Pressable>
         <Pressable onPress={() => openSafeUrl(item.url)} style={styles.actionBtn}>
-          <Text style={[styles.actionText, styles.blue]}>↗ Open</Text>
+          <Ionicons name="open-outline" size={18} color={X.blue} />
+          <Text style={[styles.actionText, styles.blue]}>Open</Text>
         </Pressable>
       </View>
 
@@ -188,6 +216,9 @@ const styles = StyleSheet.create({
     borderColor: X.border,
   },
   actionBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
     paddingHorizontal: 6,
     paddingVertical: 4,
   },

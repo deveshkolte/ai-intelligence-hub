@@ -8,6 +8,8 @@ import {
   Text,
   View,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
 import { FeedItem, formatRelativeTime, isSafeHttpUrl } from '@/lib/schema';
 import { useFeed } from '@/lib/FeedContext';
@@ -48,10 +50,21 @@ export function ItemCard({ item }: { item: FeedItem }) {
   const isRead = readIds.has(item.id);
   const avatarBg = sourceColor(item.source);
   const catAccent = CATEGORY_ACCENT[item.category] ?? X.textMuted;
+  const preview = item.summary ?? item.snippet ?? null;
 
   const handleOpen = () => {
     markRead(item.id);
     router.push({ pathname: '/detail', params: { id: item.id } });
+  };
+
+  const handleToggleRead = () => {
+    void Haptics.selectionAsync();
+    toggleRead(item.id);
+  };
+
+  const handleToggleBookmark = () => {
+    void Haptics.selectionAsync();
+    toggleBookmark(item.id);
   };
 
   const handleShare = async () => {
@@ -98,16 +111,29 @@ export function ItemCard({ item }: { item: FeedItem }) {
           {item.title}
         </Text>
 
-        {item.summary ? (
-          <Text style={styles.summary} numberOfLines={3}>
-            {item.summary}
+        {preview ? (
+          <Text
+            style={[styles.summary, !item.summary && styles.snippetText]}
+            numberOfLines={3}
+          >
+            {preview}
           </Text>
         ) : null}
 
         <View style={styles.metaStrip}>
           {item.ai_score !== null ? (
-            <View style={styles.scorePill}>
-              <Text style={styles.scorePillText}>
+            <View
+              style={[
+                styles.scorePill,
+                item.ai_score < 5 && styles.scorePillLow,
+              ]}
+            >
+              <Text
+                style={[
+                  styles.scorePillText,
+                  item.ai_score < 5 && styles.scorePillTextLow,
+                ]}
+              >
                 AI {item.ai_score.toFixed(1)}/10
               </Text>
             </View>
@@ -125,15 +151,17 @@ export function ItemCard({ item }: { item: FeedItem }) {
           <Pressable
             onPress={(e) => {
               e.stopPropagation();
-              toggleRead(item.id);
+              handleToggleRead();
             }}
             hitSlop={10}
             style={styles.actionBtn}
             accessibilityLabel={isRead ? 'Mark unread' : 'Mark read'}
           >
-            <Text style={[styles.actionIcon, isRead && styles.actionActiveBlue]}>
-              {isRead ? '✓' : '○'}
-            </Text>
+            <Ionicons
+              name={isRead ? 'checkmark-circle' : 'ellipse-outline'}
+              size={16}
+              color={isRead ? X.blue : X.textMuted}
+            />
             <Text style={[styles.actionLabel, isRead && styles.actionActiveBlue]}>
               {isRead ? 'Read' : 'Unread'}
             </Text>
@@ -142,20 +170,17 @@ export function ItemCard({ item }: { item: FeedItem }) {
           <Pressable
             onPress={(e) => {
               e.stopPropagation();
-              toggleBookmark(item.id);
+              handleToggleBookmark();
             }}
             hitSlop={10}
             style={styles.actionBtn}
             accessibilityLabel={isBookmarked ? 'Remove bookmark' : 'Save bookmark'}
           >
-            <Text
-              style={[
-                styles.actionIcon,
-                isBookmarked && styles.actionActiveBlue,
-              ]}
-            >
-              {isBookmarked ? '★' : '☆'}
-            </Text>
+            <Ionicons
+              name={isBookmarked ? 'bookmark' : 'bookmark-outline'}
+              size={16}
+              color={isBookmarked ? X.blue : X.textMuted}
+            />
             <Text
               style={[
                 styles.actionLabel,
@@ -175,7 +200,7 @@ export function ItemCard({ item }: { item: FeedItem }) {
             style={styles.actionBtn}
             accessibilityLabel="Share story"
           >
-            <Text style={styles.actionIcon}>↥</Text>
+            <Ionicons name="share-outline" size={16} color={X.textMuted} />
             <Text style={styles.actionLabel}>Share</Text>
           </Pressable>
 
@@ -188,7 +213,7 @@ export function ItemCard({ item }: { item: FeedItem }) {
             style={styles.actionBtn}
             accessibilityLabel="Open original article"
           >
-            <Text style={styles.actionIcon}>↗</Text>
+            <Ionicons name="open-outline" size={16} color={X.textMuted} />
             <Text style={styles.actionLabel}>Open</Text>
           </Pressable>
         </View>
@@ -279,6 +304,9 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     marginBottom: 6,
   },
+  snippetText: {
+    color: X.textMuted,
+  },
   metaStrip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -291,10 +319,16 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
     borderRadius: 999,
   },
+  scorePillLow: {
+    backgroundColor: 'rgba(113, 118, 123, 0.18)',
+  },
   scorePillText: {
     color: X.green,
     fontSize: 11,
     fontWeight: '700',
+  },
+  scorePillTextLow: {
+    color: X.textMuted,
   },
   prefilterText: {
     color: X.textMuted,
@@ -316,11 +350,7 @@ const styles = StyleSheet.create({
   actionBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-  },
-  actionIcon: {
-    color: X.textMuted,
-    fontSize: 14,
+    gap: 5,
   },
   actionLabel: {
     color: X.textMuted,

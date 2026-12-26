@@ -1,8 +1,9 @@
-import React, { useMemo } from 'react';
-import { RefreshControl, StyleSheet, Text, View } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
+import * as Haptics from 'expo-haptics';
 import { useFeed } from '@/lib/FeedContext';
-import { formatRelativeTime } from '@/lib/schema';
+import { FeedItem, formatRelativeTime } from '@/lib/schema';
 import { X } from '@/lib/theme';
 import { ItemCard } from '@/components/ItemCard';
 import {
@@ -12,10 +13,34 @@ import {
   OfflineBanner,
 } from '@/components/StateBanner';
 
-export default function BriefScreen() {
-  const { feed, loading, refreshing, offline, error, refresh } = useFeed();
+function pickDiverseBrief(items: FeedItem[], hideRead: boolean, readIds: Set<string>): FeedItem[] {
+  const qualified = items.filter((item) => {
+    if (hideRead && readIds.has(item.id)) return false;
+    if (item.ai_score !== null && item.ai_score < 5) return false;
+    return true;
+  });
 
-  const topItems = useMemo(() => (feed?.items ?? []).slice(0, 10), [feed]);
+  const picked: FeedItem[] = [];
+  const counts: Record<string, number> = {};
+  for (const item of qualified) {
+    if (picked.length >= 10) break;
+    const c = counts[item.source] ?? 0;
+    if (c < 2) {
+      picked.push(item);
+      counts[item.source] = c + 1;
+    }
+  }
+  return picked;
+}
+
+export default function BriefScreen() {
+  const { feed, loading, refreshing, offline, error, readIds, refresh } = useFeed();
+  const [hideRead, setHideRead] = useState(false);
+
+  const topItems = useMemo(
+    () => pickDiverseBrief(feed?.items ?? [], hideRead, readIds),
+    [feed, hideRead, readIds],
+  );
 
   if (loading && !feed) return <LoadingView />;
   if (!feed && error) return <ErrorView message={error} onRetry={refresh} />;
@@ -27,12 +52,23 @@ export default function BriefScreen() {
       {offline ? <OfflineBanner lastUpdated={lastUpdated} error={error} /> : null}
       <View style={styles.topStrip}>
         <View style={styles.activeTab}>
-          <Text style={styles.activeTabText}>Daily Brief · Top 10</Text>
+          <Text style={styles.activeTabText}>Daily Brief · {topItems.length}</Text>
           <View style={styles.tabIndicator} />
         </View>
-        <Text style={styles.updated}>
-          {lastUpdated ? `Updated ${lastUpdated}` : 'never'}
-        </Text>
+        <View style={styles.rightStrip}>
+          <Pressable
+            onPress={() => {
+              void Haptics.selectionAsync();
+              setHideRead((v) => !v);
+            }}
+            style={[styles.togglePill, hideRead && styles.togglePillActive]}
+          >
+            <Text style={[styles.toggleText, hideRead && styles.toggleTextActive]}>
+              {hideRead ? 'Unread only' : 'Hide read'}
+            </Text>
+          </Pressable>
+          <Text style={styles.updated}>{lastUpdated ?? ''}</Text>
+        </View>
       </View>
 
       <FlashList
@@ -48,8 +84,12 @@ export default function BriefScreen() {
         }
         ListEmptyComponent={
           <EmptyView
-            title="No briefing items yet"
-            subtitle="Pull down to refresh once feed.json is published."
+            title={hideRead ? 'All caught up' : 'No briefing items yet'}
+            subtitle={
+              hideRead
+                ? 'Toggle "Unread only" off to see stories you already read.'
+                : 'Pull down to refresh once feed.json is published.'
+            }
           />
         }
         contentContainerStyle={styles.listContent}
@@ -87,6 +127,31 @@ const styles = StyleSheet.create({
     height: 3,
     borderRadius: 2,
     backgroundColor: X.blue,
+  },
+  rightStrip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  togglePill: {
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 999,
+    backgroundColor: X.surface,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: X.border,
+  },
+  togglePillActive: {
+    backgroundColor: X.blue,
+    borderColor: X.blue,
+  },
+  toggleText: {
+    color: X.textMuted,
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  toggleTextActive: {
+    color: '#FFFFFF',
   },
   updated: {
     color: X.textMuted,

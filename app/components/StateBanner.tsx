@@ -1,12 +1,30 @@
 import React from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { X } from '@/lib/theme';
+
+function SkeletonRow() {
+  return (
+    <View style={styles.skRow}>
+      <View style={styles.skAvatar} />
+      <View style={styles.skBody}>
+        <View style={[styles.skLine, { width: '55%' }]} />
+        <View style={[styles.skLine, { width: '92%', height: 14 }]} />
+        <View style={[styles.skLine, { width: '78%', height: 14 }]} />
+        <View style={[styles.skLine, { width: '40%', height: 10, marginTop: 4 }]} />
+      </View>
+    </View>
+  );
+}
 
 export function LoadingView() {
   return (
-    <View style={styles.center}>
-      <ActivityIndicator size="large" color={X.blue} />
-      <Text style={styles.label}>Loading feed…</Text>
+    <View style={styles.skContainer}>
+      <SkeletonRow />
+      <SkeletonRow />
+      <SkeletonRow />
+      <SkeletonRow />
+      <SkeletonRow />
+      <SkeletonRow />
     </View>
   );
 }
@@ -62,6 +80,33 @@ export function OfflineBanner({
 }
 
 const styles = StyleSheet.create({
+  skContainer: {
+    flex: 1,
+    backgroundColor: X.bg,
+  },
+  skRow: {
+    flexDirection: 'row',
+    paddingHorizontal: 14,
+    paddingVertical: 14,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: X.border,
+    gap: 11,
+  },
+  skAvatar: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: X.surface,
+  },
+  skBody: {
+    flex: 1,
+    gap: 8,
+  },
+  skLine: {
+    height: 11,
+    borderRadius: 6,
+    backgroundColor: X.surface,
+  },
   center: {
     flex: 1,
     alignItems: 'center',
