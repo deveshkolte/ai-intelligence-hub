@@ -1,4 +1,5 @@
-# Every URL here must be verified HTTP 200 before enabling.
+# Every URL here was verified HTTP 200 before enabling.
+# Rejected: blogs.microsoft.com/ai/feed/ (410), www.anthropic.com/rss.xml (404)
 # Allowed categories: models, research, agents, tools, open-source, business, people, alerts
 # Weight range: 1 (low) to 5 (high signal).
 
@@ -9,6 +10,7 @@ sources:
     url: "https://openai.com/news/rss.xml"
     category: models
     weight: 5
+    max_items: 10
     enabled: true
 
   - id: google-deepmind
@@ -17,6 +19,7 @@ sources:
     url: "https://deepmind.google/blog/rss.xml"
     category: research
     weight: 5
+    max_items: 10
     enabled: true
 
   - id: google-research
@@ -25,6 +28,61 @@ sources:
     url: "https://research.google/blog/rss/"
     category: research
     weight: 4
+    max_items: 10
+    enabled: true
+
+  - id: nvidia-dev-blog
+    name: NVIDIA Developer Blog
+    type: rss
+    url: "https://developer.nvidia.com/blog/feed/"
+    category: tools
+    weight: 4
+    max_items: 10
+    enabled: true
+
+  - id: meta-ml-blog
+    name: Meta Engineering (ML)
+    type: rss
+    url: "https://engineering.fb.com/category/ml-applications/feed/"
+    category: research
+    weight: 4
+    max_items: 10
+    enabled: true
+
+  - id: anthropic-sdk-releases
+    name: Anthropic SDK Releases
+    type: rss
+    url: "https://github.com/anthropics/anthropic-sdk-python/releases.atom"
+    category: tools
+    weight: 5
+    max_items: 5
+    enabled: true
+
+  - id: mistral-releases
+    name: Mistral Inference Releases
+    type: rss
+    url: "https://github.com/mistralai/mistral-inference/releases.atom"
+    category: open-source
+    weight: 4
+    max_items: 5
+    enabled: true
+
+  - id: deepseek-releases
+    name: DeepSeek-V3 Releases
+    type: rss
+    url: "https://github.com/deepseek-ai/DeepSeek-V3/releases.atom"
+    category: open-source
+    weight: 5
+    max_items: 5
+    enabled: true
+
+  - id: qwen3-releases
+    name: Qwen3 Releases
+    type: rss
+    url: "https://github.com/QwenLM/Qwen3/releases.atom"
+    category: open-source
+    weight: 5
+    max_items: 5
     enabled: true
 
   - id: simon-willison
@@ -33,6 +91,7 @@ sources:
     url: "https://simonwillison.net/atom/everything/"
     category: tools
     weight: 4
+    max_items: 10
     enabled: true
 
   - id: huggingface-blog
@@ -41,6 +100,52 @@ sources:
     url: "https://huggingface.co/blog/feed.xml"
     category: open-source
     weight: 4
+    max_items: 10
+    enabled: true
+
+  - id: lilian-weng
+    name: Lilian Weng
+    type: rss
+    url: "https://lilianweng.github.io/index.xml"
+    category: research
+    weight: 5
+    max_items: 5
+    enabled: true
+
+  - id: interconnects
+    name: Interconnects
+    type: rss
+    url: "https://www.interconnects.ai/feed"
+    category: models
+    weight: 4
+    max_items: 8
+    enabled: true
+
+  - id: sebastian-raschka
+    name: Ahead of AI (Raschka)
+    type: rss
+    url: "https://magazine.sebastianraschka.com/feed"
+    category: research
+    weight: 4
+    max_items: 8
+    enabled: true
+
+  - id: yt-two-minute-papers
+    name: YouTube — Two Minute Papers
+    type: rss
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nvctg"
+    category: research
+    weight: 3
+    max_items: 5
+    enabled: true
+
+  - id: yt-karpathy
+    name: YouTube — Andrej Karpathy
+    type: rss
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCXUPKJO5MZQN11PqgIvyuvQ"
+    category: people
+    weight: 5
+    max_items: 5
     enabled: true
 
   - id: hf-daily-papers
@@ -49,7 +154,29 @@ sources:
     url: "https://huggingface.co/api/daily_papers"
     category: research
     weight: 4
-    max_items: 15
+    max_items: 12
+    enabled: true
+
+  - id: hf-trending-models
+    name: Hugging Face Trending Models
+    type: hf_trending_models
+    url: "https://huggingface.co/api/models"
+    category: open-source
+    weight: 3
+    max_items: 10
+    enabled: true
+
+  - id: arxiv-ai
+    name: arXiv (cs.AI / cs.CL / cs.LG)
+    type: arxiv
+    url: "https://export.arxiv.org/api/query"
+    category: research
+    weight: 4
+    categories: ["cs.AI", "cs.CL", "cs.LG"]
+    keywords: ["llm", "agent", "reasoning", "transformer", "multimodal", "rlhf", "diffusion", "benchmark", "inference"]
+    per_category: 8
+    max_items: 12
+    delay_sec: 3.0
     enabled: true
 
   - id: hackernews-ai
@@ -59,7 +186,8 @@ sources:
     category: tools
     weight: 3
     queries: ["LLM", "AI agent", "OpenAI", "Anthropic", "DeepSeek"]
-    max_items: 20
+    min_points: 30
+    max_items: 15
     enabled: true
 
   - id: groq-deprecations

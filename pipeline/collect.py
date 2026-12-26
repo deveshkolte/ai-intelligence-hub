@@ -193,6 +193,105 @@ def _collect_hf_daily_papers(
     return items
 
 
+def _collect_hf_trending_models(
+    session: requests.Session,
+    src: dict[str, Any],
+    http_cfg: dict[str, Any],
+) -> list[RawItem]:
+    limit = int(src.get("max_items", 10))
+    resp = _http_get(
+        session,
+        src["url"],
+        params={"sort": "trendingScore", "direction": "-1", "limit": limit},
+        timeout_sec=http_cfg["timeout_sec"],
+        max_retries=http_cfg["max_retries"],
+        backoff_sec=http_cfg["backoff_sec"],
+    )
+    data = resp.json()
+    items: list[RawItem] = []
+    for row in data[:limit]:
+        model_id = row.get("id") or row.get("modelId")
+        if not model_id:
+            continue
+        url = f"https://huggingface.co/{model_id}"
+        downloads = row.get("downloads", 0)
+        likes = row.get("likes", 0)
+        pipeline_tag = row.get("pipeline_tag") or "model"
+        ts = parse_timestamp(row.get("lastModified") or row.get("createdAt"))
+        items.append(
+            RawItem(
+                title=f"Trending model: {model_id}",
+                url=url,
+                source=src["name"],
+                source_id=src["id"],
+                category=src["category"],
+                weight=int(src.get("weight", 3)),
+                published_at=ts,
+                snippet=f"Task: {pipeline_tag}. Likes: {likes}, downloads: {downloads}.",
+            )
+        )
+    return items
+
+
+def _collect_arxiv(
+    session: requests.Session,
+    src: dict[str, Any],
+    http_cfg: dict[str, Any],
+) -> list[RawItem]:
+    categories = src.get("categories") or ["cs.AI", "cs.CL", "cs.LG"]
+    keywords = [k.lower() for k in (src.get("keywords") or [])]
+    per_cat = int(src.get("per_category", 10))
+    max_items = int(src.get("max_items", 15))
+    delay_sec = float(src.get("delay_sec", 3.0))
+    items: list[RawItem] = []
+    seen_urls: set[str] = set()
+
+    for idx, cat in enumerate(categories):
+        if idx > 0 and delay_sec > 0:
+            time.sleep(delay_sec)
+        resp = _http_get(
+            session,
+            src["url"],
+            params={
+                "search_query": f"cat:{cat}",
+                "sortBy": "submittedDate",
+                "sortOrder": "descending",
+                "max_results": per_cat,
+            },
+            timeout_sec=http_cfg["timeout_sec"],
+            max_retries=http_cfg["max_retries"],
+            backoff_sec=http_cfg["backoff_sec"],
+        )
+        parsed = feedparser.parse(resp.content)
+        for entry in parsed.entries:
+            link = entry.get("link", "")
+            if not is_safe_http_url(link) or link in seen_urls:
+                continue
+            title = strip_html(entry.get("title", ""))
+            summary = strip_html(entry.get("summary", ""))[:500]
+            if not title:
+                continue
+            if keywords:
+                haystack = f"{title} {summary}".lower()
+                if not any(kw in haystack for kw in keywords):
+                    continue
+            seen_urls.add(link)
+            ts = parse_timestamp(entry.get("published") or entry.get("updated"))
+            items.append(
+                RawItem(
+                    title=title,
+                    url=link,
+                    source=src["name"],
+                    source_id=src["id"],
+                    category=src["category"],
+                    weight=int(src.get("weight", 4)),
+                    published_at=ts,
+                    snippet=summary,
+                )
+            )
+    return items[:max_items]
+
+
 def _collect_hackernews(
     session: requests.Session,
     src: dict[str, Any],
@@ -200,14 +299,22 @@ def _collect_hackernews(
 ) -> list[RawItem]:
     queries = src.get("queries") or ["LLM"]
     max_items = int(src.get("max_items", 20))
+    min_points = int(src.get("min_points", 0))
     per_query = max(5, max_items // max(1, len(queries)))
     items: list[RawItem] = []
     seen_ids: set[str] = set()
     for query in queries:
+        params: dict[str, Any] = {
+            "query": query,
+            "tags": "story",
+            "hitsPerPage": per_query,
+        }
+        if min_points > 0:
+            params["numericFilters"] = f"points>={min_points}"
         resp = _http_get(
             session,
             src["url"],
-            params={"query": query, "tags": "story", "hitsPerPage": per_query},
+            params=params,
             timeout_sec=http_cfg["timeout_sec"],
             max_retries=http_cfg["max_retries"],
             backoff_sec=http_cfg["backoff_sec"],
@@ -304,6 +411,10 @@ def collect_all(
                 all_items.extend(_collect_rss(session, src, http_cfg))
             elif src_type == "hf_daily_papers":
                 all_items.extend(_collect_hf_daily_papers(session, src, http_cfg))
+            elif src_type == "hf_trending_models":
+                all_items.extend(_collect_hf_trending_models(session, src, http_cfg))
+            elif src_type == "arxiv":
+                all_items.extend(_collect_arxiv(session, src, http_cfg))
             elif src_type == "hackernews":
                 all_items.extend(_collect_hackernews(session, src, http_cfg))
             elif src_type == "deprecation_page":
