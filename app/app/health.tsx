@@ -2,6 +2,7 @@ import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFeed } from '@/lib/FeedContext';
 import { formatRelativeTime } from '@/lib/schema';
+import { X } from '@/lib/theme';
 import { EmptyView, LoadingView } from '@/components/StateBanner';
 
 export default function HealthScreen() {
@@ -21,9 +22,9 @@ export default function HealthScreen() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <View style={styles.summaryCard}>
+      <View style={styles.summary}>
         <Text style={styles.summaryTitle}>
-          {okCount} / {feed.health.length} sources healthy
+          {okCount} / {feed.health.length} sources online
         </Text>
         <Text style={styles.summarySub}>
           Schema v{feed.schema} · {feed.items.length} items · updated{' '}
@@ -37,8 +38,14 @@ export default function HealthScreen() {
       {feed.health.map((entry) => (
         <View key={entry.source} style={styles.row}>
           <View style={styles.rowTop}>
+            <View
+              style={[
+                styles.dot,
+                { backgroundColor: entry.ok ? X.green : X.red },
+              ]}
+            />
             <Text style={styles.sourceName}>{entry.source}</Text>
-            <Text style={[styles.status, entry.ok ? styles.ok : styles.fail]}>
+            <Text style={[styles.status, { color: entry.ok ? X.green : X.red }]}>
               {entry.ok ? 'OK' : 'FAIL'}
             </Text>
           </View>
@@ -50,37 +57,31 @@ export default function HealthScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#030712' },
-  content: { padding: 14, gap: 8, paddingBottom: 40 },
-  summaryCard: {
-    backgroundColor: '#111827',
-    borderRadius: 12,
-    padding: 14,
-    borderWidth: 1,
-    borderColor: '#1F2937',
+  container: { flex: 1, backgroundColor: X.bg },
+  content: { paddingBottom: 40 },
+  summary: {
+    padding: 16,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: X.border,
     gap: 4,
-    marginBottom: 4,
   },
-  summaryTitle: { color: '#F9FAFB', fontSize: 17, fontWeight: '700' },
-  summarySub: { color: '#9CA3AF', fontSize: 13 },
-  warn: { color: '#FBBF24', fontSize: 12, marginTop: 4 },
+  summaryTitle: { color: X.text, fontSize: 19, fontWeight: '800' },
+  summarySub: { color: X.textMuted, fontSize: 13 },
+  warn: { color: X.amber, fontSize: 12, marginTop: 4 },
   row: {
-    backgroundColor: '#111827',
-    borderRadius: 10,
-    padding: 12,
-    borderWidth: 1,
-    borderColor: '#1F2937',
+    paddingHorizontal: 16,
+    paddingVertical: 13,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: X.border,
     gap: 4,
   },
   rowTop: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    gap: 8,
+    gap: 10,
   },
-  sourceName: { color: '#F3F4F6', fontSize: 14, fontWeight: '600', flexShrink: 1 },
-  status: { fontSize: 12, fontWeight: '700' },
-  ok: { color: '#34D399' },
-  fail: { color: '#F87171' },
-  errorText: { color: '#FCA5A5', fontSize: 12 },
+  dot: { width: 8, height: 8, borderRadius: 4 },
+  sourceName: { color: X.text, fontSize: 15, fontWeight: '600', flex: 1 },
+  status: { fontSize: 12, fontWeight: '800' },
+  errorText: { color: '#FCA5A5', fontSize: 12, paddingLeft: 18 },
 });

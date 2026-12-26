@@ -3,6 +3,7 @@ import { RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { useFeed } from '@/lib/FeedContext';
 import { formatRelativeTime } from '@/lib/schema';
+import { X } from '@/lib/theme';
 import { ItemCard } from '@/components/ItemCard';
 import {
   EmptyView,
@@ -24,11 +25,16 @@ export default function BriefScreen() {
   return (
     <View style={styles.container}>
       {offline ? <OfflineBanner lastUpdated={lastUpdated} error={error} /> : null}
-      <View style={styles.headerMeta}>
-        <Text style={styles.metaText}>
-          Top 10 · {lastUpdated ? `updated ${lastUpdated}` : 'never'}
+      <View style={styles.topStrip}>
+        <View style={styles.activeTab}>
+          <Text style={styles.activeTabText}>Daily Brief · Top 10</Text>
+          <View style={styles.tabIndicator} />
+        </View>
+        <Text style={styles.updated}>
+          {lastUpdated ? `Updated ${lastUpdated}` : 'never'}
         </Text>
       </View>
+
       <FlashList
         data={topItems}
         keyExtractor={(item) => item.id}
@@ -37,7 +43,7 @@ export default function BriefScreen() {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={refresh}
-            tintColor="#60A5FA"
+            tintColor={X.blue}
           />
         }
         ListEmptyComponent={
@@ -53,8 +59,38 @@ export default function BriefScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#030712' },
-  headerMeta: { paddingHorizontal: 14, paddingTop: 10, paddingBottom: 4 },
-  metaText: { color: '#9CA3AF', fontSize: 12 },
+  container: { flex: 1, backgroundColor: X.bg },
+  topStrip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 14,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: X.border,
+    backgroundColor: X.bg,
+  },
+  activeTab: {
+    paddingTop: 11,
+    paddingBottom: 10,
+    position: 'relative',
+  },
+  activeTabText: {
+    color: X.text,
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  tabIndicator: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 3,
+    borderRadius: 2,
+    backgroundColor: X.blue,
+  },
+  updated: {
+    color: X.textMuted,
+    fontSize: 12,
+  },
   listContent: { paddingBottom: 24 },
 });

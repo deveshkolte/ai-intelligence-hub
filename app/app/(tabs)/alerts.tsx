@@ -3,6 +3,7 @@ import { RefreshControl, StyleSheet, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { useFeed } from '@/lib/FeedContext';
 import { formatRelativeTime } from '@/lib/schema';
+import { X } from '@/lib/theme';
 import { ItemCard } from '@/components/ItemCard';
 import {
   EmptyView,
@@ -35,13 +36,13 @@ export default function AlertsScreen() {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={refresh}
-            tintColor="#60A5FA"
+            tintColor={X.blue}
           />
         }
         ListEmptyComponent={
           <EmptyView
-            title="No active alerts"
-            subtitle="Model deprecations, shutdowns, and pricing changes appear here."
+            title="All clear"
+            subtitle="Deprecations, API shutdowns, and pricing changes appear here."
           />
         }
         contentContainerStyle={styles.listContent}
@@ -51,6 +52,6 @@ export default function AlertsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#030712' },
-  listContent: { paddingTop: 8, paddingBottom: 24 },
+  container: { flex: 1, backgroundColor: X.bg },
+  listContent: { paddingBottom: 24 },
 });

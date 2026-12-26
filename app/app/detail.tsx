@@ -4,6 +4,7 @@ import {
   Linking,
   Pressable,
   ScrollView,
+  Share,
   StyleSheet,
   Text,
   View,
@@ -11,6 +12,7 @@ import {
 import { useLocalSearchParams } from 'expo-router';
 import { useFeed } from '@/lib/FeedContext';
 import { formatRelativeTime, isSafeHttpUrl } from '@/lib/schema';
+import { sourceColor, sourceInitials, X } from '@/lib/theme';
 import { EmptyView } from '@/components/StateBanner';
 
 async function openSafeUrl(url: string) {
@@ -34,8 +36,8 @@ export default function DetailScreen() {
   if (!item) {
     return (
       <EmptyView
-        title="Story not found"
-        subtitle="It may have rotated out of the 30-day cache."
+        title="Post not found"
+        subtitle="It may have rotated out of the 30-day feed cache."
       />
     );
   }
@@ -43,73 +45,83 @@ export default function DetailScreen() {
   const isBookmarked = bookmarks.has(item.id);
   const isRead = readIds.has(item.id);
 
+  const handleShare = async () => {
+    try {
+      await Share.share({ message: `${item.title}\n${item.url}` });
+    } catch {
+      // Dismissed.
+    }
+  };
+
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Text style={styles.category}>{item.category.toUpperCase()}</Text>
+      <View style={styles.authorRow}>
+        <View style={[styles.avatar, { backgroundColor: sourceColor(item.source) }]}>
+          <Text style={styles.avatarText}>{sourceInitials(item.source)}</Text>
+        </View>
+        <View style={styles.authorMeta}>
+          <Text style={styles.source}>{item.source}</Text>
+          <Text style={styles.handle}>@{item.category}</Text>
+        </View>
+        {item.ai_score !== null ? (
+          <View style={styles.scorePill}>
+            <Text style={styles.scorePillText}>AI {item.ai_score.toFixed(1)}</Text>
+          </View>
+        ) : null}
+      </View>
+
       <Text style={styles.title}>{item.title}</Text>
-      <Text style={styles.meta}>
-        {item.source} · {formatRelativeTime(item.published_at)} · prefilter {item.score}
-        {item.ai_score !== null ? ` · AI ${item.ai_score.toFixed(1)}/10` : ''}
+
+      {item.summary ? (
+        <Text style={styles.body}>{item.summary}</Text>
+      ) : (
+        <Text style={styles.muted}>
+          Unscored item — no AI summary generated yet.
+        </Text>
+      )}
+
+      <Text style={styles.timestamp}>
+        {formatRelativeTime(item.published_at)} · Prefilter score {item.score}
       </Text>
 
-      <View style={styles.actions}>
-        <Pressable
-          onPress={() => openSafeUrl(item.url)}
-          style={[styles.btn, styles.btnPrimary]}
-        >
-          <Text style={styles.btnText}>Open Article ↗</Text>
+      <View style={styles.actionBar}>
+        <Pressable onPress={() => toggleRead(item.id)} style={styles.actionBtn}>
+          <Text style={[styles.actionText, isRead && styles.blue]}>
+            {isRead ? '✓ Read' : '○ Unread'}
+          </Text>
         </Pressable>
-        <Pressable
-          onPress={() => toggleBookmark(item.id)}
-          style={styles.btn}
-        >
-          <Text style={styles.btnText}>{isBookmarked ? '★ Saved' : '☆ Save'}</Text>
+        <Pressable onPress={() => toggleBookmark(item.id)} style={styles.actionBtn}>
+          <Text style={[styles.actionText, isBookmarked && styles.blue]}>
+            {isBookmarked ? '★ Saved' : '☆ Save'}
+          </Text>
         </Pressable>
-        <Pressable
-          onPress={() => toggleRead(item.id)}
-          style={styles.btn}
-        >
-          <Text style={styles.btnText}>{isRead ? 'Mark Unread' : 'Mark Read'}</Text>
+        <Pressable onPress={handleShare} style={styles.actionBtn}>
+          <Text style={styles.actionText}>↥ Share</Text>
+        </Pressable>
+        <Pressable onPress={() => openSafeUrl(item.url)} style={styles.actionBtn}>
+          <Text style={[styles.actionText, styles.blue]}>↗ Open</Text>
         </Pressable>
       </View>
 
-      {item.summary ? (
-        <View style={styles.card}>
-          <Text style={styles.sectionLabel}>Summary</Text>
-          <Text style={styles.body}>{item.summary}</Text>
-        </View>
-      ) : (
-        <View style={styles.card}>
-          <Text style={styles.sectionLabel}>Summary</Text>
-          <Text style={styles.muted}>
-            No AI summary generated for this item yet (appears in All as unscored).
-          </Text>
-        </View>
-      )}
-
       {item.why_it_matters ? (
-        <View style={styles.card}>
-          <Text style={styles.sectionLabel}>Why it matters</Text>
-          <Text style={styles.body}>{item.why_it_matters}</Text>
+        <View style={styles.threadCard}>
+          <Text style={styles.threadLabel}>WHY IT MATTERS</Text>
+          <Text style={styles.threadText}>{item.why_it_matters}</Text>
         </View>
       ) : null}
 
       {item.term ? (
-        <View style={styles.card}>
-          <Text style={styles.sectionLabel}>Key Term</Text>
-          <Text style={styles.body}>{item.term}</Text>
+        <View style={styles.threadCard}>
+          <Text style={styles.threadLabel}>KEY TERM</Text>
+          <Text style={styles.threadText}>{item.term}</Text>
         </View>
       ) : null}
 
       {item.other_links.length > 0 ? (
-        <View style={styles.card}>
-          <Text style={styles.sectionLabel}>Other Links</Text>
+        <View style={styles.threadCard}>
+          <Text style={styles.threadLabel}>RELATED LINKS</Text>
           {item.other_links.map((link) => (
-            <Pressable
-              key={link}
-              onPress={() => openSafeUrl(link)}
-              style={styles.linkRow}
-            >
+            <Pressable key={link} onPress={() => openSafeUrl(link)}>
               <Text style={styles.linkText} numberOfLines={2}>
                 {link}
               </Text>
@@ -122,75 +134,94 @@ export default function DetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#030712' },
-  content: { padding: 16, gap: 12, paddingBottom: 40 },
-  category: {
-    color: '#60A5FA',
-    fontSize: 12,
-    fontWeight: '700',
-    letterSpacing: 0.8,
-  },
-  title: {
-    color: '#F9FAFB',
-    fontSize: 22,
-    fontWeight: '700',
-    lineHeight: 29,
-  },
-  meta: {
-    color: '#9CA3AF',
-    fontSize: 13,
-  },
-  actions: {
+  container: { flex: 1, backgroundColor: X.bg },
+  content: { padding: 16, gap: 14, paddingBottom: 40 },
+  authorRow: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-    marginVertical: 4,
+    alignItems: 'center',
+    gap: 12,
   },
-  btn: {
-    backgroundColor: '#1F2937',
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 8,
+  avatar: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  btnPrimary: {
-    backgroundColor: '#2563EB',
+  avatarText: { color: '#FFFFFF', fontSize: 15, fontWeight: '800' },
+  authorMeta: { flex: 1 },
+  source: { color: X.text, fontSize: 16, fontWeight: '700' },
+  handle: { color: X.textMuted, fontSize: 14 },
+  scorePill: {
+    backgroundColor: 'rgba(0, 186, 124, 0.14)',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 999,
   },
-  btnText: {
-    color: '#F9FAFB',
-    fontSize: 13,
-    fontWeight: '600',
-  },
-  card: {
-    backgroundColor: '#111827',
-    borderRadius: 12,
-    padding: 14,
-    borderWidth: 1,
-    borderColor: '#1F2937',
-    gap: 6,
-  },
-  sectionLabel: {
-    color: '#9CA3AF',
-    fontSize: 11,
+  scorePillText: { color: X.green, fontSize: 12, fontWeight: '700' },
+  title: {
+    color: X.text,
+    fontSize: 21,
     fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
+    lineHeight: 28,
   },
   body: {
-    color: '#F3F4F6',
+    color: '#D9DBDC',
+    fontSize: 16,
+    lineHeight: 24,
+  },
+  muted: {
+    color: X.textMuted,
     fontSize: 15,
     lineHeight: 22,
   },
-  muted: {
-    color: '#9CA3AF',
-    fontSize: 14,
-    lineHeight: 20,
+  timestamp: {
+    color: X.textMuted,
+    fontSize: 13,
   },
-  linkRow: {
+  actionBar: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 12,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: X.border,
+  },
+  actionBtn: {
+    paddingHorizontal: 6,
     paddingVertical: 4,
   },
+  actionText: {
+    color: X.textMuted,
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  blue: {
+    color: X.blue,
+  },
+  threadCard: {
+    backgroundColor: X.surface,
+    borderRadius: 14,
+    padding: 14,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: X.border,
+    gap: 6,
+  },
+  threadLabel: {
+    color: X.blue,
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 0.6,
+  },
+  threadText: {
+    color: X.text,
+    fontSize: 15,
+    lineHeight: 22,
+  },
   linkText: {
-    color: '#60A5FA',
+    color: X.blue,
     fontSize: 13,
     textDecorationLine: 'underline',
+    paddingVertical: 2,
   },
 });

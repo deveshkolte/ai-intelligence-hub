@@ -1,11 +1,12 @@
 import React from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { X } from '@/lib/theme';
 
 export function LoadingView() {
   return (
     <View style={styles.center}>
-      <ActivityIndicator size="large" color="#3B82F6" />
-      <Text style={styles.label}>Loading AI feed…</Text>
+      <ActivityIndicator size="large" color={X.blue} />
+      <Text style={styles.label}>Loading feed…</Text>
     </View>
   );
 }
@@ -34,10 +35,10 @@ export function ErrorView({
 }) {
   return (
     <View style={styles.center}>
-      <Text style={styles.title}>Could not load feed</Text>
+      <Text style={styles.title}>Couldn’t load feed</Text>
       <Text style={styles.label}>{message}</Text>
       <Pressable onPress={onRetry} style={styles.button}>
-        <Text style={styles.buttonText}>Retry</Text>
+        <Text style={styles.buttonText}>Try again</Text>
       </Pressable>
     </View>
   );
@@ -53,7 +54,7 @@ export function OfflineBanner({
   return (
     <View style={styles.banner}>
       <Text style={styles.bannerText}>
-        Offline / stale cache{lastUpdated ? ` · updated ${lastUpdated}` : ''}
+        Cached feed{lastUpdated ? ` · ${lastUpdated}` : ''}
         {error ? ` · ${error}` : ''}
       </Text>
     </View>
@@ -65,39 +66,44 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 24,
-    backgroundColor: '#030712',
+    padding: 28,
+    backgroundColor: X.bg,
     gap: 8,
   },
   title: {
-    color: '#F9FAFB',
-    fontSize: 17,
-    fontWeight: '600',
+    color: X.text,
+    fontSize: 20,
+    fontWeight: '800',
     textAlign: 'center',
   },
   label: {
-    color: '#9CA3AF',
-    fontSize: 13,
+    color: X.textMuted,
+    fontSize: 14,
+    lineHeight: 20,
     textAlign: 'center',
   },
   button: {
-    marginTop: 10,
-    backgroundColor: '#2563EB',
-    paddingHorizontal: 18,
-    paddingVertical: 10,
-    borderRadius: 8,
+    marginTop: 12,
+    backgroundColor: X.blue,
+    paddingHorizontal: 22,
+    paddingVertical: 11,
+    borderRadius: 999,
   },
   buttonText: {
     color: '#FFFFFF',
-    fontWeight: '600',
+    fontSize: 15,
+    fontWeight: '700',
   },
   banner: {
-    backgroundColor: '#78350F',
+    backgroundColor: X.surface,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: X.border,
     paddingHorizontal: 14,
     paddingVertical: 8,
   },
   bannerText: {
-    color: '#FEF3C7',
+    color: X.amber,
     fontSize: 12,
+    fontWeight: '600',
   },
 });

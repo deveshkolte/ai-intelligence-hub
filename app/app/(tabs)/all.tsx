@@ -11,6 +11,7 @@ import {
 import { FlashList } from '@shopify/flash-list';
 import { useFeed } from '@/lib/FeedContext';
 import { ALLOWED_CATEGORIES, Category, formatRelativeTime } from '@/lib/schema';
+import { X } from '@/lib/theme';
 import { ItemCard } from '@/components/ItemCard';
 import {
   EmptyView,
@@ -48,21 +49,24 @@ export default function AllScreen() {
   return (
     <View style={styles.container}>
       {offline ? <OfflineBanner lastUpdated={lastUpdated} error={error} /> : null}
-      <View style={styles.controls}>
+      <View style={styles.searchWrap}>
         <TextInput
           value={query}
           onChangeText={setQuery}
-          placeholder="Search titles, sources, summaries…"
-          placeholderTextColor="#6B7280"
+          placeholder="Search AI Hub"
+          placeholderTextColor={X.textMuted}
           style={styles.search}
           clearButtonMode="while-editing"
           autoCapitalize="none"
           autoCorrect={false}
         />
+      </View>
+
+      <View style={styles.tabBar}>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.chips}
+          contentContainerStyle={styles.tabs}
         >
           {(['all', ...ALLOWED_CATEGORIES] as FilterCat[]).map((cat) => {
             const active = selectedCat === cat;
@@ -70,18 +74,16 @@ export default function AllScreen() {
               <Pressable
                 key={cat}
                 onPress={() => setSelectedCat(cat)}
-                style={[styles.chip, active && styles.chipActive]}
+                style={styles.tab}
               >
-                <Text style={[styles.chipText, active && styles.chipTextActive]}>
+                <Text style={[styles.tabText, active && styles.tabTextActive]}>
                   {cat}
                 </Text>
+                {active ? <View style={styles.tabLine} /> : null}
               </Pressable>
             );
           })}
         </ScrollView>
-        <Text style={styles.countText}>
-          {filtered.length} items · {lastUpdated ? `updated ${lastUpdated}` : 'never'}
-        </Text>
       </View>
 
       <FlashList
@@ -92,13 +94,13 @@ export default function AllScreen() {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={refresh}
-            tintColor="#60A5FA"
+            tintColor={X.blue}
           />
         }
         ListEmptyComponent={
           <EmptyView
-            title="No matching stories"
-            subtitle="Try clearing your search or choosing another category."
+            title="No results"
+            subtitle="Try another keyword or switch category."
           />
         }
         contentContainerStyle={styles.listContent}
@@ -108,40 +110,51 @@ export default function AllScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#030712' },
-  controls: { paddingHorizontal: 14, paddingTop: 10, paddingBottom: 6, gap: 8 },
+  container: { flex: 1, backgroundColor: X.bg },
+  searchWrap: {
+    paddingHorizontal: 14,
+    paddingTop: 10,
+    paddingBottom: 6,
+    backgroundColor: X.bg,
+  },
   search: {
-    backgroundColor: '#111827',
-    color: '#F9FAFB',
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderWidth: 1,
-    borderColor: '#1F2937',
-    fontSize: 14,
-  },
-  chips: { gap: 8, paddingVertical: 2 },
-  chip: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    backgroundColor: X.input,
+    color: X.text,
     borderRadius: 999,
-    backgroundColor: '#111827',
-    borderWidth: 1,
-    borderColor: '#1F2937',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    fontSize: 15,
   },
-  chipActive: {
-    backgroundColor: '#2563EB',
-    borderColor: '#2563EB',
+  tabBar: {
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: X.border,
   },
-  chipText: {
-    color: '#9CA3AF',
-    fontSize: 12,
+  tabs: {
+    paddingHorizontal: 10,
+    gap: 18,
+  },
+  tab: {
+    paddingVertical: 11,
+    position: 'relative',
+  },
+  tabText: {
+    color: X.textMuted,
+    fontSize: 14,
     fontWeight: '600',
     textTransform: 'capitalize',
   },
-  chipTextActive: {
-    color: '#FFFFFF',
+  tabTextActive: {
+    color: X.text,
+    fontWeight: '700',
   },
-  countText: { color: '#9CA3AF', fontSize: 12 },
+  tabLine: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 3,
+    borderRadius: 2,
+    backgroundColor: X.blue,
+  },
   listContent: { paddingBottom: 24 },
 });

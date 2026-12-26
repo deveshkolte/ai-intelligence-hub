@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { useFeed } from '@/lib/FeedContext';
+import { X } from '@/lib/theme';
 import { ItemCard } from '@/components/ItemCard';
 import { EmptyView, LoadingView } from '@/components/StateBanner';
 
@@ -23,8 +24,8 @@ export default function SavedScreen() {
         renderItem={({ item }) => <ItemCard item={item} />}
         ListEmptyComponent={
           <EmptyView
-            title="No saved stories"
-            subtitle="Tap the star on any item to bookmark it for later."
+            title="Save posts for later"
+            subtitle="Bookmark stories to easily find them again in the future."
           />
         }
         contentContainerStyle={styles.listContent}
@@ -34,6 +35,6 @@ export default function SavedScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#030712' },
-  listContent: { paddingTop: 8, paddingBottom: 24 },
+  container: { flex: 1, backgroundColor: X.bg },
+  listContent: { paddingBottom: 24 },
 });
