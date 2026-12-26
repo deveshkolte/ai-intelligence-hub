@@ -286,6 +286,43 @@ sources:
     max_items: 5
     enabled: true
 
+  # Daily AI digests that already curate X/Twitter, Reddit (r/LocalLLaMA), and Discord (zero auth)
+  - id: ainews-smol
+    name: AINews (X & Reddit Digest)
+    type: rss
+    url: "https://news.smol.ai/rss.xml"
+    category: people
+    weight: 5
+    max_items: 5
+    enabled: true
+
+  - id: latent-space
+    name: Latent Space
+    type: rss
+    url: "https://www.latent.space/feed"
+    category: agents
+    weight: 5
+    max_items: 6
+    enabled: true
+
+  - id: the-decoder
+    name: The Decoder
+    type: rss
+    url: "https://the-decoder.com/feed/"
+    category: models
+    weight: 3
+    max_items: 8
+    enabled: true
+
+  - id: bens-bites
+    name: Ben's Bites
+    type: rss
+    url: "https://www.bensbites.com/feed"
+    category: tools
+    weight: 4
+    max_items: 6
+    enabled: true
+
   # Optional X (Twitter) collector via vladkens/twscrape.
   # Requires burner account cookie in env/secret X_COOKIES ("auth_token=...; ct0=...").
   # Skips cleanly when X_COOKIES is not set so the rest of the feed never fails.
