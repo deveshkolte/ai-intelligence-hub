@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T13:30:11.884665Z",
+  "generated_at": "2026-12-26T13:46:44.146732Z",
   "health": [
     {
       "source": "OpenAI News",
@@ -126,9 +126,79 @@
       "source": "OpenAI Status",
       "ok": true,
       "error": null
+    },
+    {
+      "source": "Andrej Karpathy (Bluesky)",
+      "ok": true,
+      "error": null
+    },
+    {
+      "source": "Simon Willison (Bluesky)",
+      "ok": true,
+      "error": null
+    },
+    {
+      "source": "One Useful Thing (Mollick)",
+      "ok": true,
+      "error": null
+    },
+    {
+      "source": "Chip Huyen",
+      "ok": true,
+      "error": null
+    },
+    {
+      "source": "Eugene Yan",
+      "ok": true,
+      "error": null
+    },
+    {
+      "source": "YouTube — Yannic Kilcher",
+      "ok": true,
+      "error": null
+    },
+    {
+      "source": "AINews (X & Reddit Digest)",
+      "ok": true,
+      "error": null
+    },
+    {
+      "source": "Latent Space",
+      "ok": true,
+      "error": null
+    },
+    {
+      "source": "The Decoder",
+      "ok": true,
+      "error": null
+    },
+    {
+      "source": "Ben's Bites",
+      "ok": true,
+      "error": null
+    },
+    {
+      "source": "X (AI Voices)",
+      "ok": false,
+      "error": "X_COOKIES secret not set — add burner X cookie (auth_token=...; ct0=...) to enable"
     }
   ],
   "items": [
+    {
+      "id": "8eb2666e2af78607231e23afd490a31b99f40a56be458b54a1ebb501e57772e0",
+      "title": "Gemini Deprecations changed — check for model shutdowns or pricing updates",
+      "url": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "source": "Gemini Deprecations",
+      "other_links": [],
+      "category": "alerts",
+      "published_at": "2026-12-26T13:37:26.380121Z",
+      "score": 9,
+      "ai_score": 9.0,
+      "summary": "Page content hash changed (e3eeba21 -> 4320f07f).",
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Page content hash changed (e3eeba21 -> 4320f07f)."
+    },
     {
       "id": "46c7cc2a346a8b7bbba2d19e98026bf4f7fa53e72421dbde09e6e6346bc306de",
       "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
@@ -160,6 +230,21 @@
       "snippet": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations. Yet scaling tasks within a single simulator still shares one physical model; training across simulators"
     },
     {
+      "id": "45befbe68c0dbf7976d255ca1943edc3e5631bf4ce9d4a62052da11749384096",
+      "title": "[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy",
+      "url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6",
+      "source": "Latent Space",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-22T03:18:21Z",
+      "score": 0,
+      "ai_score": 9.0,
+      "summary": "December 21, 2026 — Opus leads on intelligence and cost efficiency as developers push back on Anthropic’s pretraining safeguards.",
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "December 21, 2026 — Opus leads on intelligence and cost efficiency as developers push back on Anthropic’s pretraining safeguards."
+    },
+    {
       "id": "bfaecbca47a232d9a888046ef6c1f38711e0c05486257b4babc516a9e8afc1c4",
       "title": "v2.24.0",
       "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0",
@@ -175,6 +260,36 @@
       "snippet": "Features api: add claude-opus-5-6, claude-sonnet-5-6, the schema_enforcement_failed stop reason, and thinking titles (beta) api: add resource-named ID fields to more delete responses and deprecate id api: add support for Academy enrollments api: add the cmek_not_approved error co"
     },
     {
+      "id": "33390194fdec42c587345efcb774d863bfb687cadfadc737b681f0b12235e64f",
+      "title": "Researchers test AI agents on cloning popular open-source software without source code",
+      "url": "https://the-decoder.com/researchers-test-ai-agents-on-cloning-popular-open-source-software-without-source-code",
+      "source": "The Decoder",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-26T08:12:33Z",
+      "score": 10,
+      "ai_score": 8.0,
+      "summary": "ProgramBench Pro gave 11 AI models eight hours to recreate 37 open-source apps like Audacity without access to the source code. Claude Sonnet 5.5 handled 69 percent of the use cases at an average cost of $580 per app. GPT-6.1 Sol came close for just $38. The clones still stumble ",
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "ProgramBench Pro gave 11 AI models eight hours to recreate 37 open-source apps like Audacity without access to the source code. Claude Sonnet 5.5 handled 69 percent of the use cases at an average cost of $580 per app. GPT-6.1 Sol came close for just $38. The clones still stumble"
+    },
+    {
+      "id": "1b6385be2f78955b2e91e64a82b1c3f01e45c3924d5e6bdd47a15d84a1b530aa",
+      "title": "Anthropic Deprecations changed — check for model shutdowns or pricing updates",
+      "url": "https://docs.anthropic.com/en/docs/resources/model-deprecations",
+      "source": "Anthropic Deprecations",
+      "other_links": [],
+      "category": "alerts",
+      "published_at": "2026-12-26T13:37:25.978945Z",
+      "score": 8,
+      "ai_score": 8.0,
+      "summary": "Page content hash changed (44bcd630 -> 0e6d1d73).",
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Page content hash changed (44bcd630 -> 0e6d1d73)."
+    },
+    {
       "id": "6a11b2d7fc61b9daf4b9f6e3a2ee1ff06174321a6c542153d6890a539db80796",
       "title": "Groq Deprecations changed — check for model shutdowns or pricing updates",
       "url": "https://console.groq.com/docs/deprecations",
@@ -188,6 +303,66 @@
       "why_it_matters": "Staying informed prevents service disruptions and unexpected costs for developers.",
       "term": "Deprecation – the process of marking software features as obsolete and planning their removal.",
       "snippet": "Page content hash changed (c6b45a21 -> e08fb67b)."
+    },
+    {
+      "id": "64f71b67f53be645eae216ca5a92cd7e558cf3c0421b1144bc0c74749204e665",
+      "title": "Researchers strip 97% of neurons from Alibaba's Qwen model and find its reasoning core still intact",
+      "url": "https://the-decoder.com/researchers-strip-97-of-neurons-from-alibabas-qwen-model-and-find-its-reasoning-core-still-intact",
+      "source": "The Decoder",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-26T08:00:06Z",
+      "score": 6,
+      "ai_score": 8.0,
+      "summary": "Project Cale has isolated a \"reasoning core\" with just around 3 billion parameters from Alibaba's 35-billion-parameter Qwen model without retraining it. Even after the team removed 97 percent of its MoE neurons, the model could still solve logic problems and use tools, though it ",
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Project Cale has isolated a \"reasoning core\" with just around 3 billion parameters from Alibaba's 35-billion-parameter Qwen model without retraining it. Even after the team removed 97 percent of its MoE neurons, the model could still solve logic problems and use tools, though it"
+    },
+    {
+      "id": "31404a86bdf804be89d5aa1ac8344aae1e78cd7c5978bea827250058c9689483",
+      "title": "Tencent claims Hy4.1 Flash nearly matches Deepseek on office work for far less",
+      "url": "https://the-decoder.com/tencent-claims-hy4-1-flash-nearly-matches-deepseek-on-office-work-for-far-less",
+      "source": "The Decoder",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-26T09:48:43Z",
+      "score": 5,
+      "ai_score": 8.0,
+      "summary": "Tencent has released Hy4.1 Flash, an open-weight model built for office work and computer use. The article Tencent claims Hy4.1 Flash nearly matches Deepseek on office work for far less appeared first on The Decoder .",
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Tencent has released Hy4.1 Flash, an open-weight model built for office work and computer use. The article Tencent claims Hy4.1 Flash nearly matches Deepseek on office work for far less appeared first on The Decoder ."
+    },
+    {
+      "id": "20a1d2d43cddaea3171fda5955ee04ee4fd22504d1614f95de7901e9ee7b4518",
+      "title": "Claude Opus 5.6 takes rule-following too far and silently deletes research data",
+      "url": "https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data",
+      "source": "The Decoder",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-26T09:34:32Z",
+      "score": 5,
+      "ai_score": 8.0,
+      "summary": "Researcher Fang Wu says that Claude Opus 5.6 quietly took out protein sequences from training data to follow safety rules. Sholto Douglas, an anthropic researcher, thinks the model is \"too paranoid about rules, laws, and guardrails.\" He also says that it hurts productivity at Ant",
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Researcher Fang Wu says that Claude Opus 5.6 quietly took out protein sequences from training data to follow safety rules. Sholto Douglas, an anthropic researcher, thinks the model is \"too paranoid about rules, laws, and guardrails.\" He also says that it hurts productivity at Ant"
+    },
+    {
+      "id": "839613b88f00ec2cf0ab38d20f5f2fe11d9376d3ae27c7dd5cfe654e30cb0bfb",
+      "title": "Mistral 5 Nano jumps 11 points in coding agent test after Vibe update",
+      "url": "https://the-decoder.com/mistral-5-nano-jumps-11-points-in-coding-agent-test-after-vibe-update",
+      "source": "The Decoder",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-26T09:34:13Z",
+      "score": 5,
+      "ai_score": 8.0,
+      "summary": "An update to Mistral's coding agent Vibe has pushed Mistral 5 Nano from 31 to 42 points on the Artificial Analysis Coding Agent Index. The article Mistral 5 Nano jumps 11 points in coding agent test after Vibe update appeared first on The Decoder .",
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "An update to Mistral's coding agent Vibe has pushed Mistral 5 Nano from 31 to 42 points on the Artificial Analysis Coding Agent Index. The article Mistral 5 Nano jumps 11 points in coding agent test after Vibe update appeared first on The Decoder ."
     },
     {
       "id": "dcc121736670eead55e145709b77aedc8e4ed21a9946eb62c7c726cc4b119dbb",
@@ -404,6 +579,21 @@
       "snippet": "On-Policy Self-Distillation (OPSD) offers an appealing approach to improving the reasoning capabilities of large language models by leveraging privileged context, such as reference solutions or environment feedback. However, recent studies show that such context does not reliably"
     },
     {
+      "id": "a58c9b0e9cd2f8a76eb9926a401972d4c9555955e86291f5be92bcb192571c29",
+      "title": "OpenAI Best Practices for Persistent Mode, Skydive and Dots",
+      "url": "https://latent.space/p/openai-agentic-modes",
+      "source": "Latent Space",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-23T15:00:00Z",
+      "score": -1,
+      "ai_score": 8.0,
+      "summary": "We talk to Open AI developer experience lead Vaibhav “VB” Srivastav about 3 new modes of interaction in agentic coding.",
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "We talk to Open AI developer experience lead Vaibhav “VB” Srivastav about 3 new modes of interaction in agentic coding."
+    },
+    {
       "id": "485b3725f878d0a2ea3e616c21dc54c943f5e826eea4820477d087db0ee87d58",
       "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
       "url": "https://openai.com/index/chatgpt-financial-services-updates",
@@ -464,6 +654,36 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "How I build and release Datasette plugins (Datasette Advent Day 25) My full process for building and shipping a new Datasette plugin, using the datasette-plugin cookiecutter template , GitHub Actions, and a little bit of help from Claude Code. The plugin built in the video is dat"
+    },
+    {
+      "id": "179e6b4e36091a02e021caf879cbf30fe6a607c190dd0cf8bd911992bfaba160",
+      "title": "[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines",
+      "url": "https://latent.space/p/ainews-agent-oversight",
+      "source": "Latent Space",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-24T08:09:05Z",
+      "score": 0,
+      "ai_score": 7.0,
+      "summary": "December 23, 2026 — How three labs supervise the agents helping build their next models.",
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "December 23, 2026 — How three labs supervise the agents helping build their next models."
+    },
+    {
+      "id": "ee5146fb78421f966190c7a8a29e8428ace322b89bcf75786626b0ef1e365837",
+      "title": "How Y Combinator Reinvented Itself for AI | Jared Friedman, Y Combinator",
+      "url": "https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator",
+      "source": "Latent Space",
+      "other_links": [],
+      "category": "business",
+      "published_at": "2026-12-21T19:58:55Z",
+      "score": 0,
+      "ai_score": 5.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "How YC companies now hit $2M ARR during the batch, and why the next big market is building for agents instead of humans"
     },
     {
       "id": "af991c3353ba07671d3f2f716ef9ea3ebd2b22b6847fe9734e3ef046b5ea13ed",
@@ -571,6 +791,66 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Release: datasette-sparklines 0.1 The plugin I built while recording this video . Tags: datasette"
+    },
+    {
+      "id": "cd7e939efe951b0f4e945e8cf9df302eccf647c0d23544efaf6371eeb44470f5",
+      "title": "2026 Year in Review",
+      "url": "https://eugeneyan.com/writing/2026-review",
+      "source": "Eugene Yan",
+      "other_links": [],
+      "category": "people",
+      "published_at": "2026-12-26T00:00:00Z",
+      "score": 2,
+      "ai_score": 0.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Our first child, a new job at Anthropic, no more braces, and a bigger apartment."
+    },
+    {
+      "id": "d949575f7100b69182c0055e60608c4300b68b197d5d87ff7943e655e247621e",
+      "title": "FlashCUA is a fast, open-source alternative to OpenAI's Skydive for computer use",
+      "url": "https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use",
+      "source": "The Decoder",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-25T19:35:47Z",
+      "score": 5,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Researchers at Carnegie Mellon University have unveiled FlashCUA, an open-source toolkit that turns open models into AI agents that can operate a computer in real time without specialized training. With FlashCUA, Qwen4-35B-A3B responds in about 100 milliseconds per step on a sing"
+    },
+    {
+      "id": "ef62696d98ddda90f8f47526e449efb3f85c63ca9377014d52e90e55191ee414",
+      "title": "AI generated more than 100,000 fake citations in scientific papers last year, and peer review missed nearly half",
+      "url": "https://the-decoder.com/ai-generated-more-than-100000-fake-citations-in-scientific-papers-last-year-and-peer-review-missed-nearly-half",
+      "source": "The Decoder",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-26T11:32:50Z",
+      "score": 4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Language models generated an estimated 100,000-plus fake citations in research papers in 2025 alone, according to a study in Nature. Peer review misses nearly half of them, UC Berkeley says. The problem is especially pronounced in fields closely tied to AI and among smaller resea"
+    },
+    {
+      "id": "ebb2db2b12b869ee0017323490b5b4099eb3da7a78a7c0961c3d13e15b6d03d5",
+      "title": "Alibaba says its new AI music model HappyShrimp 2.0 can copy a singer's voice, accent and all",
+      "url": "https://the-decoder.com/alibaba-says-its-new-ai-music-model-happyshrimp-2-0-can-copy-a-singers-voice-accent-and-all",
+      "source": "The Decoder",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-26T10:19:36Z",
+      "score": 4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Alibaba has released HappyShrimp 2.0, an AI music model that mimics singing voices from reference recordings and generates songs up to ten minutes long. The article Alibaba says its new AI music model HappyShrimp 2.0 can copy a singer&#039;s voice, accent and all appeared first o"
     },
     {
       "id": "e0995625b1b6b0538affc923b7b6890a35957a73906729ed7cb903b9693d049c",
@@ -894,6 +1174,21 @@
       "snippet": "HN points: 524, comments: 231"
     },
     {
+      "id": "0e22d903f4b1962074e08a4f68d0536d39019b467aa8bb2643e44e7fbb4ef3bc",
+      "title": "The Death of Human Code Review? — Greptile CEO Daksh Gupta",
+      "url": "https://latent.space/p/greptile",
+      "source": "Latent Space",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-24T19:22:22Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Greptile’s customers gave the bot permission to merge pull requests before Greptile did. The people who built it knew all the ways it could be wrong. If you can, watch the annotated episode on YouTube to..."
+    },
+    {
       "id": "6faca7e59f3b5e99d437ef7a79bae0c8e1c105f7e0ee7b119d605dc13cb7cf75",
       "title": "Improved Analysis of Stein Variational Gradient Descent",
       "url": "https://arxiv.org/abs/2612.41400v1",
@@ -924,6 +1219,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "HN points: 102, comments: 93"
+    },
+    {
+      "id": "09b27102f9e3d31b1cee6e40893e2166949683e87970660741f7a71d33394458",
+      "title": "[AINews] The $100M market for your company's data",
+      "url": "https://latent.space/p/ainews-openhands-micro1",
+      "source": "Latent Space",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-23T07:44:11Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "December 22, 2026 — A founder got $25K for his codebase. One of OpenHands’ biggest customers wants the whole company."
     },
     {
       "id": "7c825765ca7384c2b9af201f68bd5efbdd9876541cc1cb4a1dab276e2f15b384",
@@ -1378,6 +1688,21 @@
       "snippet": "Release: datasette-export-database 0.3a3 Fixed a bug where exporting a database with a malicious filename could trigger code execution. #8 Spotted by Claude Opus 5.6 while I was integrating this plugin into another project."
     },
     {
+      "id": "047fface4e53ea6b41851a6d2d6a1d06a1fa07da945ac36a642ba5ea3f6db224",
+      "title": "Native Position Reindexing for Sparse Attention [Paper Review]",
+      "url": "https://www.youtube.com/watch?v=VkgAyJrsYdA",
+      "source": "YouTube — Yannic Kilcher",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-22T20:26:15Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "https://arxiv.org/abs/2611.37952 Abstract: Sparse attention typically inherits positional encodings designed for dense attention, despite changing each query's context. Although sparse attention bounds the number of attended keys, these encodings retain large original-sequence di"
+    },
+    {
       "id": "144b18eb2fa2bc7327d2f710e657a5c28f74e5a5089738042fe2cdb3062e56fe",
       "title": "Adaptive Gradient Descent Breaks the Silver Rate",
       "url": "https://huggingface.co/papers/2612.38130",
@@ -1678,6 +2003,21 @@
       "snippet": "Where Components in Modern LLM Architectures Came From and How These Ideas Traveled Between Research Labs"
     },
     {
+      "id": "9aa7ecb1a1afd25e9d7b9fea92225e76c8a9a8ea71fa4eeaa69b1fb61ceeecfd",
+      "title": "NeurIPS 2026 Keynote - Evals: The Rest of the Iceberg and Horizons to Explore",
+      "url": "https://eugeneyan.com/speaking/neurips-2026",
+      "source": "Eugene Yan",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-12T00:00:00Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "The nuance behind an aggregated eval score, and where evals go next."
+    },
+    {
       "id": "5333c8c95fdbd25eedf14ecdd6688091835a2be7d194204e47bead0cb6a01ebc",
       "title": "10 years: From a landmark paper to one million AI eye screenings",
       "url": "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings",
@@ -1706,6 +2046,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds."
+    },
+    {
+      "id": "71e45eb1c00da6a917ddd6a4561a7fafa0ca5d9e56f0dd746a845f7af4a3d175",
+      "title": "AI debates debunked",
+      "url": "https://www.bensbites.com/p/ai-debates-debunked",
+      "source": "Ben's Bites",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-11T14:02:23Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Be prepared for the questions around the holidays"
     },
     {
       "id": "a66c1182f9780ed0e404e200455271e7774cbde2925ff6d58cee5676cdca56ee",
@@ -1796,6 +2151,36 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "We used AI to take a sharper measure of the safety margin of AEGIS-128L, a fast industry-standard cipher. We beat the best published cryptanalysis results on two distinct fronts: Our attacks went further into the cipher than earlier published work, and they needed only a tiny fra"
+    },
+    {
+      "id": "a17949306a9a84be29d39ac5be5f2352689cd0a4b78451ab265add9517713d90",
+      "title": "How do you know what to ask AI",
+      "url": "https://www.bensbites.com/p/how-do-you-know-what-to-ask-ai",
+      "source": "Ben's Bites",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-01T14:03:50Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Nobody taught us how to Google"
+    },
+    {
+      "id": "ee4f4765ef2148cf7589497e2f1daaeecbc1c2dbd45dbe00b62370e314c2fbde",
+      "title": "The Organizational AI Gap",
+      "url": "https://www.oneusefulthing.org/p/the-organizational-ai-gap",
+      "source": "One Useful Thing (Mollick)",
+      "other_links": [],
+      "category": "people",
+      "published_at": "2026-11-30T22:03:20Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Single-player AIs in a multiplayer world"
     },
     {
       "id": "5308b84da02e90c5618a4835cdd0f7fe69b5579cf4624a732aa7c436c7e6b22c",
@@ -1920,6 +2305,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Machine Intelligence"
+    },
+    {
+      "id": "b39a1e6e406bafbee21f26f98ca265542139a92e050edb8546267284b0c7466a",
+      "title": "Machines I Built in My Sleep",
+      "url": "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep",
+      "source": "One Useful Thing (Mollick)",
+      "other_links": [],
+      "category": "people",
+      "published_at": "2026-12-21T19:38:51Z",
+      "score": -4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Led by Opus 5.6, things are changing fast"
     },
     {
       "id": "67626c11204e8ab4f9dea6b14845afa606a4e6a87b259e3358b0e833a76e48a5",
@@ -2072,6 +2472,21 @@
       "snippet": null
     },
     {
+      "id": "5a5eced86ae50f41582d1fe244ba276fb36cda5c1fcad13c72472086231c1b82",
+      "title": "Computers and feet",
+      "url": "https://www.bensbites.com/p/computers-and-feet",
+      "source": "Ben's Bites",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-15T14:19:43Z",
+      "score": -4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "What else could a computer be"
+    },
+    {
       "id": "93b7b93175665666f7ed8299c7fbf76d291e25ec7d7797cd22e9578ec088aabc",
       "title": "Can you trust Hugging Face downloads as a metric of success?",
       "url": "https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads",
@@ -2100,6 +2515,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "I was invited to give a talk at the New in ML workshop at NeurIPS 2026."
+    },
+    {
+      "id": "0b2e21702675003ac837424aee928cff4b5ad93fb52fe2ad9c0f25176d1bf0a9",
+      "title": "I dunno why I make some things",
+      "url": "https://www.bensbites.com/p/i-dunno-why-i-make-some-things",
+      "source": "Ben's Bites",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-08T14:02:42Z",
+      "score": -4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "But it&#8217;s not procrastination...."
     },
     {
       "id": "479aad624a0c93775df344964a17a634475ed1ff97360cab49b8bf453acf18b4",
