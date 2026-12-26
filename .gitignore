@@ -18,3 +18,5 @@ build/
 horizon-eval/
 data/
 .DS_Store
+
+CONTEXT.md

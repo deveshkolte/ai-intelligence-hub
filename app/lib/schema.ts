@@ -13,18 +13,13 @@ export const ALLOWED_CATEGORIES = [
 
 export type Category = (typeof ALLOWED_CATEGORIES)[number];
 
+const SAFE_HTTP_URL_RE = /^https?:\/\/[A-Za-z0-9.-]+(?::\d+)?(?:[/?#][^\s]*)?$/i;
+
 export function isSafeHttpUrl(raw: string): boolean {
   if (!raw || typeof raw !== 'string') return false;
   const trimmed = raw.trim();
-  if (!trimmed.startsWith('https://') && !trimmed.startsWith('http://')) {
-    return false;
-  }
-  try {
-    const parsed = new URL(trimmed);
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-  } catch {
-    return false;
-  }
+  // Avoid relying on Hermes' partial URL.protocol implementation on Android.
+  return SAFE_HTTP_URL_RE.test(trimmed);
 }
 
 const SafeUrlSchema = z.string().refine(isSafeHttpUrl, {
