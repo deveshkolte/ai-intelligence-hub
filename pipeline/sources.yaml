@@ -1,0 +1,71 @@
+# Every URL here must be verified HTTP 200 before enabling.
+# Allowed categories: models, research, agents, tools, open-source, business, people, alerts
+# Weight range: 1 (low) to 5 (high signal).
+
+sources:
+  - id: openai-news
+    name: OpenAI News
+    type: rss
+    url: "https://openai.com/news/rss.xml"
+    category: models
+    weight: 5
+    enabled: true
+
+  - id: google-deepmind
+    name: Google DeepMind
+    type: rss
+    url: "https://deepmind.google/blog/rss.xml"
+    category: research
+    weight: 5
+    enabled: true
+
+  - id: google-research
+    name: Google Research
+    type: rss
+    url: "https://research.google/blog/rss/"
+    category: research
+    weight: 4
+    enabled: true
+
+  - id: simon-willison
+    name: Simon Willison
+    type: rss
+    url: "https://simonwillison.net/atom/everything/"
+    category: tools
+    weight: 4
+    enabled: true
+
+  - id: huggingface-blog
+    name: Hugging Face Blog
+    type: rss
+    url: "https://huggingface.co/blog/feed.xml"
+    category: open-source
+    weight: 4
+    enabled: true
+
+  - id: hf-daily-papers
+    name: Hugging Face Daily Papers
+    type: hf_daily_papers
+    url: "https://huggingface.co/api/daily_papers"
+    category: research
+    weight: 4
+    max_items: 15
+    enabled: true
+
+  - id: hackernews-ai
+    name: Hacker News (AI)
+    type: hackernews
+    url: "https://hn.algolia.com/api/v1/search_by_date"
+    category: tools
+    weight: 3
+    queries: ["LLM", "AI agent", "OpenAI", "Anthropic", "DeepSeek"]
+    max_items: 20
+    enabled: true
+
+  - id: groq-deprecations
+    name: Groq Deprecations
+    type: deprecation_page
+    url: "https://console.groq.com/docs/deprecations"
+    category: alerts
+    weight: 5
+    enabled: true

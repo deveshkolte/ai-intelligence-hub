@@ -1,0 +1,64 @@
+ai:
+  primary:
+    provider: groq
+    base_url: "https://api.groq.com/openai/v1"
+    model: "openai/gpt-oss-20b"
+    api_key_env: "GROQ_API_KEY"
+  fallback:
+    provider: openrouter
+    base_url: "https://openrouter.ai/api/v1"
+    model: "meta-llama/llama-3.3-70b-instruct:free"
+    api_key_env: "OPENROUTER_API_KEY"
+  temperature: 0.2
+  max_tokens: 512
+  timeout_sec: 30
+  max_retries: 2
+  throttle_sec: 7.0
+
+budget:
+  max_requests: 80
+  top_score_limit: 30
+  top_enrich_limit: 10
+  concurrency: 1
+
+http:
+  timeout_sec: 15
+  max_retries: 2
+  backoff_sec: 1.5
+  user_agent: "AIIntelligenceHub/0.1 (+personal-reader)"
+
+retention:
+  days: 30
+  min_source_ok_ratio: 0.5
+
+keywords:
+  - ai
+  - llm
+  - gpt
+  - claude
+  - gemini
+  - llama
+  - mistral
+  - deepseek
+  - qwen
+  - transformer
+  - agent
+  - agents
+  - mcp
+  - rag
+  - benchmark
+  - weights
+  - open-source
+  - open source
+  - fine-tune
+  - inference
+  - diffusion
+  - multimodal
+  - reasoning
+  - rlhf
+  - eval
+  - deprecation
+  - deprecated
+  - shutdown
+  - pricing
+  - free tier
