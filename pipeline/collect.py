@@ -410,7 +410,8 @@ def _collect_x_twscrape(src: dict[str, Any]) -> list[RawItem]:
         ) from exc
 
     handles: list[str] = [str(h).lstrip("@").strip() for h in (src.get("handles") or []) if str(h).strip()]
-    max_per_handle = int(src.get("max_per_handle", 3))
+    max_per_handle = int(src.get("max_per_handle", 2))
+    delay_sec = float(src.get("delay_sec", 2.0))
     category = src.get("category", "people")
     weight = int(src.get("weight", 5))
     name = src.get("name", "X (AI Voices)")
@@ -429,7 +430,9 @@ def _collect_x_twscrape(src: dict[str, Any]) -> list[RawItem]:
                 cookies=cookies,
             )
             await api.pool.login_all()
-            for handle in handles:
+            for idx, handle in enumerate(handles):
+                if idx > 0 and delay_sec > 0:
+                    await asyncio.sleep(delay_sec)
                 user = await api.user_by_login(handle)
                 if not user:
                     continue

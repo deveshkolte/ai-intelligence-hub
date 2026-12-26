@@ -326,12 +326,70 @@ sources:
   # Optional X (Twitter) collector via vladkens/twscrape.
   # Requires burner account cookie in env/secret X_COOKIES ("auth_token=...; ct0=...").
   # Skips cleanly when X_COOKIES is not set so the rest of the feed never fails.
+  # 52 curated AI researchers, lab leaders, open-source builders, and educators.
   - id: x-ai-voices
     name: X (AI Voices)
     type: x_twscrape
     category: people
     weight: 5
     cookie_env: X_COOKIES
-    handles: ["karpathy", "ylecun", "sama", "OfficialLoganK", "simonw", "_akhaliq"]
-    max_per_handle: 3
+    max_per_handle: 2
+    delay_sec: 2.0
+    handles:
+      # Founders & lab leaders
+      - sama
+      - gdb
+      - DarioAmodei
+      - demishassabis
+      - ylecun
+      - karpathy
+      - JeffDean
+      - AndrewYNg
+      - CLEMENTDELANGUE
+      - arthurmensch
+      - AravSrinivas
+      - OfficialLoganK
+      - OpenAIDevs
+      - AnthropicAI
+      - GoogleDeepMind
+      # Researchers & scientists
+      - ilyasut
+      - drfeifei
+      - fchollet
+      - goodfellow_ian
+      - sebastienbubeck
+      - NoamShazeer
+      - _jasonwei
+      - hwchung27
+      - aidangomez
+      - soumithchintala
+      - DrJimFan
+      - rasbt
+      - natolambert
+      - lilianweng
+      - _akhaliq
+      # Educators & technical explainers
+      - simonw
+      - swyx
+      - emollick
+      - chipro
+      - eugeneyan
+      - HamelHusain
+      - jxnlco
+      - shreya_shankar
+      - AlexAlbert__
+      - AmandaAskell
+      - mmitchell_ai
+      # Open-source & agent/infra builders
+      - hwchase17
+      - jerryjliu0
+      - tri_dao
+      - geoffreyhinton
+      - lmsysorg
+      - vllm_project
+      - ggerganov
+      - EricHartford
+      - Teknium1
+      - reach_vb
+      - timnitGebru
     enabled: true
