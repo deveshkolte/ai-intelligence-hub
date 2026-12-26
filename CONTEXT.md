@@ -1,13 +1,13 @@
 # AI Intelligence Hub — Context
 
-Solo personal Android app for AI updates. Collect wide from chosen sources, show narrow. Free tools only. **Private GitHub repo.**
+Solo personal Android app for AI updates. Collect wide from chosen sources, show narrow. Free tools only. **Public GitHub repo** (required for free GitHub Pages).
 
 ## Stack & Architecture
 - **Pipeline:** `sources -> fetch/dedupe -> prefilter -> LLM score/enrich -> export.py -> feed.json -> Expo app`
 - **Engine:** Custom Python pipeline (`feedparser`, `requests`, `pyyaml`) after Day 1 Horizon test failed budget/lean criteria.
 - **AI:** Groq `openai/gpt-oss-20b` primary, OpenRouter free fallback, plain description if both fail. Model IDs in `pipeline/config.yaml`.
 - **App:** React Native + Expo + TypeScript + Expo Router + `zod` + `FlashList` (APK v0).
-- **Hosting:** GitHub Actions (daily `17 1 * * *` ~06:47 IST + manual) + GitHub Pages (`feed.json`). Note: private repos need Pro/Student Pack for GitHub Pages.
+- **Hosting:** GitHub Actions (daily `17 1 * * *` ~06:47 IST + manual) + GitHub Pages (`https://deveshkolte.github.io/ai-intelligence-hub/feed.json`). Note: flipping repo back to private disables free Pages immediately.
 - **Excluded:** Reddit, X, MyFocalAI (CC BY-NC), AI News Brief, PWA.
 
 ## Feed Contract (Schema v1)
@@ -30,4 +30,5 @@ Solo personal Android app for AI updates. Collect wide from chosen sources, show
 - **2026-12-26 (Pipeline v0):** Built `pipeline/` (`config.yaml`, `sources.yaml`, `url_utils.py`, `collect.py`, `process.py`, `summarize.py`, `export.py`, `run.py`) with 14 total deps (`uv` + Python 3.11) and 12/12 passing pytest tests. Live `--dry-run`: **8/8 sources ok**, 135 raw -> 135 unique -> 120 retained (`data/feed.json`, Schema v1).
 - **2026-12-26 (Day 2 & 3 complete):** Verified 13 new URLs HTTP 200 (rejected `blogs.microsoft.com/ai/feed/` `410`, `www.anthropic.com/rss.xml` `404`). Added `hf_trending_models`, `arxiv` (3s delay), GitHub releases, NVIDIA/Meta/builder blogs, 2 YouTube feeds, HN `min_points: 30`. Capped age penalty at 8 and added `select_diverse_candidates` (per-source cap 5). Expanded tests to **16/16 passing**. Live 21-source dry-run: **21/21 ok**, 160 raw -> 159 unique -> 132 retained in 22s (diverse top 10). Capped live Groq test: **4/6 reqs, 3/3 scored, 1/1 enriched** with `[AI summary — headline only]` label. Added `.github/workflows/update-feed.yml` (test -> restore `data` branch -> run -> persist `data` branch -> Pages deploy, cron `17 1 * * *` + manual).
 - **2026-12-26 (Days 4-5 app built):** Scaffolded Expo SDK 58 + TypeScript + Expo Router app in `app/` with `zod`, `@shopify/flash-list`, `@react-native-async-storage/async-storage`. Built 6 screens (`Brief`, `All`, `Alerts`, `Saved`, `Detail`, `Source Health`), offline cache, search, category chips, pull-to-refresh, bookmarks, read state, safe `http/https` link gate, loading/empty/offline/error states, and `app/eas.json` APK profile. Fixed React 19 `.props` TS error in template `Themed.tsx`; `npx tsc --noEmit` exits `0`. `eas whoami` verified (`devesh.kolte`).
-- **Remaining manual steps:** (1) Add `GROQ_API_KEY` & `OPENROUTER_API_KEY` in GitHub Actions secrets and run `update-feed.yml`. (2) Set `EXPO_PUBLIC_FEED_URL` if hosting `feed.json` somewhere other than GitHub Pages. (3) Run `cd app && eas build -p android --profile preview` to build & download the APK, then install on phone (v0).
+- **2026-12-26 (Live deployment):** Set `GROQ_API_KEY` & `OPENROUTER_API_KEY` as GitHub Actions secrets, switched repo public, enabled workflow-based GitHub Pages (`https://deveshkolte.github.io/ai-intelligence-hub/feed.json`), fixed `site/feed.json` ordering in `update-feed.yml`, ignored `*.egg-info/`. Use `cd app && npx expo start` for Expo Go testing.
+- **Security action for user:** Rotate both Groq and OpenRouter keys after verifying the workflow run (they were pasted in chat).

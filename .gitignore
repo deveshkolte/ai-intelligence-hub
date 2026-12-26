@@ -14,6 +14,7 @@ build/
 *.aab
 *.jks
 *.keystore
+*.egg-info/
 horizon-eval/
 data/
 .DS_Store
