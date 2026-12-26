@@ -1,0 +1,88 @@
+name: Update AI Intelligence Feed
+
+on:
+  schedule:
+    - cron: "17 1 * * *" # ~6:47 AM IST daily
+  workflow_dispatch:
+
+concurrency:
+  group: update-feed
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -e ".[dev]"
+
+      - name: Run unit tests
+        run: pytest
+
+      - name: Restore previous state from data branch
+        run: |
+          mkdir -p data
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch origin data
+            git show origin/data:state.json > data/state.json || true
+            git show origin/data:feed.json > data/feed.json || true
+          fi
+
+      - name: Run pipeline
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -m pipeline.run --state-dir data --output data/feed.json
+
+      - name: Persist state and feed to data branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tmpdir=$(mktemp -d)
+          cp data/state.json "$tmpdir/state.json"
+          cp data/feed.json "$tmpdir/feed.json"
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch origin data
+            git checkout -B data origin/data
+          else
+            git checkout --orphan data
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          cp "$tmpdir/state.json" state.json
+          cp "$tmpdir/feed.json" feed.json
+          git add state.json feed.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): update feed.json and state.json"
+            git push origin data
+          fi
+          git checkout main
+
+      # Note: On private repos, GitHub Pages requires GitHub Pro or Student Developer Pack.
+      # The data branch above always saves feed.json regardless of Pages availability.
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p site
+          cp data/feed.json site/feed.json
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
