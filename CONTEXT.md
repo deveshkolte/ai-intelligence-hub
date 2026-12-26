@@ -4,8 +4,8 @@ Solo personal Android app for AI updates. Collect wide from chosen sources, show
 
 ## Stack & Architecture
 - **Pipeline:** `sources -> fetch/dedupe -> prefilter -> LLM score/enrich -> export.py -> feed.json -> Expo app`
-- **Engine:** Evaluating `Thysrael/Horizon` (MIT, commit `77af304fd3e4a2c5f8dbe06e88e22ff71318e834`). Fallback: custom Python pipeline (`feedparser`, `requests`, `pyyaml`).
-- **AI:** Groq `openai/gpt-oss-20b` primary, OpenRouter free fallback, plain description if both fail. Model IDs in config.
+- **Engine:** Custom Python pipeline (`feedparser`, `requests`, `pyyaml`) after Day 1 Horizon test failed budget/lean criteria.
+- **AI:** Groq `openai/gpt-oss-20b` primary, OpenRouter free fallback, plain description if both fail. Model IDs in `pipeline/config.yaml`.
 - **App:** React Native + Expo + TypeScript + Expo Router + `zod` + `FlashList` (APK v0).
 - **Hosting:** GitHub Actions (daily `17 1 * * *` ~06:47 IST + manual) + GitHub Pages (`feed.json`). Note: private repos need Pro/Student Pack for GitHub Pages.
 - **Excluded:** Reddit, X, MyFocalAI (CC BY-NC), AI News Brief, PWA.
@@ -26,4 +26,5 @@ Solo personal Android app for AI updates. Collect wide from chosen sources, show
 - macOS, `Python 3.11` (`/Users/deveshkolte/.local/bin/python3.11`), `uv`, `git 2.50.1`, `gh 2.92.0` (`deveshkolte`), `Node v24.19.0`.
 
 ## History
-- **2026-12-26:** Initialized context from handoff. Inspected `Thysrael/Horizon` (`77af304fd3e4a2c5f8dbe06e88e22ff71318e834`): modular orchestrator, heavy deps (`mcp`, `opencc`, `trafilatura`, 3 LLM SDKs), no built-in prefilter cap or stop-at-80 counter, missing HF/arXiv/deprecation scrapers. Next: Day 1 local test & private repo setup.
+- **2026-12-26:** Initialized private repo (`deveshkolte/ai-intelligence-hub`). Verified 8 candidate feed URLs (all HTTP 200).
+- **2026-12-26 (Day 1):** Tested `Thysrael/Horizon` (`77af304fd3e4a2c5f8dbe06e88e22ff71318e834`) with 5 RSS + HN top 5 + Groq `openai/gpt-oss-20b` (`concurrency: 1`, `throttle_sec: 7`). Result: 5/5 analyzed, 0 failed, 36.3s, **5,701 tokens** (4,258 in / 1,443 out, ~1,140 tok/item), 0/5 selected at threshold 7.0, markdown-only CLI output. **Verdict: FAIL for our use case** — no prefilter cap, no hard stop-at-80 counter, heavy unused deps, missing HF/arXiv/deprecation scrapers. Pivoted to custom pipeline (`pipeline/`).
