@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
+import os
+import tempfile
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -385,6 +388,84 @@ def _collect_deprecation_page(
     return items, digest
 
 
+def _collect_x_twscrape(src: dict[str, Any]) -> list[RawItem]:
+    """Fetch recent posts from curated AI accounts via vladkens/twscrape.
+
+    Requires a burner X account cookie string ("auth_token=...; ct0=...") in the
+    env var named by `cookie_env` (default: X_COOKIES). Never stores cookies on disk
+    outside a temporary SQLite file deleted right after the fetch.
+    """
+    cookie_env = src.get("cookie_env", "X_COOKIES")
+    cookies = os.getenv(cookie_env, "").strip()
+    if not cookies:
+        raise RuntimeError(
+            f"{cookie_env} secret not set — add burner X cookie (auth_token=...; ct0=...) to enable"
+        )
+
+    try:
+        from twscrape import API  # type: ignore[import-not-found]
+    except ImportError as exc:
+        raise RuntimeError(
+            "twscrape not installed — install optional extra with `pip install -e '.[x]'`"
+        ) from exc
+
+    handles: list[str] = [str(h).lstrip("@").strip() for h in (src.get("handles") or []) if str(h).strip()]
+    max_per_handle = int(src.get("max_per_handle", 3))
+    category = src.get("category", "people")
+    weight = int(src.get("weight", 5))
+    name = src.get("name", "X (AI Voices)")
+    source_id = src.get("id", "x-ai-voices")
+
+    async def _fetch_async() -> list[RawItem]:
+        collected: list[RawItem] = []
+        with tempfile.TemporaryDirectory(prefix="twscrape_") as tmpdir:
+            db_path = os.path.join(tmpdir, "accounts.db")
+            api = API(db_path)
+            await api.pool.add_account(
+                username="aih_burner",
+                password="unused_cookie_mode",
+                email="burner@example.invalid",
+                email_password="unused_cookie_mode",
+                cookies=cookies,
+            )
+            await api.pool.login_all()
+            for handle in handles:
+                user = await api.user_by_login(handle)
+                if not user:
+                    continue
+                fetched = 0
+                async for tweet in api.user_tweets(user.id, limit=max(5, max_per_handle * 2)):
+                    if getattr(tweet, "retweetedTweet", None) is not None:
+                        continue
+                    text = strip_html(getattr(tweet, "rawContent", "") or "")
+                    if not text:
+                        continue
+                    tweet_id = str(getattr(tweet, "id", ""))
+                    if not tweet_id:
+                        continue
+                    url = f"https://x.com/{handle}/status/{tweet_id}"
+                    title = f"@{handle}: {text[:110]}{'…' if len(text) > 110 else ''}"
+                    ts = parse_timestamp(getattr(tweet, "date", None))
+                    collected.append(
+                        RawItem(
+                            title=title,
+                            url=url,
+                            source=name,
+                            source_id=source_id,
+                            category=category,
+                            weight=weight,
+                            published_at=ts,
+                            snippet=text[:500],
+                        )
+                    )
+                    fetched += 1
+                    if fetched >= max_per_handle:
+                        break
+        return collected
+
+    return asyncio.run(_fetch_async())
+
+
 def collect_all(
     sources: list[dict[str, Any]],
     http_cfg: dict[str, Any],
@@ -421,6 +502,8 @@ def collect_all(
                 items, digest = _collect_deprecation_page(session, src, http_cfg, new_hashes)
                 new_hashes[src["id"]] = digest
                 all_items.extend(items)
+            elif src_type == "x_twscrape":
+                all_items.extend(_collect_x_twscrape(src))
             else:
                 raise ValueError(f"Unsupported source type: {src_type}")
             health.append(SourceHealth(name, True, None))

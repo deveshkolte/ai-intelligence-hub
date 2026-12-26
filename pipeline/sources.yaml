@@ -230,3 +230,71 @@ sources:
     weight: 4
     max_items: 5
     enabled: true
+
+  # Verified zero-auth AI voices (Bluesky native RSS + researcher blogs + YouTube)
+  - id: bsky-karpathy
+    name: Andrej Karpathy (Bluesky)
+    type: rss
+    url: "https://bsky.app/profile/karpathy.bsky.social/rss"
+    category: people
+    weight: 5
+    max_items: 8
+    enabled: true
+
+  - id: bsky-simonw
+    name: Simon Willison (Bluesky)
+    type: rss
+    url: "https://bsky.app/profile/simonwillison.net/rss"
+    category: people
+    weight: 4
+    max_items: 8
+    enabled: true
+
+  - id: ethan-mollick
+    name: One Useful Thing (Mollick)
+    type: rss
+    url: "https://www.oneusefulthing.org/feed"
+    category: people
+    weight: 4
+    max_items: 6
+    enabled: true
+
+  - id: chip-huyen
+    name: Chip Huyen
+    type: rss
+    url: "https://huyenchip.com/feed.xml"
+    category: research
+    weight: 5
+    max_items: 5
+    enabled: true
+
+  - id: eugene-yan
+    name: Eugene Yan
+    type: rss
+    url: "https://eugeneyan.com/rss/"
+    category: agents
+    weight: 4
+    max_items: 5
+    enabled: true
+
+  - id: yt-yannic-kilcher
+    name: YouTube — Yannic Kilcher
+    type: rss
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCZHmQk67mSJgfCCTn7xBfew"
+    category: research
+    weight: 4
+    max_items: 5
+    enabled: true
+
+  # Optional X (Twitter) collector via vladkens/twscrape.
+  # Requires burner account cookie in env/secret X_COOKIES ("auth_token=...; ct0=...").
+  # Skips cleanly when X_COOKIES is not set so the rest of the feed never fails.
+  - id: x-ai-voices
+    name: X (AI Voices)
+    type: x_twscrape
+    category: people
+    weight: 5
+    cookie_env: X_COOKIES
+    handles: ["karpathy", "ylecun", "sama", "OfficialLoganK", "simonw", "_akhaliq"]
+    max_per_handle: 3
+    enabled: true
