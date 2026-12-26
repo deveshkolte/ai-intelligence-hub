@@ -1,0 +1,319 @@
+"""Source collectors with timeouts, retries/backoff, and per-source health."""
+
+from __future__ import annotations
+
+import hashlib
+import time
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from typing import Any
+
+import feedparser
+import requests
+
+from .url_utils import is_safe_http_url, strip_html
+
+ALLOWED_CATEGORIES = frozenset(
+    {
+        "models",
+        "research",
+        "agents",
+        "tools",
+        "open-source",
+        "business",
+        "people",
+        "alerts",
+    }
+)
+
+
+@dataclass
+class RawItem:
+    title: str
+    url: str
+    source: str
+    source_id: str
+    category: str
+    weight: int
+    published_at: str
+    snippet: str = ""
+    other_links: list[str] = field(default_factory=list)
+
+
+@dataclass
+class SourceHealth:
+    source: str
+    ok: bool
+    error: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"source": self.source, "ok": self.ok, "error": self.error}
+
+
+def _now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def parse_timestamp(value: Any) -> str:
+    """Parse common RSS/ISO/epoch timestamps into ISO-8601 UTC string."""
+    if value is None or value == "":
+        return _now_iso()
+    if isinstance(value, (int, float)):
+        return datetime.fromtimestamp(value, tz=timezone.utc).isoformat().replace("+00:00", "Z")
+    if isinstance(value, time.struct_time):
+        return (
+            datetime(*value[:6], tzinfo=timezone.utc)
+            .isoformat()
+            .replace("+00:00", "Z")
+        )
+    raw = str(value).strip()
+    if not raw:
+        return _now_iso()
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+    except ValueError:
+        pass
+    try:
+        dt = parsedate_to_datetime(raw)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+    except (ValueError, TypeError):
+        return _now_iso()
+
+
+def _http_get(
+    session: requests.Session,
+    url: str,
+    *,
+    timeout_sec: int,
+    max_retries: int,
+    backoff_sec: float,
+    params: dict[str, Any] | None = None,
+) -> requests.Response:
+    last_exc: Exception | None = None
+    for attempt in range(max_retries + 1):
+        try:
+            resp = session.get(url, params=params, timeout=timeout_sec)
+            resp.raise_for_status()
+            return resp
+        except requests.RequestException as exc:
+            last_exc = exc
+            if attempt < max_retries:
+                time.sleep(backoff_sec * (2**attempt))
+    raise RuntimeError(f"GET failed after {max_retries + 1} attempts: {last_exc}")
+
+
+def _collect_rss(
+    session: requests.Session,
+    src: dict[str, Any],
+    http_cfg: dict[str, Any],
+) -> list[RawItem]:
+    resp = _http_get(
+        session,
+        src["url"],
+        timeout_sec=http_cfg["timeout_sec"],
+        max_retries=http_cfg["max_retries"],
+        backoff_sec=http_cfg["backoff_sec"],
+    )
+    parsed = feedparser.parse(resp.content)
+    max_items = int(src.get("max_items", 20))
+    items: list[RawItem] = []
+    for entry in parsed.entries[:max_items]:
+        link = entry.get("link", "")
+        if not is_safe_http_url(link):
+            continue
+        title = strip_html(entry.get("title", ""))
+        if not title:
+            continue
+        snippet = strip_html(
+            entry.get("summary") or entry.get("description") or ""
+        )[:500]
+        ts = parse_timestamp(
+            entry.get("published_parsed")
+            or entry.get("updated_parsed")
+            or entry.get("published")
+            or entry.get("updated")
+        )
+        items.append(
+            RawItem(
+                title=title,
+                url=link,
+                source=src["name"],
+                source_id=src["id"],
+                category=src["category"],
+                weight=int(src.get("weight", 3)),
+                published_at=ts,
+                snippet=snippet,
+            )
+        )
+    return items
+
+
+def _collect_hf_daily_papers(
+    session: requests.Session,
+    src: dict[str, Any],
+    http_cfg: dict[str, Any],
+) -> list[RawItem]:
+    resp = _http_get(
+        session,
+        src["url"],
+        timeout_sec=http_cfg["timeout_sec"],
+        max_retries=http_cfg["max_retries"],
+        backoff_sec=http_cfg["backoff_sec"],
+    )
+    data = resp.json()
+    max_items = int(src.get("max_items", 15))
+    items: list[RawItem] = []
+    for row in data[:max_items]:
+        paper = row.get("paper") or {}
+        paper_id = paper.get("id")
+        title = strip_html(paper.get("title") or row.get("title") or "")
+        if not paper_id or not title:
+            continue
+        url = f"https://huggingface.co/papers/{paper_id}"
+        snippet = strip_html(paper.get("summary") or row.get("summary") or "")[:500]
+        ts = parse_timestamp(row.get("publishedAt") or paper.get("publishedAt"))
+        items.append(
+            RawItem(
+                title=title,
+                url=url,
+                source=src["name"],
+                source_id=src["id"],
+                category=src["category"],
+                weight=int(src.get("weight", 4)),
+                published_at=ts,
+                snippet=snippet,
+            )
+        )
+    return items
+
+
+def _collect_hackernews(
+    session: requests.Session,
+    src: dict[str, Any],
+    http_cfg: dict[str, Any],
+) -> list[RawItem]:
+    queries = src.get("queries") or ["LLM"]
+    max_items = int(src.get("max_items", 20))
+    per_query = max(5, max_items // max(1, len(queries)))
+    items: list[RawItem] = []
+    seen_ids: set[str] = set()
+    for query in queries:
+        resp = _http_get(
+            session,
+            src["url"],
+            params={"query": query, "tags": "story", "hitsPerPage": per_query},
+            timeout_sec=http_cfg["timeout_sec"],
+            max_retries=http_cfg["max_retries"],
+            backoff_sec=http_cfg["backoff_sec"],
+        )
+        hits = resp.json().get("hits", [])
+        for hit in hits:
+            oid = str(hit.get("objectID", ""))
+            if not oid or oid in seen_ids:
+                continue
+            seen_ids.add(oid)
+            hn_url = f"https://news.ycombinator.com/item?id={oid}"
+            target_url = hit.get("url") or hn_url
+            if not is_safe_http_url(target_url):
+                continue
+            title = strip_html(hit.get("title", ""))
+            if not title:
+                continue
+            other = [hn_url] if target_url != hn_url else []
+            ts = parse_timestamp(hit.get("created_at") or hit.get("created_at_i"))
+            points = hit.get("points") or 0
+            comments = hit.get("num_comments") or 0
+            items.append(
+                RawItem(
+                    title=title,
+                    url=target_url,
+                    source=src["name"],
+                    source_id=src["id"],
+                    category=src["category"],
+                    weight=int(src.get("weight", 3)),
+                    published_at=ts,
+                    snippet=f"HN points: {points}, comments: {comments}",
+                    other_links=other,
+                )
+            )
+    return items[:max_items]
+
+
+def _collect_deprecation_page(
+    session: requests.Session,
+    src: dict[str, Any],
+    http_cfg: dict[str, Any],
+    prev_hashes: dict[str, str],
+) -> tuple[list[RawItem], str]:
+    resp = _http_get(
+        session,
+        src["url"],
+        timeout_sec=http_cfg["timeout_sec"],
+        max_retries=http_cfg["max_retries"],
+        backoff_sec=http_cfg["backoff_sec"],
+    )
+    plain = strip_html(resp.text)
+    digest = hashlib.sha256(plain.encode("utf-8")).hexdigest()[:16]
+    prev = prev_hashes.get(src["id"])
+    items: list[RawItem] = []
+    if prev and prev != digest:
+        items.append(
+            RawItem(
+                title=f"{src['name']} changed — check for model shutdowns or pricing updates",
+                url=src["url"],
+                source=src["name"],
+                source_id=src["id"],
+                category="alerts",
+                weight=int(src.get("weight", 5)),
+                published_at=_now_iso(),
+                snippet=f"Page content hash changed ({prev[:8]} -> {digest[:8]}).",
+            )
+        )
+    return items, digest
+
+
+def collect_all(
+    sources: list[dict[str, Any]],
+    http_cfg: dict[str, Any],
+    page_hashes: dict[str, str] | None = None,
+) -> tuple[list[RawItem], list[SourceHealth], dict[str, str]]:
+    """Fetch all enabled sources safely; one failure never stops the run."""
+    session = requests.Session()
+    session.headers.update({"User-Agent": http_cfg.get("user_agent", "AIIntelligenceHub/0.1")})
+    all_items: list[RawItem] = []
+    health: list[SourceHealth] = []
+    new_hashes: dict[str, str] = dict(page_hashes or {})
+
+    for src in sources:
+        if not src.get("enabled", True):
+            continue
+        name = src.get("name", src.get("id", "unknown"))
+        src_type = src.get("type")
+        category = src.get("category", "tools")
+        if category not in ALLOWED_CATEGORIES:
+            health.append(SourceHealth(name, False, f"Invalid category: {category}"))
+            continue
+        try:
+            if src_type == "rss":
+                all_items.extend(_collect_rss(session, src, http_cfg))
+            elif src_type == "hf_daily_papers":
+                all_items.extend(_collect_hf_daily_papers(session, src, http_cfg))
+            elif src_type == "hackernews":
+                all_items.extend(_collect_hackernews(session, src, http_cfg))
+            elif src_type == "deprecation_page":
+                items, digest = _collect_deprecation_page(session, src, http_cfg, new_hashes)
+                new_hashes[src["id"]] = digest
+                all_items.extend(items)
+            else:
+                raise ValueError(f"Unsupported source type: {src_type}")
+            health.append(SourceHealth(name, True, None))
+        except Exception as exc:
+            health.append(SourceHealth(name, False, str(exc)[:200]))
+
+    return all_items, health, new_hashes
