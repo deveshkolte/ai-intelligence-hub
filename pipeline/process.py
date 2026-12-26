@@ -32,15 +32,42 @@ def compute_prefilter_score(
     extra_sources: int,
     published_at: str,
     now: datetime | None = None,
+    max_age_penalty: int = 8,
 ) -> int:
-    """Deterministic no-LLM score from the project spec.
+    """Deterministic no-LLM score from the project spec, with capped age decay.
 
-    source_weight (1-5) + keyword_matches + 2 * extra_sources - floor(age_hours / 6)
+    source_weight (1-5) + keyword_matches + 2 * extra_sources - min(floor(age_hours / 6), max_age_penalty)
     """
     ref_now = now or datetime.now(timezone.utc)
     age_hours = max(0.0, (ref_now - _parse_dt(published_at)).total_seconds() / 3600.0)
-    age_penalty = math.floor(age_hours / 6.0)
+    age_penalty = min(math.floor(age_hours / 6.0), int(max_age_penalty))
     return int(weight) + int(keyword_matches) + (2 * int(extra_sources)) - int(age_penalty)
+
+
+def select_diverse_candidates(
+    items: list[dict[str, Any]],
+    *,
+    limit: int = 30,
+    per_source_cap: int = 5,
+) -> list[dict[str, Any]]:
+    """Select top items while capping any single source so feeds stay balanced."""
+    selected: list[dict[str, Any]] = []
+    overflow: list[dict[str, Any]] = []
+    counts: dict[str, int] = {}
+
+    for item in items:
+        if len(selected) >= limit:
+            break
+        src = item.get("source", "unknown")
+        if counts.get(src, 0) < per_source_cap:
+            selected.append(item)
+            counts[src] = counts.get(src, 0) + 1
+        else:
+            overflow.append(item)
+
+    if len(selected) < limit:
+        selected.extend(overflow[: limit - len(selected)])
+    return selected
 
 
 def dedupe_and_score(

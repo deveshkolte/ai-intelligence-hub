@@ -11,7 +11,7 @@ import yaml
 
 from .collect import collect_all
 from .export import export_feed, write_json_atomic
-from .process import dedupe_and_score, merge_with_cache
+from .process import dedupe_and_score, merge_with_cache, select_diverse_candidates
 from .summarize import score_and_enrich
 
 
@@ -61,10 +61,16 @@ def main() -> int:
 
     llm_stats = {"requests_used": 0, "requests_cap": cfg.get("budget", {}).get("max_requests", 80), "scored": 0, "enriched": 0}
     if not args.dry_run and new_for_llm:
-        llm_stats = score_and_enrich(
+        budget_cfg = cfg.get("budget", {})
+        llm_candidates = select_diverse_candidates(
             new_for_llm,
+            limit=int(budget_cfg.get("top_score_limit", 30)),
+            per_source_cap=int(budget_cfg.get("per_source_cap", 5)),
+        )
+        llm_stats = score_and_enrich(
+            llm_candidates,
             cfg.get("ai", {}),
-            cfg.get("budget", {}),
+            budget_cfg,
         )
         all_items.sort(
             key=lambda x: (

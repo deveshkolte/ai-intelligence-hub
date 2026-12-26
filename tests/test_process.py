@@ -1,7 +1,12 @@
 from datetime import datetime, timedelta, timezone
 
-from pipeline.collect import RawItem
-from pipeline.process import compute_prefilter_score, dedupe_and_score, merge_with_cache
+from pipeline.collect import RawItem, parse_timestamp
+from pipeline.process import (
+    compute_prefilter_score,
+    dedupe_and_score,
+    merge_with_cache,
+    select_diverse_candidates,
+)
 
 
 def test_prefilter_score_formula():
@@ -46,3 +51,36 @@ def test_merge_with_cache_retains_30_days_and_skips_seen():
     a_item = next(i for i in all_items if i["id"] == "a")
     assert a_item["summary"] == "cached"
     assert a_item["score"] == 5
+
+
+def test_age_penalty_is_capped():
+    now = datetime(2026, 12, 26, 12, 0, tzinfo=timezone.utc)
+    pub = (now - timedelta(days=10)).isoformat().replace("+00:00", "Z")
+    # Without cap this would be 5 - 40 = -35; capped at 8 => -3
+    assert (
+        compute_prefilter_score(
+            weight=5, keyword_matches=0, extra_sources=0, published_at=pub, now=now
+        )
+        == -3
+    )
+
+
+def test_select_diverse_candidates_caps_single_source():
+    items = (
+        [{"id": f"hn-{i}", "source": "HN", "score": 10 - i} for i in range(10)]
+        + [{"id": f"oa-{i}", "source": "OpenAI", "score": 5 - i} for i in range(3)]
+        + [{"id": f"dm-{i}", "source": "DeepMind", "score": 4 - i} for i in range(3)]
+    )
+    picked = select_diverse_candidates(items, limit=6, per_source_cap=2)
+    sources = [p["source"] for p in picked]
+    assert sources.count("HN") == 2
+    assert sources.count("OpenAI") == 2
+    assert sources.count("DeepMind") == 2
+    assert len(picked) == 6
+
+
+def test_parse_timestamp_handles_iso_rfc2822_and_epoch():
+    assert parse_timestamp("2026-12-26T12:00:00Z") == "2026-12-26T12:00:00Z"
+    assert parse_timestamp("Sat, 26 Dec 2026 12:00:00 GMT") == "2026-12-26T12:00:00Z"
+    assert parse_timestamp(0) == "1970-01-01T00:00:00Z"
+    assert parse_timestamp("not-a-date").endswith("Z")

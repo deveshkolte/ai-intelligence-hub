@@ -19,6 +19,7 @@ budget:
   max_requests: 80
   top_score_limit: 30
   top_enrich_limit: 10
+  per_source_cap: 5
   concurrency: 1
 
 http:
