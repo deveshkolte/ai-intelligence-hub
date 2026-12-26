@@ -13,6 +13,8 @@ import requests
 
 from .collect import ALLOWED_CATEGORIES
 
+PROMPT_VERSION = "v2"
+
 _JSON_BLOCK_RE = re.compile(r"\{.*\}", re.DOTALL)
 
 _SYSTEM_SCORE = (

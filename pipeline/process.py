@@ -103,6 +103,7 @@ def dedupe_and_score(
                 "summary": None,
                 "why_it_matters": None,
                 "term": None,
+                "snippet": raw.snippet.strip()[:280] or None,
                 "_weight": raw.weight,
                 "_snippet": raw.snippet,
             }
@@ -116,6 +117,7 @@ def dedupe_and_score(
             if raw.snippet and raw.snippet not in existing["_snippet"]:
                 combined = f"{existing['_snippet']} {raw.snippet}".strip()
                 existing["_snippet"] = combined[:600]
+                existing["snippet"] = existing["_snippet"][:280] or None
             if _parse_dt(raw.published_at) < _parse_dt(existing["published_at"]):
                 existing["published_at"] = raw.published_at
 

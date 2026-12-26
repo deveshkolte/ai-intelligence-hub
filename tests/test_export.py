@@ -69,4 +69,5 @@ def test_export_feed_matches_schema_v1_contract(tmp_path):
         "summary",
         "why_it_matters",
         "term",
+        "snippet",
     }

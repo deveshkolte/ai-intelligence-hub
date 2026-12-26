@@ -12,7 +12,7 @@ import yaml
 from .collect import collect_all
 from .export import export_feed, write_json_atomic
 from .process import dedupe_and_score, merge_with_cache, select_diverse_candidates
-from .summarize import score_and_enrich
+from .summarize import PROMPT_VERSION, score_and_enrich
 
 
 def _load_yaml(path: Path) -> dict[str, Any]:
@@ -44,8 +44,12 @@ def main() -> int:
     sources = sources_cfg.get("sources", [])
 
     state_file = args.state_dir / "state.json"
-    state = _load_json(state_file, {"items": [], "page_hashes": {}})
-    cached_items = state.get("items", [])
+    state = _load_json(state_file, {"items": [], "page_hashes": {}, "prompt_version": PROMPT_VERSION})
+    if state.get("prompt_version") != PROMPT_VERSION:
+        # Prompt changed: re-triage fresh items under the updated rubric.
+        cached_items = []
+    else:
+        cached_items = state.get("items", [])
     prev_hashes = state.get("page_hashes", {})
 
     raw_items, health, new_hashes = collect_all(
@@ -89,7 +93,11 @@ def main() -> int:
     )
     write_json_atomic(
         state_file,
-        {"items": payload["items"], "page_hashes": new_hashes},
+        {
+            "prompt_version": PROMPT_VERSION,
+            "items": payload["items"],
+            "page_hashes": new_hashes,
+        },
     )
 
     ok_count = sum(1 for h in health if h.ok)
