@@ -1,6 +1,11 @@
 from unittest.mock import MagicMock
 
-from pipeline.summarize import RequestBudget, _validate_score_payload, score_and_enrich
+from pipeline.summarize import (
+    RequestBudget,
+    _SYSTEM_SCORE,
+    _validate_score_payload,
+    score_and_enrich,
+)
 
 
 def _mock_resp(status: int, content: str = ""):
@@ -50,3 +55,10 @@ def test_score_and_enrich_falls_back_to_openrouter(monkeypatch):
     assert items[0]["ai_score"] == 8.5
     assert items[0]["category"] == "agents"
     assert items[0]["summary"].startswith("[AI summary]")
+
+
+def test_score_prompt_downscores_off_topic_posts():
+    lowered = _SYSTEM_SCORE.lower()
+    assert "off-topic" in lowered
+    assert "0-2" in lowered
+    assert "untrusted data" in lowered
