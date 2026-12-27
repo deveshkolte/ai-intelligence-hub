@@ -65,7 +65,8 @@ sources:
     category: open-source
     weight: 4
     max_items: 5
-    enabled: true
+    # Disabled: last release 2025-03-20 (646d stale). Replaced by mistralai/client-python & mistral-common below.
+    enabled: false
 
   - id: deepseek-releases
     name: DeepSeek-V3 Releases
@@ -74,7 +75,8 @@ sources:
     category: open-source
     weight: 5
     max_items: 5
-    enabled: true
+    # Disabled: last release 2025-06-27 (548d stale). DeepSeek news still covered via HN/The Decoder/AI News Radar.
+    enabled: false
 
   - id: qwen3-releases
     name: Qwen3 Releases
@@ -83,7 +85,8 @@ sources:
     category: open-source
     weight: 5
     max_items: 5
-    enabled: true
+    # Disabled: 0 releases published on GitHub. Replaced by QwenLM/qwen-code below.
+    enabled: false
 
   - id: simon-willison
     name: Simon Willison
@@ -110,6 +113,7 @@ sources:
     category: research
     weight: 5
     max_items: 5
+    max_age_days: 365
     enabled: true
 
   - id: interconnects
@@ -146,7 +150,8 @@ sources:
     category: people
     weight: 5
     max_items: 5
-    enabled: true
+    # Disabled: last upload 2025-02-27 (667d stale) and YouTube RSS frequently returns 503 on CI.
+    enabled: false
 
   - id: hf-daily-papers
     name: Hugging Face Daily Papers
@@ -220,7 +225,8 @@ sources:
     url: "https://ai.google.dev/gemini-api/docs/deprecations"
     category: alerts
     weight: 5
-    enabled: true
+    # Disabled: JS-rendered SPA returns 0 table rows. Replaced by googleapis/python-genai releases below.
+    enabled: false
 
   - id: openai-status
     name: OpenAI Status
@@ -239,7 +245,8 @@ sources:
     category: people
     weight: 5
     max_items: 8
-    enabled: true
+    # Disabled: last post 2023-05-27 (1310d stale).
+    enabled: false
 
   - id: bsky-simonw
     name: Simon Willison (Bluesky)
@@ -266,7 +273,8 @@ sources:
     category: research
     weight: 5
     max_items: 5
-    enabled: true
+    # Disabled: last post 2025-01-16 (710d stale).
+    enabled: false
 
   - id: eugene-yan
     name: Eugene Yan
@@ -294,7 +302,8 @@ sources:
     category: people
     weight: 5
     max_items: 5
-    enabled: true
+    # Disabled: RSS stopped updating 2026-09-09. Actively mirrored in Latent Space below.
+    enabled: false
 
   - id: latent-space
     name: Latent Space
@@ -504,6 +513,7 @@ sources:
     category: open-source
     weight: 2
     keywords: ["release", "model", "bug", "error", "outage", "quantization", "transformers", "vllm", "diffusers", "inference", "deprecated"]
+    exclude_keywords: ["how do i", "please help", "beginner", "my account", "login", "billing", "refund"]
     max_items: 8
     max_age_days: 7
     enabled: true
@@ -514,7 +524,8 @@ sources:
     url: "https://community.openai.com/latest.rss"
     category: tools
     weight: 2
-    keywords: ["api", "sdk", "deprecation", "deprecated", "rate limit", "latency", "outage", "breaking", "pricing", "responses api", "realtime", "codex", "webhook"]
+    keywords: ["deprecation", "deprecated", "rate limit", "outage", "breaking", "responses api", "realtime api", "release", "regression", "pricing", "webhook"]
+    exclude_keywords: ["request for free", "verification fail", "phone verification", "lockout", "banned", "billing", "refund", "cancel subscription", "my account", "please help", "make my game", "free access", "plus user"]
     max_items: 8
     max_age_days: 7
     enabled: true
@@ -525,7 +536,8 @@ sources:
     url: "https://forum.langchain.com/latest.rss"
     category: agents
     weight: 2
-    keywords: ["release", "langgraph", "bug", "regression", "breaking", "mcp", "agent", "memory", "latency", "deprecated"]
+    keywords: ["release", "langgraph", "regression", "breaking", "mcp", "deprecated", "memory", "latency", "bug"]
+    exclude_keywords: ["how do i", "please help", "beginner", "tutorial question", "billing", "my account"]
     max_items: 8
     max_age_days: 7
     enabled: true
@@ -557,7 +569,7 @@ sources:
     category: research
     weight: 5
     max_items: 6
-    max_age_days: 14
+    max_age_days: 180
     enabled: true
 
   - id: bsky-huggingface
@@ -568,6 +580,88 @@ sources:
     weight: 4
     max_items: 6
     max_age_days: 7
+    # Disabled: both huggingface.bsky.social and hf.co RSS return 0 items.
+    enabled: false
+
+  # Active replacement GitHub Releases (verified HTTP 200 & updated Dec 2026)
+  - id: gh-mistral-client-py
+    name: Mistral Python SDK Releases
+    type: rss
+    url: "https://github.com/mistralai/client-python/releases.atom"
+    category: models
+    weight: 4
+    max_items: 5
+    max_age_days: 30
+    enabled: true
+
+  - id: gh-mistral-common
+    name: Mistral Common Releases
+    type: rss
+    url: "https://github.com/mistralai/mistral-common/releases.atom"
+    category: open-source
+    weight: 4
+    max_items: 5
+    max_age_days: 30
+    enabled: true
+
+  - id: gh-google-genai
+    name: Google GenAI SDK Releases
+    type: rss
+    url: "https://github.com/googleapis/python-genai/releases.atom"
+    category: models
+    weight: 5
+    max_items: 5
+    max_age_days: 30
+    enabled: true
+
+  - id: gh-anthropic-ts
+    name: Anthropic TS SDK Releases
+    type: rss
+    url: "https://github.com/anthropics/anthropic-sdk-typescript/releases.atom"
+    category: tools
+    weight: 4
+    max_items: 5
+    max_age_days: 30
+    enabled: true
+
+  - id: gh-qwen-code
+    name: Qwen Code Releases
+    type: rss
+    url: "https://github.com/QwenLM/qwen-code/releases.atom"
+    category: agents
+    weight: 5
+    max_items: 5
+    max_age_days: 30
+    enabled: true
+
+  - id: gh-sglang
+    name: SGLang Releases
+    type: rss
+    url: "https://github.com/sgl-project/sglang/releases.atom"
+    category: open-source
+    weight: 5
+    max_items: 5
+    max_age_days: 30
+    enabled: true
+
+  - id: gh-ollama
+    name: Ollama Releases
+    type: rss
+    url: "https://github.com/ollama/ollama/releases.atom"
+    category: open-source
+    weight: 5
+    max_items: 5
+    max_age_days: 30
+    enabled: true
+
+  - id: gh-flash-attention
+    name: FlashAttention Releases
+    type: rss
+    url: "https://github.com/Dao-AILab/flash-attention/releases.atom"
+    category: research
+    weight: 4
+    max_items: 5
+    max_age_days: 30
     enabled: true
 
   # Active primary-source GitHub Releases (verified HTTP 200 & updated Dec 2026)

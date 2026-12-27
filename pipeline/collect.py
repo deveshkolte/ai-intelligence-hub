@@ -139,6 +139,7 @@ def _collect_rss(
     parsed = feedparser.parse(resp.content)
     max_items = int(src.get("max_items", 20))
     keywords = [str(k).lower() for k in (src.get("keywords") or [])]
+    exclude_keywords = [str(k).lower() for k in (src.get("exclude_keywords") or [])]
     skip_shorts = bool(src.get("skip_shorts", "youtube.com/feeds" in src.get("url", "")))
     items: list[RawItem] = []
     for entry in parsed.entries:
@@ -159,9 +160,11 @@ def _collect_rss(
             title = f"{head}…" if len(snippet) > 110 else head
         if not title:
             continue
-        if keywords:
+        if keywords or exclude_keywords:
             hay = f"{title} {snippet}".lower()
-            if not any(kw in hay for kw in keywords):
+            if exclude_keywords and any(ex in hay for ex in exclude_keywords):
+                continue
+            if keywords and not any(kw in hay for kw in keywords):
                 continue
         ts = parse_timestamp(
             entry.get("published_parsed")

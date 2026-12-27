@@ -10,14 +10,15 @@ ai:
     model: "liquid/lfm-3-1.7b:free"
     api_key_env: "OPENROUTER_API_KEY"
   temperature: 0.2
-  max_tokens: 2048
-  timeout_sec: 30
+  max_tokens: 4096
+  timeout_sec: 45
   max_retries: 2
   throttle_sec: 7.0
 
 budget:
   max_requests: 80
   top_score_limit: 30
+  score_batch_size: 5
   top_enrich_limit: 10
   per_source_cap: 5
   concurrency: 1
