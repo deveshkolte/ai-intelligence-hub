@@ -2,7 +2,7 @@
   "prompt_version": "v3",
   "llm_budget": {
     "date": "2026-12-27",
-    "used": 40
+    "used": 60
   },
   "items": [
     {
@@ -275,7 +275,7 @@
       ],
       "category": "research",
       "published_at": "2026-12-26T22:21:35Z",
-      "score": 3,
+      "score": 4,
       "ai_score": 5.0,
       "summary": null,
       "why_it_matters": null,
@@ -298,6 +298,54 @@
       "snippet": null
     },
     {
+      "id": "d42796937840e030336aa932ee7895daa665309e136a34b0f0b3e86e8455b6f6",
+      "title": "@petergyang: I do really like one thing in the Claude app - @nateparrott's Claude Design canvas (you can trigger it with /d…",
+      "url": "https://x.com/petergyang/status/2137030602838958093",
+      "source": "Follow Builders (X Links)",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-27T03:39:34Z",
+      "score": 5,
+      "ai_score": 4.0,
+      "summary": "[AI summary] The user praises Claude’s built‑in Design canvas, accessed via /design, as a tool for iterating on app ideas before coding. They note that other AI coding assistants lack this feature.",
+      "why_it_matters": "It speeds up the design‑to‑implementation cycle for developers.",
+      "term": "Design canvas – a visual workspace for drafting UI/UX before coding.",
+      "snippet": "I do really like one thing in the Claude app - @nateparrott's Claude Design canvas (you can trigger it with /design). I do most of my iterations in the canvas before telling Claude to build the app or feature (the building part is easy now!) Kinda surprising neither Codex nor Ant"
+    },
+    {
+      "id": "5f22c7babe67b44f86313a334002e41bdc9588f27cd80645e2f280f59b1d9b3f",
+      "title": "@petergyang: Best model of 2026: Gemini 4 Neon Best agent of 2026: Grok @bot",
+      "url": "https://x.com/petergyang/status/2136993938712174894",
+      "source": "Follow Builders (X Links)",
+      "other_links": [],
+      "category": "business",
+      "published_at": "2026-12-27T01:13:53Z",
+      "score": 5,
+      "ai_score": 4.0,
+      "summary": "[AI summary] The tweet claims Gemini 4 Neon is the best model of 2026 and Grok @bot is the best agent of 2026.",
+      "why_it_matters": "It highlights the hype surrounding upcoming AI models and agents.",
+      "term": "Gemini 4 Neon – Google’s next‑gen AI model",
+      "snippet": "Best model of 2026: Gemini 4 Neon Best agent of 2026: Grok @bot"
+    },
+    {
+      "id": "33bf0e9d3048b38558d704155ef1e410a13206e8f84dd6718b28a694e7ca64b3",
+      "title": "X post by Peter Yang (@petergyang)",
+      "url": "https://x.com/petergyang/status/2137042084158906650",
+      "source": "Follow Builders (X Links)",
+      "other_links": [
+        "https://x.com/petergyang/status/2137030602838958093",
+        "https://x.com/petergyang/status/2136993938712174894"
+      ],
+      "category": "people",
+      "published_at": "2026-12-27T01:13:53Z",
+      "score": 4,
+      "ai_score": 4.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Link-only reference from follow-builders (raw post text omitted)."
+    },
+    {
       "id": "61370bd397a66a4711660bc4aabd4b3dc34abb7bbb26b321c091328226bb4da9",
       "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
       "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering",
@@ -311,24 +359,6 @@
       "why_it_matters": null,
       "term": null,
       "snippet": null
-    },
-    {
-      "id": "33bf0e9d3048b38558d704155ef1e410a13206e8f84dd6718b28a694e7ca64b3",
-      "title": "X post by Peter Yang (@petergyang)",
-      "url": "https://x.com/petergyang/status/2137042084158906650",
-      "source": "Follow Builders (X Links)",
-      "other_links": [
-        "https://x.com/petergyang/status/2137030602838958093",
-        "https://x.com/petergyang/status/2136993938712174894"
-      ],
-      "category": "people",
-      "published_at": "2026-12-27T01:13:53Z",
-      "score": 3,
-      "ai_score": 4.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Link-only reference from follow-builders (raw post text omitted)."
     },
     {
       "id": "701ef229ed63548a3fd097ba24b76f75f75419c5867475e6106abb1fd6ae23fe",
@@ -379,6 +409,36 @@
       "snippet": "Link-only reference from follow-builders (raw post text omitted)."
     },
     {
+      "id": "9e0cd7f3e4f8af98ce0c752be37b79cfbe41865cc194d4f2cbce6610e1ce12d9",
+      "title": "@zarazhangrui: I forgot to mention, when you sign up for Pomelo now you’ll get - $30 in free credits (enough to make quite a …",
+      "url": "https://x.com/zarazhangrui/status/2136887900273086535",
+      "source": "Follow Builders (X Links)",
+      "other_links": [],
+      "category": "business",
+      "published_at": "2026-12-26T18:12:31Z",
+      "score": 3,
+      "ai_score": 4.0,
+      "summary": "[AI summary] Signing up for Pomelo grants $30 in free credits, a free domain, and free hosting, allowing users to connect sites to their own domains at no cost.",
+      "why_it_matters": "It lowers entry barriers for developers and students to launch and host web projects.",
+      "term": "Free credits – monetary credits provided to use a service without payment.",
+      "snippet": "I forgot to mention, when you sign up for Pomelo now you’ll get - $30 in free credits (enough to make quite a few nice things) - Free domain &amp; hosting - Connect sites to your own domains for free Have fun playing! https://t.co/gp9MGEKNFI"
+    },
+    {
+      "id": "54939d8862727ad40eab54761f1530ed91565455d455e20aedb6a822f403a0c0",
+      "title": "@swyx: elon confirms https://t.co/4ZlOswNLxD",
+      "url": "https://x.com/swyx/status/2136771265012904264",
+      "source": "Follow Builders (X Links)",
+      "other_links": [],
+      "category": "people",
+      "published_at": "2026-12-26T10:29:03Z",
+      "score": 1,
+      "ai_score": 4.0,
+      "summary": "[AI summary — headline only] Elon Musk confirms a statement or claim referenced in a link posted by @swyx.",
+      "why_it_matters": "It signals Musk’s endorsement of the linked content.",
+      "term": "tweet – a short message posted on Twitter.",
+      "snippet": "elon confirms https://t.co/4ZlOswNLxD"
+    },
+    {
       "id": "af991c3353ba07671d3f2f716ef9ea3ebd2b22b6847fe9734e3ef046b5ea13ed",
       "title": "This is what AI should be doing",
       "url": "https://www.youtube.com/shorts/i7cGwjQCk64",
@@ -424,6 +484,21 @@
       "snippet": "Link-only reference from follow-builders (raw post text omitted)."
     },
     {
+      "id": "ad2bf645a42b3cb201a4fab8dd7e959f72c637aa1ba0ee81888eee83addf575c",
+      "title": "@zarazhangrui: Try now: https://t.co/oSAvFHum2Z",
+      "url": "https://x.com/zarazhangrui/status/2136889101190369507",
+      "source": "Follow Builders (X Links)",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-26T18:17:17Z",
+      "score": 2,
+      "ai_score": 3.0,
+      "summary": "[AI summary — headline only] User @zarazhangrui posted a link to try something via Twitter's short URL.",
+      "why_it_matters": "The link may direct users to a new tool, resource, or service worth exploring.",
+      "term": "URL shortener: a service that creates a short link for a longer URL",
+      "snippet": "Try now: https://t.co/oSAvFHum2Z"
+    },
+    {
       "id": "665b56285c189c49c6ff899e6f1485d6b159e65c4b56a5618a1db8e8da86b86f",
       "title": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
       "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
@@ -441,6 +516,81 @@
       "snippet": "HN points: 254, comments: 144"
     },
     {
+      "id": "56c29243b52ee02b7ba7192be33ae9d07954dc434d448b83538ecfefb6091c02",
+      "title": "@thsottiaux: Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4p…",
+      "url": "https://x.com/thsottiaux/status/2136995950824673692",
+      "source": "Follow Builders (X Links)",
+      "other_links": [],
+      "category": "people",
+      "published_at": "2026-12-27T01:21:52Z",
+      "score": 3,
+      "ai_score": 1.0,
+      "summary": "[AI summary] The user reports that a \"Plus reset\" was stuck but has now completed, and that another reset will occur tomorrow for the holidays, scheduled to land at 4 pm PST.",
+      "why_it_matters": "It informs users of the status and timing of a scheduled system reset, helping them plan accordingly.",
+      "term": "Reset – the process of restoring a system or service to a default or initial state.",
+      "snippet": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST. https://t.co/kNRVie2zPr"
+    },
+    {
+      "id": "1f7d402cf7e02aee0b95f9173cd4e9267532a0e199a4d6c1250e566f0ac57c89",
+      "title": "@thsottiaux: Give it 15 mins, should be all set",
+      "url": "https://x.com/thsottiaux/status/2136950577896870018",
+      "source": "Follow Builders (X Links)",
+      "other_links": [],
+      "category": "people",
+      "published_at": "2026-12-26T22:21:35Z",
+      "score": 3,
+      "ai_score": 1.0,
+      "summary": "[AI summary — headline only] The user @thsottiaux states that a 15‑minute effort should resolve the issue.",
+      "why_it_matters": "A quick fix minimizes downtime and keeps projects on schedule.",
+      "term": "timeboxing: limiting a task to a fixed duration",
+      "snippet": "Give it 15 mins, should be all set"
+    },
+    {
+      "id": "ec39d35d4a22599ba69671617e87ba9d155d5a12f19c3da29313fd88c7c4f22b",
+      "title": "@trq212: an example output https://t.co/Ersf44EmxP",
+      "url": "https://x.com/trq212/status/2136923893533376975",
+      "source": "Follow Builders (X Links)",
+      "other_links": [],
+      "category": "business",
+      "published_at": "2026-12-26T20:35:33Z",
+      "score": 3,
+      "ai_score": 1.0,
+      "summary": "[AI summary] The tweet by @trq212 shares an example output via a link.",
+      "why_it_matters": "It demonstrates how to share example outputs in a concise format.",
+      "term": "tweet: a short message posted on Twitter.",
+      "snippet": "an example output https://t.co/Ersf44EmxP"
+    },
+    {
+      "id": "74472238710da9ab29dae2ddf04c2a882e016b2a2702a8a16d6f2afb56bda6be",
+      "title": "@trq212: a prompt I've been liking to avoid slop: while implementing this, keep a running list of the taste and design …",
+      "url": "https://x.com/trq212/status/2136923689232855137",
+      "source": "Follow Builders (X Links)",
+      "other_links": [],
+      "category": "people",
+      "published_at": "2026-12-26T20:34:44Z",
+      "score": 3,
+      "ai_score": 1.0,
+      "summary": "[AI summary] The prompt encourages tracking design choices and taste decisions during implementation, then reporting them with alternatives at the end.",
+      "why_it_matters": "It ensures transparency and helps refine future design decisions.",
+      "term": "slop: unnecessary complexity or inefficiency",
+      "snippet": "a prompt I've been liking to avoid slop: while implementing this, keep a running list of the taste and design decisions you run into that weren't in my prompt. Output them for me at the end, along with the other options you considered for each one."
+    },
+    {
+      "id": "e1e1ade34718488e7f43491751c444dce992bda1f40d373b9d136dec346fa633",
+      "title": "@rauchg: \"You should not own a brain, it's too dangerous! Imagine what it could do.\"",
+      "url": "https://x.com/rauchg/status/2136913902185402858",
+      "source": "Follow Builders (X Links)",
+      "other_links": [],
+      "category": "people",
+      "published_at": "2026-12-26T19:55:50Z",
+      "score": 3,
+      "ai_score": 1.0,
+      "summary": "[AI summary] The tweet warns that owning a brain is too dangerous, urging caution about its potential uses.",
+      "why_it_matters": "It raises concerns about personal autonomy and the ethical limits of cognitive control.",
+      "term": "Brain ownership: control over one's neural data and cognitive processes.",
+      "snippet": "\"You should not own a brain, it's too dangerous! Imagine what it could do.\""
+    },
+    {
       "id": "c61b7f5de8e79e2500a9e74295759fb7a6b3b85d1ce30a248519dbc13c6531a1",
       "title": "Ask HN: What skills do you want to develop or improve in 2027?",
       "url": "https://news.ycombinator.com/item?id=51067587",
@@ -456,6 +606,21 @@
       "snippet": "HN points: 40, comments: 60"
     },
     {
+      "id": "26d0680bfa002c91806e787b56cff0ee5e824fd1f6b2e41b213b4c2847303c93",
+      "title": "X post by Nan Yu (@thenanyu)",
+      "url": "https://x.com/thenanyu/status/2136891860962693282",
+      "source": "Follow Builders (X Links)",
+      "other_links": [],
+      "category": "people",
+      "published_at": "2026-12-26T18:28:15Z",
+      "score": 5,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Link-only reference from follow-builders (raw post text omitted)."
+    },
+    {
       "id": "5948a1ce1ceadb69d10833650651042a3e27ffba344214fedd190e93f97ea92e",
       "title": "X post by Guillermo Rauch (@rauchg)",
       "url": "https://x.com/rauchg/status/2136922186317496670",
@@ -465,22 +630,7 @@
       ],
       "category": "people",
       "published_at": "2026-12-26T19:55:50Z",
-      "score": 2,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Link-only reference from follow-builders (raw post text omitted)."
-    },
-    {
-      "id": "26d0680bfa002c91806e787b56cff0ee5e824fd1f6b2e41b213b4c2847303c93",
-      "title": "X post by Nan Yu (@thenanyu)",
-      "url": "https://x.com/thenanyu/status/2136891860962693282",
-      "source": "Follow Builders (X Links)",
-      "other_links": [],
-      "category": "people",
-      "published_at": "2026-12-26T18:28:15Z",
-      "score": 2,
+      "score": 4,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
@@ -498,7 +648,7 @@
       ],
       "category": "people",
       "published_at": "2026-12-26T18:12:31Z",
-      "score": 2,
+      "score": 4,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
@@ -513,7 +663,7 @@
       "other_links": [],
       "category": "people",
       "published_at": "2026-12-26T15:36:08Z",
-      "score": 2,
+      "score": 4,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
