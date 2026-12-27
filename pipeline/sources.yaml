@@ -323,6 +323,68 @@ sources:
     max_items: 6
     enabled: true
 
+  # Phase 3 verified sources (alan-turing-institute/ai-rss-feeds, follow-builders, ai-news-radar)
+  - id: ati-anthropic-news
+    name: Anthropic News (ATI RSS)
+    type: rss
+    url: "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/anthropic-news.xml"
+    category: models
+    weight: 5
+    max_items: 10
+    max_age_days: 30
+    enabled: true
+
+  - id: ati-mistral-news
+    name: Mistral News (ATI RSS)
+    type: rss
+    url: "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/mistral-news.xml"
+    category: models
+    weight: 5
+    max_items: 10
+    max_age_days: 30
+    enabled: true
+
+  - id: ati-claude-news
+    name: Claude News (ATI RSS)
+    type: rss
+    url: "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/claude-news.xml"
+    category: models
+    weight: 5
+    max_items: 10
+    max_age_days: 30
+    enabled: true
+
+  - id: ati-tldr-ai
+    name: TLDR AI (ATI RSS)
+    type: rss
+    url: "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/tldr-ai.xml"
+    category: tools
+    weight: 4
+    max_items: 10
+    max_age_days: 7
+    enabled: true
+
+  - id: follow-builders-x
+    name: Follow Builders (X Links)
+    type: follow_builders_x
+    url: "https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-x.json"
+    category: people
+    weight: 4
+    max_items: 20
+    max_age_hours: 48
+    max_age_days: 2
+    enabled: true
+
+  - id: ai-news-radar
+    name: AI News Radar
+    type: ai_news_radar
+    url: "https://raw.githubusercontent.com/LearnPrompt/ai-news-radar/master/data/latest-24h.json"
+    category: tools
+    weight: 4
+    max_items: 15
+    max_age_days: 2
+    enabled: true
+
   # Optional X (Twitter) collector via vladkens/twscrape.
   # Requires burner account cookie in env/secret X_COOKIES ("auth_token=...; ct0=...").
   # Skips cleanly when X_COOKIES is not set so the rest of the feed never fails.

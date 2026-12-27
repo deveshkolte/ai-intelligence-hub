@@ -50,9 +50,19 @@ class SourceHealth:
     source: str
     ok: bool
     error: str | None = None
+    status: str = "OK"
+    item_count: int = 0
+    newest_at: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {"source": self.source, "ok": self.ok, "error": self.error}
+        return {
+            "source": self.source,
+            "ok": self.ok,
+            "error": self.error,
+            "status": self.status,
+            "item_count": self.item_count,
+            "newest_at": self.newest_at,
+        }
 
 
 def _now_iso() -> str:
@@ -534,6 +544,147 @@ def _collect_x_twscrape(src: dict[str, Any]) -> list[RawItem]:
     return asyncio.run(_fetch_async())
 
 
+def _collect_follow_builders_x(
+    session: requests.Session,
+    src: dict[str, Any],
+    http_cfg: dict[str, Any],
+) -> list[RawItem]:
+    """Read zarazhangrui/follow-builders feed-x.json safely.
+
+    Rules:
+    - Emit x.com links only.
+    - Dedupe by post ID.
+    - Never publish raw tweet text.
+    - Drop entries older than max_age_hours (default 48h).
+    """
+    resp = _http_get(
+        session,
+        src["url"],
+        timeout_sec=http_cfg["timeout_sec"],
+        max_retries=http_cfg["max_retries"],
+        backoff_sec=http_cfg["backoff_sec"],
+    )
+    data = resp.json()
+    max_age_hours = float(src.get("max_age_hours", 48.0))
+    max_items = int(src.get("max_items", 20))
+    now_ts = datetime.now(timezone.utc)
+    seen_post_ids: set[str] = set()
+    items: list[RawItem] = []
+
+    for author in data.get("x", []):
+        if not isinstance(author, dict):
+            continue
+        handle = str(author.get("handle") or "").lstrip("@").strip()
+        display_name = str(author.get("name") or handle).strip()
+        if not handle:
+            continue
+        for tw in author.get("tweets", []):
+            if not isinstance(tw, dict):
+                continue
+            tid = str(tw.get("id") or "").strip()
+            if not tid or not tid.isdigit() or tid in seen_post_ids:
+                continue
+            created = parse_timestamp(tw.get("createdAt") or tw.get("created_at") or data.get("generatedAt"))
+            try:
+                dt = datetime.fromisoformat(created.replace("Z", "+00:00"))
+                if (now_ts - dt).total_seconds() > max_age_hours * 3600.0:
+                    continue
+            except ValueError:
+                pass
+            seen_post_ids.add(tid)
+            url = f"https://x.com/{handle}/status/{tid}"
+            items.append(
+                RawItem(
+                    title=f"X post by {display_name} (@{handle})",
+                    url=url,
+                    source=src["name"],
+                    source_id=src["id"],
+                    category=src["category"],
+                    weight=int(src.get("weight", 4)),
+                    published_at=created,
+                    snippet="Link-only reference from follow-builders (raw post text omitted).",
+                )
+            )
+            if len(items) >= max_items:
+                return items
+    return items
+
+
+def _collect_ai_news_radar(
+    session: requests.Session,
+    src: dict[str, Any],
+    http_cfg: dict[str, Any],
+) -> list[RawItem]:
+    resp = _http_get(
+        session,
+        src["url"],
+        timeout_sec=http_cfg["timeout_sec"],
+        max_retries=http_cfg["max_retries"],
+        backoff_sec=http_cfg["backoff_sec"],
+    )
+    data = resp.json()
+    rows = data.get("items_ai") or data.get("items") or []
+    max_items = int(src.get("max_items", 15))
+    items: list[RawItem] = []
+    for row in rows[:max_items]:
+        if not isinstance(row, dict):
+            continue
+        url = str(row.get("url") or row.get("link") or "")
+        if not is_safe_http_url(url):
+            continue
+        title = strip_html(row.get("title") or "")
+        if not title:
+            continue
+        summary = strip_html(row.get("summary") or row.get("snippet") or "")[:500]
+        ts = parse_timestamp(
+            row.get("published_at") or row.get("publishedAt") or row.get("date") or data.get("generated_at")
+        )
+        items.append(
+            RawItem(
+                title=title,
+                url=url,
+                source=src["name"],
+                source_id=src["id"],
+                category=src["category"],
+                weight=int(src.get("weight", 4)),
+                published_at=ts,
+                snippet=summary,
+            )
+        )
+    return items
+
+
+def _evaluate_source_health(
+    name: str,
+    collected: list[RawItem],
+    src: dict[str, Any],
+) -> SourceHealth:
+    count = len(collected)
+    if count == 0:
+        if src.get("type") == "deprecation_page":
+            return SourceHealth(name, True, None, status="OK", item_count=0, newest_at=None)
+        return SourceHealth(name, True, "No recent items returned", status="STALE", item_count=0, newest_at=None)
+    newest = max(it.published_at for it in collected)
+    max_age_days = float(src.get("max_age_days", 14.0))
+    try:
+        dt = datetime.fromisoformat(newest.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        age_days = (datetime.now(timezone.utc) - dt).total_seconds() / 86400.0
+        if age_days > max_age_days:
+            return SourceHealth(
+                name,
+                True,
+                f"Newest item is {int(age_days)}d old (limit {int(max_age_days)}d)",
+                status="STALE",
+                item_count=count,
+                newest_at=newest,
+            )
+    except ValueError:
+        pass
+    return SourceHealth(name, True, None, status="OK", item_count=count, newest_at=newest)
+
+
 def collect_all(
     sources: list[dict[str, Any]],
     http_cfg: dict[str, Any],
@@ -553,33 +704,38 @@ def collect_all(
         src_type = src.get("type")
         category = src.get("category", "tools")
         if category not in ALLOWED_CATEGORIES:
-            health.append(SourceHealth(name, False, f"Invalid category: {category}"))
+            health.append(SourceHealth(name, False, f"Invalid category: {category}", status="FAIL"))
             continue
+        source_items: list[RawItem] = []
         try:
             if src_type == "rss":
-                all_items.extend(_collect_rss(session, src, http_cfg))
+                source_items = _collect_rss(session, src, http_cfg)
             elif src_type == "hf_daily_papers":
-                all_items.extend(_collect_hf_daily_papers(session, src, http_cfg))
+                source_items = _collect_hf_daily_papers(session, src, http_cfg)
             elif src_type == "hf_trending_models":
-                all_items.extend(_collect_hf_trending_models(session, src, http_cfg))
+                source_items = _collect_hf_trending_models(session, src, http_cfg)
             elif src_type == "arxiv":
-                all_items.extend(_collect_arxiv(session, src, http_cfg))
+                source_items = _collect_arxiv(session, src, http_cfg)
             elif src_type == "hackernews":
-                all_items.extend(_collect_hackernews(session, src, http_cfg))
+                source_items = _collect_hackernews(session, src, http_cfg)
             elif src_type == "deprecation_page":
                 existing_entries = new_hashes.get(src["id"])
                 typed_prev: dict[str, dict[str, dict[str, str]]] = {}
                 if isinstance(existing_entries, dict):
                     typed_prev[src["id"]] = existing_entries
-                items, entries = _collect_deprecation_page(session, src, http_cfg, typed_prev)
+                source_items, entries = _collect_deprecation_page(session, src, http_cfg, typed_prev)
                 new_hashes[src["id"]] = entries
-                all_items.extend(items)
+            elif src_type == "follow_builders_x":
+                source_items = _collect_follow_builders_x(session, src, http_cfg)
+            elif src_type == "ai_news_radar":
+                source_items = _collect_ai_news_radar(session, src, http_cfg)
             elif src_type == "x_twscrape":
-                all_items.extend(_collect_x_twscrape(src))
+                source_items = _collect_x_twscrape(src)
             else:
                 raise ValueError(f"Unsupported source type: {src_type}")
-            health.append(SourceHealth(name, True, None))
+            all_items.extend(source_items)
+            health.append(_evaluate_source_health(name, source_items, src))
         except Exception as exc:
-            health.append(SourceHealth(name, False, str(exc)[:200]))
+            health.append(SourceHealth(name, False, str(exc)[:200], status="FAIL"))
 
     return all_items, health, new_hashes

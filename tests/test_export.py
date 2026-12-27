@@ -55,7 +55,7 @@ def test_export_feed_matches_schema_v1_contract(tmp_path):
     data = json.loads(out.read_text())
     assert set(data.keys()) == {"schema", "generated_at", "health", "items"}
     assert data["schema"] == 1
-    assert set(data["health"][0].keys()) == {"source", "ok", "error"}
+    assert set(data["health"][0].keys()) == {"source", "ok", "error", "status", "item_count", "newest_at"}
     assert set(data["items"][0].keys()) == {
         "id",
         "title",
