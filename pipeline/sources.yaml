@@ -476,6 +476,97 @@ sources:
     max_age_days: 14
     enabled: true
 
+  # Verified zero-auth community & engineering feeds (Lobsters, Discourse forums, Bluesky)
+  - id: lobsters-ai
+    name: Lobsters (AI)
+    type: rss
+    url: "https://lobste.rs/t/ai.rss"
+    category: tools
+    weight: 4
+    max_items: 10
+    max_age_days: 7
+    enabled: true
+
+  - id: lobsters-ml
+    name: Lobsters (ML)
+    type: rss
+    url: "https://lobste.rs/t/ml.rss"
+    category: research
+    weight: 4
+    max_items: 10
+    max_age_days: 14
+    enabled: true
+
+  - id: hf-forum
+    name: Hugging Face Forums
+    type: rss
+    url: "https://discuss.huggingface.co/latest.rss"
+    category: open-source
+    weight: 3
+    max_items: 8
+    max_age_days: 7
+    enabled: true
+
+  - id: openai-forum
+    name: OpenAI Developer Forum
+    type: rss
+    url: "https://community.openai.com/latest.rss"
+    category: tools
+    weight: 3
+    max_items: 8
+    max_age_days: 7
+    enabled: true
+
+  - id: langchain-forum
+    name: LangChain Forum
+    type: rss
+    url: "https://forum.langchain.com/latest.rss"
+    category: agents
+    weight: 3
+    max_items: 8
+    max_age_days: 7
+    enabled: true
+
+  - id: bsky-emollick
+    name: Ethan Mollick (Bluesky)
+    type: rss
+    url: "https://bsky.app/profile/emollick.bsky.social/rss"
+    category: people
+    weight: 4
+    max_items: 6
+    max_age_days: 14
+    enabled: true
+
+  - id: bsky-natolambert
+    name: Nathan Lambert (Bluesky)
+    type: rss
+    url: "https://bsky.app/profile/natolambert.bsky.social/rss"
+    category: models
+    weight: 4
+    max_items: 6
+    max_age_days: 14
+    enabled: true
+
+  - id: bsky-rasbt
+    name: Sebastian Raschka (Bluesky)
+    type: rss
+    url: "https://bsky.app/profile/rasbt.bsky.social/rss"
+    category: research
+    weight: 5
+    max_items: 6
+    max_age_days: 14
+    enabled: true
+
+  - id: bsky-huggingface
+    name: Hugging Face (Bluesky)
+    type: rss
+    url: "https://bsky.app/profile/huggingface.bsky.social/rss"
+    category: open-source
+    weight: 4
+    max_items: 6
+    max_age_days: 7
+    enabled: true
+
   # Optional X (Twitter) collector via Altimis/Scweet (MIT, v5.9.0+).
   # Requires burner account auth_token in secret X_AUTH_TOKEN or X_COOKIES ("auth_token=...").
   # Skips cleanly when unset so the rest of the feed never fails.
