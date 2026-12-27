@@ -30,6 +30,9 @@ export const SourceHealthSchema = z.object({
   source: z.string(),
   ok: z.boolean(),
   error: z.string().nullable(),
+  status: z.enum(['OK', 'STALE', 'FAIL']).optional(),
+  item_count: z.number().optional(),
+  newest_at: z.string().nullable().optional(),
 });
 
 export const FeedItemSchema = z.object({

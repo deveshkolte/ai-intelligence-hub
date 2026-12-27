@@ -35,23 +35,31 @@ export default function HealthScreen() {
         ) : null}
       </View>
 
-      {feed.health.map((entry) => (
-        <View key={entry.source} style={styles.row}>
-          <View style={styles.rowTop}>
-            <View
-              style={[
-                styles.dot,
-                { backgroundColor: entry.ok ? X.green : X.red },
-              ]}
-            />
-            <Text style={styles.sourceName}>{entry.source}</Text>
-            <Text style={[styles.status, { color: entry.ok ? X.green : X.red }]}>
-              {entry.ok ? 'OK' : 'FAIL'}
-            </Text>
+      {feed.health.map((entry) => {
+        const label = entry.status ?? (entry.ok ? 'OK' : 'FAIL');
+        const badgeColor =
+          label === 'OK' ? X.green : label === 'STALE' ? X.amber : X.red;
+        const metaParts: string[] = [];
+        if (typeof entry.item_count === 'number') {
+          metaParts.push(`${entry.item_count} items`);
+        }
+        if (entry.newest_at) {
+          metaParts.push(`newest ${formatRelativeTime(entry.newest_at)}`);
+        }
+        return (
+          <View key={entry.source} style={styles.row}>
+            <View style={styles.rowTop}>
+              <View style={[styles.dot, { backgroundColor: badgeColor }]} />
+              <Text style={styles.sourceName}>{entry.source}</Text>
+              <Text style={[styles.status, { color: badgeColor }]}>{label}</Text>
+            </View>
+            {metaParts.length > 0 ? (
+              <Text style={styles.metaText}>{metaParts.join(' · ')}</Text>
+            ) : null}
+            {entry.error ? <Text style={styles.errorText}>{entry.error}</Text> : null}
           </View>
-          {entry.error ? <Text style={styles.errorText}>{entry.error}</Text> : null}
-        </View>
-      ))}
+        );
+      })}
     </ScrollView>
   );
 }
@@ -83,5 +91,6 @@ const styles = StyleSheet.create({
   dot: { width: 8, height: 8, borderRadius: 4 },
   sourceName: { color: X.text, fontSize: 15, fontWeight: '600', flex: 1 },
   status: { fontSize: 12, fontWeight: '800' },
+  metaText: { color: X.textMuted, fontSize: 12, paddingLeft: 18 },
   errorText: { color: '#FCA5A5', fontSize: 12, paddingLeft: 18 },
 });
