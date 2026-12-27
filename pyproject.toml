@@ -16,6 +16,10 @@ dev = [
 x = [
     "Scweet>=5.9.0",
 ]
+scrape = [
+    "crawl4ai>=0.9.7",
+    "crawlee>=1.11.9",
+]
 
 [tool.setuptools.packages.find]
 include = ["pipeline*"]
