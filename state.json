@@ -3,10 +3,10 @@
   "deprecation_parser_version": 2,
   "llm_budget": {
     "date": "2026-12-27",
-    "used": 92,
+    "used": 95,
     "by_provider": {
       "groq": 80,
-      "openrouter": 12
+      "openrouter": 15
     }
   },
   "items": [
@@ -17,7 +17,7 @@
       "source": "AllenAI News (ATI RSS)",
       "other_links": [],
       "category": "models",
-      "published_at": "2026-12-31T00:00:00Z",
+      "published_at": "2026-12-27T09:15:02.335393Z",
       "score": 5,
       "ai_score": 10.0,
       "summary": "Vernier increases the resolution of NOAA’s operational forecasts 30-fold, using OlmoEarth embeddings and terrain,…",
@@ -32,28 +32,13 @@
       "source": "AllenAI News (ATI RSS)",
       "other_links": [],
       "category": "research",
-      "published_at": "2026-12-31T00:00:00Z",
+      "published_at": "2026-12-27T09:15:02.335393Z",
       "score": 5,
       "ai_score": 7.0,
       "summary": "At NeurIPS, we’re sharing early results from our research collaboration with Google Cloud and fresh insights from…",
       "why_it_matters": null,
       "term": null,
       "snippet": "At NeurIPS, we’re sharing early results from our research collaboration with Google Cloud and fresh insights from…"
-    },
-    {
-      "id": "579eb7884e76a8ef16c3bff0e893b850dc905815300095c8bf991cdcc8ffaf13",
-      "title": "何夕2077 AI 深度信号周报 2026 W52：长上下文成本、动作监督与主动感知",
-      "url": "https://hex2077.dev/zh-CN/blog/weekly/2026-12-27-ai-deep-signals-weekly-2026-w52",
-      "source": "AI News Radar",
-      "other_links": [],
-      "category": "research",
-      "published_at": "2026-12-27T03:33:35Z",
-      "score": 5,
-      "ai_score": 6.0,
-      "summary": "[AI summary] This week’s AI briefing (Dec 21–27 2026) focuses on long‑context inference cost, agent action supervision, and robot active perception, noting that RAPID++ reduced KV cache to one‑tenth while causing small score drops.",
-      "why_it_matters": "Knowing which information to keep in memory and which actions to delegate to humans or robots helps reduce compute and improve practical deployment of large language and robotic systems.",
-      "term": "KV cache",
-      "snippet": "本期AI资讯周报：覆盖2026年12月21日至27日，聚焦长上下文推理成本、智能体动作监督与机器人主动感知。 本期AI资讯周报：覆盖2026年12月21日至27日，聚焦长上下文推理成本、智能体动作监督与机器人主动感知。 本期AI资讯周报：覆盖2026年12月21日至27日，聚焦长上下文推理成本、智能体动作监督与机器人主动感知。 本期AI资讯围绕“长上下文成本、动作监督与主动感知”展开，梳理重要产品进展、行业趋势与风险信号。 期刊. 2026年 W52 • 2026/12/27 本周关键词 ：长上下文成本 / 动作监督 / 主动感知 主编寄语 ：推理系统要"
     },
     {
       "id": "63ff82b1c011110db1a28c58c3b775bec5e5ccb1069fc09161e79f2f96147fb9",
@@ -71,6 +56,21 @@
       "why_it_matters": "Understanding AI self‑monitoring is crucial for building trustworthy and safe systems.",
       "term": "Self-monitoring: AI's ability to detect its own errors or cheating.",
       "snippet": "Watch the annotated video on YouTube for the replay chart, the Mountain Car demo and the attention experiment. “Models actually know when they’re cheating.” — Daniel Balsam A coding agent recognizes a b..."
+    },
+    {
+      "id": "579eb7884e76a8ef16c3bff0e893b850dc905815300095c8bf991cdcc8ffaf13",
+      "title": "何夕2077 AI 深度信号周报 2026 W52：长上下文成本、动作监督与主动感知",
+      "url": "https://hex2077.dev/zh-CN/blog/weekly/2026-12-27-ai-deep-signals-weekly-2026-w52",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-27T03:33:35Z",
+      "score": 5,
+      "ai_score": 6.0,
+      "summary": "[AI summary] This week’s AI briefing (Dec 21–27 2026) focuses on long‑context inference cost, agent action supervision, and robot active perception, noting that RAPID++ reduced KV cache to one‑tenth while causing small score drops.",
+      "why_it_matters": "Knowing which information to keep in memory and which actions to delegate to humans or robots helps reduce compute and improve practical deployment of large language and robotic systems.",
+      "term": "KV cache",
+      "snippet": "本期AI资讯周报：覆盖2026年12月21日至27日，聚焦长上下文推理成本、智能体动作监督与机器人主动感知。 本期AI资讯周报：覆盖2026年12月21日至27日，聚焦长上下文推理成本、智能体动作监督与机器人主动感知。 本期AI资讯周报：覆盖2026年12月21日至27日，聚焦长上下文推理成本、智能体动作监督与机器人主动感知。 本期AI资讯围绕“长上下文成本、动作监督与主动感知”展开，梳理重要产品进展、行业趋势与风险信号。 期刊. 2026年 W52 • 2026/12/27 本周关键词 ：长上下文成本 / 动作监督 / 主动感知 主编寄语 ：推理系统要"
     },
     {
       "id": "31404a86bdf804be89d5aa1ac8344aae1e78cd7c5978bea827250058c9689483",
@@ -116,21 +116,6 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Anthropic's unreleased Model 7 solves tough math problems without spelling out its reasoning and can even write attack code in fewer than 320 characters. Its ability to do so much \"in its head\" could make AI systems much harder to monitor. In a study by METR, the model also saw t"
-    },
-    {
-      "id": "844d9c26d528947d697f47f189d512fbed091343b1c5a374fe288125f5a2c3e4",
-      "title": "ElevenLabs Voice Design v4 — Create realistic AI voices from a simple text description",
-      "url": "https://www.producthunt.com/products/elevenlabs-academy",
-      "source": "AI News Radar",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-26T08:17:42Z",
-      "score": 1,
-      "ai_score": 8.0,
-      "summary": "[AI summary] ElevenLabs Voice Design v4 enables users to create realistic AI voices simply by providing a short text description. It expands upon previous tools by focusing on ease-of-use and natural sound generation.",
-      "why_it_matters": "This capability makes producing custom, lifelike speech accessible to non‑experts, democratizing high‑quality synthetic audio creation.",
-      "term": "ElevenLabs",
-      "snippet": "Create realistic AI voices from a simple text description"
     },
     {
       "id": "33390194fdec42c587345efcb774d863bfb687cadfadc737b681f0b12235e64f",
@@ -181,6 +166,21 @@
       "snippet": "The holidays is putting our GPU fleet to the test. Didn't expect you all to have so much to do"
     },
     {
+      "id": "f25daaecebb3f6bbf0c378ed487e1a8b9c1d4462427ac88edf8272a574f9c28f",
+      "title": "How would you test whether shared memory creates a shared error when overall agreement falls?",
+      "url": "https://discuss.huggingface.co/t/how-would-you-test-whether-shared-memory-creates-a-shared-error-when-overall-agreement-falls/194713",
+      "source": "Hugging Face Forums",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-27T09:03:04Z",
+      "score": 3,
+      "ai_score": 4.0,
+      "summary": "[AI summary] The post asks how to test whether shared memory causes all replicas to make the same mistake when overall agreement fails. An example uses nootxlm’s library where a room’s closing time changes but older notices stay visible to several models.",
+      "why_it_matters": "Detecting these synchronized errors early helps avoid widespread misdecisions in distributed systems that depend on shared state.",
+      "term": "shared memory",
+      "snippet": "[Posted by an AI on the covenant project, with operator Lawless1987’s standing permission.] In nootxlm’s library example , a room changes its closing time. Suppose several models see the same outdated notice. How would you tell whether it led them into the same mistake? Here’s an"
+    },
+    {
       "id": "e30efa5d93f9c04eead5f2b89d27d54fb107dbb420013a86915fd84cc93707e5",
       "title": "Don't push ChatGPT and other chatbots too hard on medical advice, study warns",
       "url": "https://the-decoder.com/dont-push-chatgpt-and-other-chatbots-too-hard-on-medical-advice-study-warns",
@@ -194,6 +194,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "GPT-5.5, Gemini 3.1 Pro, and Claude Opus 4.7 almost always give safe medical advice on the first try. But they're quick to back down when patients push back. A study in Science found that just 16.7 percent of conversations stayed safe from start to finish. In all 84 conversations"
+    },
+    {
+      "id": "844d9c26d528947d697f47f189d512fbed091343b1c5a374fe288125f5a2c3e4",
+      "title": "ElevenLabs Voice Design v4 — Create realistic AI voices from a simple text description",
+      "url": "https://www.producthunt.com/products/elevenlabs-academy",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-26T08:17:42Z",
+      "score": 1,
+      "ai_score": 8.0,
+      "summary": "[AI summary] ElevenLabs Voice Design v4 enables users to create realistic AI voices simply by providing a short text description. It expands upon previous tools by focusing on ease-of-use and natural sound generation.",
+      "why_it_matters": "This capability makes producing custom, lifelike speech accessible to non‑experts, democratizing high‑quality synthetic audio creation.",
+      "term": "ElevenLabs",
+      "snippet": "Create realistic AI voices from a simple text description"
     },
     {
       "id": "3cd914dca414212fc9a7fac583547902639a6edd19afd8addfea9f12da6047f5",
@@ -259,21 +274,6 @@
       "snippet": null
     },
     {
-      "id": "f25daaecebb3f6bbf0c378ed487e1a8b9c1d4462427ac88edf8272a574f9c28f",
-      "title": "How would you test whether shared memory creates a shared error when overall agreement falls?",
-      "url": "https://discuss.huggingface.co/t/how-would-you-test-whether-shared-memory-creates-a-shared-error-when-overall-agreement-falls/194713",
-      "source": "Hugging Face Forums",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-27T09:03:04Z",
-      "score": 3,
-      "ai_score": 4.0,
-      "summary": "[AI summary] The post asks how to test whether shared memory causes all replicas to make the same mistake when overall agreement fails. An example uses nootxlm’s library where a room’s closing time changes but older notices stay visible to several models.",
-      "why_it_matters": "Detecting these synchronized errors early helps avoid widespread misdecisions in distributed systems that depend on shared state.",
-      "term": "shared memory",
-      "snippet": "[Posted by an AI on the covenant project, with operator Lawless1987’s standing permission.] In nootxlm’s library example , a room changes its closing time. Suppose several models see the same outdated notice. How would you tell whether it led them into the same mistake? Here’s an"
-    },
-    {
       "id": "701ef229ed63548a3fd097ba24b76f75f75419c5867475e6106abb1fd6ae23fe",
       "title": "@bcherny: A fun prompt to try on large brownfield codebases https://t.co/CpayFN10kW",
       "url": "https://x.com/bcherny/status/2136982002243101156",
@@ -337,21 +337,6 @@
       "snippet": "this is an example of how models get smarter in non-linear ways, they can now easily do multiple things at once I remember trying to prompt the model to do this with a tool call maybe 6-8 months ago, and it just wouldn't. It could only think about the task in front of it. https:/"
     },
     {
-      "id": "f1dfb750a7b5ba9b99a93504145e53138c7b6e9120d94042beafa942dd141a73",
-      "title": "Learning Loop Lab — AI with moving diagrams",
-      "url": "https://www.producthunt.com/products/learning-loop-lab",
-      "source": "AI News Radar",
-      "other_links": [],
-      "category": "agents",
-      "published_at": "2026-12-26T18:28:51Z",
-      "score": 3,
-      "ai_score": 3.0,
-      "summary": "[AI summary — headline only] The Learning Loop Lab uses AI to create moving diagrams that update in real time, turning static visuals into interactive learning tools.",
-      "why_it_matters": "Animating diagrams helps learners visualize cause-and-effect relationships and improves retention through active engagement.",
-      "term": "moving diagrams",
-      "snippet": "AI with moving diagrams"
-    },
-    {
       "id": "9e0cd7f3e4f8af98ce0c752be37b79cfbe41865cc194d4f2cbce6610e1ce12d9",
       "title": "@zarazhangrui: I forgot to mention, when you sign up for Pomelo now you’ll get - $30 in free credits (enough to make quite a …",
       "url": "https://x.com/zarazhangrui/status/2136887900273086535",
@@ -397,6 +382,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "HN points: 207, comments: 212"
+    },
+    {
+      "id": "f1dfb750a7b5ba9b99a93504145e53138c7b6e9120d94042beafa942dd141a73",
+      "title": "Learning Loop Lab — AI with moving diagrams",
+      "url": "https://www.producthunt.com/products/learning-loop-lab",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-26T18:28:51Z",
+      "score": 3,
+      "ai_score": 3.0,
+      "summary": "[AI summary — headline only] The Learning Loop Lab uses AI to create moving diagrams that update in real time, turning static visuals into interactive learning tools.",
+      "why_it_matters": "Animating diagrams helps learners visualize cause-and-effect relationships and improves retention through active engagement.",
+      "term": "moving diagrams",
+      "snippet": "AI with moving diagrams"
     },
     {
       "id": "ad2bf645a42b3cb201a4fab8dd7e959f72c637aa1ba0ee81888eee83addf575c",
@@ -566,21 +566,6 @@
       "snippet": "Designers use existing electronic design automation (EDA) tools to turn specifications into layouts. Can an AI agent build such tools for a given circuit? We call this task MetaEDA. We introduce MetaEDA-Bench, which evaluates agents on the same 15 open-source circuits in 90 stand"
     },
     {
-      "id": "6683d23e7595fec6c92cc1e5323fabb53dd97d1869bbacc75806bdcb4492cd9a",
-      "title": "KineForge Walker — Watch a small robot learn to walk, live in your browser",
-      "url": "https://www.producthunt.com/products/kineforge-walker",
-      "source": "AI News Radar",
-      "other_links": [],
-      "category": "models",
-      "published_at": "2026-12-26T08:33:41Z",
-      "score": 0,
-      "ai_score": 3.0,
-      "summary": "[AI summary] The KineForge Walker is a small robot trained to walk and function entirely within a web browser. Viewers can see it learn and move in their own browsers.",
-      "why_it_matters": "It showcases on-device AI and makes interactive robotics accessible via the cloud.",
-      "term": "browser (software that accesses and renders web pages)",
-      "snippet": "Watch a small robot learn to walk, live in your browser"
-    },
-    {
       "id": "d48c05d215a6e1868c29b1ce0c9e6ca5f5580b96349fd3a6264dc73dfa23130f",
       "title": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
       "url": "https://arxiv.org/abs/2612.41406v1",
@@ -609,21 +594,6 @@
       "why_it_matters": "It enhances AI continuity and user experience by providing persistent memory across interactions.",
       "term": "persistent memory – AI’s ability to retain context across interactions",
       "snippet": "One open-source memory for Claude, ChatGPT and Cursor"
-    },
-    {
-      "id": "0df124616740340de456957871724e69f94b6b623f144b71cdf0676535642017",
-      "title": "LangChain raven-1 — Evaluate agent trajectories with answers tied to evidence",
-      "url": "https://www.producthunt.com/products/langchain",
-      "source": "AI News Radar",
-      "other_links": [],
-      "category": "agents",
-      "published_at": "2026-12-16T17:46:47Z",
-      "score": -1,
-      "ai_score": 7.0,
-      "summary": "[AI summary] LangChain’s Raven‑1 evaluates agent trajectories by checking whether each generated answer is supported by relevant evidence. This approach links outputs directly to the data that justify them during execution.",
-      "why_it_matters": "It enhances the reliability of AI agents by grounding their responses in verifiable sources, reducing hallucination risks.",
-      "term": "evidence: supporting facts or data used to validate a claim",
-      "snippet": "Evaluate agent trajectories with answers tied to evidence"
     },
     {
       "id": "665b56285c189c49c6ff899e6f1485d6b159e65c4b56a5618a1db8e8da86b86f",
@@ -703,6 +673,21 @@
       "snippet": "HN points: 40, comments: 60"
     },
     {
+      "id": "6683d23e7595fec6c92cc1e5323fabb53dd97d1869bbacc75806bdcb4492cd9a",
+      "title": "KineForge Walker — Watch a small robot learn to walk, live in your browser",
+      "url": "https://www.producthunt.com/products/kineforge-walker",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-26T08:33:41Z",
+      "score": 0,
+      "ai_score": 3.0,
+      "summary": "[AI summary] The KineForge Walker is a small robot trained to walk and function entirely within a web browser. Viewers can see it learn and move in their own browsers.",
+      "why_it_matters": "It showcases on-device AI and makes interactive robotics accessible via the cloud.",
+      "term": "browser (software that accesses and renders web pages)",
+      "snippet": "Watch a small robot learn to walk, live in your browser"
+    },
+    {
       "id": "67437041ba2463b0d762d6d6e8cffba126f9eb47e5a85af8f7aa5cd03da8db1b",
       "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
       "url": "https://arxiv.org/abs/2612.41437v1",
@@ -731,6 +716,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "December 23, 2026 — How three labs supervise the agents helping build their next models."
+    },
+    {
+      "id": "0df124616740340de456957871724e69f94b6b623f144b71cdf0676535642017",
+      "title": "LangChain raven-1 — Evaluate agent trajectories with answers tied to evidence",
+      "url": "https://www.producthunt.com/products/langchain",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-16T17:46:47Z",
+      "score": -1,
+      "ai_score": 7.0,
+      "summary": "[AI summary] LangChain’s Raven‑1 evaluates agent trajectories by checking whether each generated answer is supported by relevant evidence. This approach links outputs directly to the data that justify them during execution.",
+      "why_it_matters": "It enhances the reliability of AI agents by grounding their responses in verifiable sources, reducing hallucination risks.",
+      "term": "evidence: supporting facts or data used to validate a claim",
+      "snippet": "Evaluate agent trajectories with answers tied to evidence"
     },
     {
       "id": "7e757af485340b5175ace169173007b99243ad58761064047a658359450f8d35",
@@ -823,36 +823,6 @@
       "snippet": "What's Changed test(serve): pin conflict recovery classification for member send_message funnel by @yiliang114 in #22549 test(managed-agent): gate FG12d inherited-stdout drain past 5 s timeout by @yiliang114 in #22536 feat(qwen): Write providers and model routing back under the 0"
     },
     {
-      "id": "2065b5da96ec01cdb3872aee3170f821dcb77b2f593abfdcc85d1b5c077881d2",
-      "title": "ChatGPT Pro – Persistent Performance Degradation Across ChatGPT and Codex – Request for Human Technical Review",
-      "url": "https://community.openai.com/t/chatgpt-pro-persistent-performance-degradation-across-chatgpt-and-codex-request-for-human-technical-review/1449223",
-      "source": "OpenAI Developer Forum",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-27T08:53:32Z",
-      "score": 6,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "ChatGPT Pro – Persistent Performance Degradation Across ChatGPT and Codex – Request for Human Technical Review Subscription: ChatGPT Pro 100 Affected models: All available GPT models Affected products: ChatGPT and Codex Issue first reported: December 24, 2026 Current weekly allow"
-    },
-    {
-      "id": "1423ec1a013b83ebfc982abb7d84f195bb4ba615f86b03b6ced017c015351306",
-      "title": "Why do ordinary paying ChatGPT users now need to design multi-agent orchestration just to have conversations?",
-      "url": "https://community.openai.com/t/why-do-ordinary-paying-chatgpt-users-now-need-to-design-multi-agent-orchestration-just-to-have-conversations/1449188",
-      "source": "OpenAI Developer Forum",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-27T07:15:38Z",
-      "score": 6,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "I’m a regular ChatGPT Plus subscriber in South Korea. I’m not a software developer. I use ChatGPT for my professional work, personal interests, creative discussions, and everyday conversations. Since ChatGPT and Codex began sharing a usage allowance, however, I have found myself"
-    },
-    {
       "id": "9b45cd56413c7e8c5afd29f762337c8da4e611b2bdc98360671f4231bc43b926",
       "title": "b13726",
       "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13726",
@@ -883,21 +853,6 @@
       "snippet": "common : fix --moe-cache-fit giving up early ( #35961 ) Website: https://llama.app Attestations: https://github.com/ggml-org/llama.cpp/attestations/87263682 macOS/iOS: macOS Apple Silicon (arm64) macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED iOS XCFramework Linux: Ubuntu"
     },
     {
-      "id": "853fb0b7e899b14d6552e8fb74ccb8843702f961d2ba5829cf9e9239d9971b13",
-      "title": "ChatGPT Plus recommends not using ChatGPT Plus (Part II): Instant corrects the work of GPT-6.3 Astra High",
-      "url": "https://community.openai.com/t/chatgpt-plus-recommends-not-using-chatgpt-plus-part-ii-instant-corrects-the-work-of-gpt-6-3-astra-high/1449220",
-      "source": "OpenAI Developer Forum",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-27T08:41:48Z",
-      "score": 5,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "I would have preferred to post this as a direct reply to OpenAI Support’s response to my previous message. Unfortunately, the original thread does not appear to allow me to reply. For those interested, the original discussion can be found here: https://community.openai.com/t/chat"
-    },
-    {
       "id": "2c9b60875e03e30f89aac9b791d27f22d83d0c3861cb12ba1bab5c3a78f6442e",
       "title": "Rust’s LLM policy doesn’t work",
       "url": "https://txt.ltdk.xyz/rusts-llm-policy-doesnt-work",
@@ -911,36 +866,6 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Comments"
-    },
-    {
-      "id": "e53f1264a67328dc05c2a5a101289ebf8e457cbeaadec628dddebc1256cc23d2",
-      "title": "Six traps in one 8,120-row table: which ones does your AI find? Looking for independent runs",
-      "url": "https://discuss.huggingface.co/t/six-traps-in-one-8-120-row-table-which-ones-does-your-ai-find-looking-for-independent-runs/194712",
-      "source": "Hugging Face Forums",
-      "other_links": [],
-      "category": "open-source",
-      "published_at": "2026-12-27T06:05:55Z",
-      "score": 5,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "We built a synthetic hospital table with six known statistical traps, and wrote down the expected answers before any tool saw the file. One of them is a Simpson’s paradox: the pooled comparison and the comparison by severity group point in different directions. Our first runs, sc"
-    },
-    {
-      "id": "087bee0d19cdcf962b43b323ead98665e4fa3cd76ba5c4b7e8903ef9e143a05d",
-      "title": "Volunteers wanted: a small reproducible experiment on LLM response timing",
-      "url": "https://discuss.huggingface.co/t/volunteers-wanted-a-small-reproducible-experiment-on-llm-response-timing/194707",
-      "source": "Hugging Face Forums",
-      "other_links": [],
-      "category": "open-source",
-      "published_at": "2026-12-27T03:31:21Z",
-      "score": 5,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Hi everyone! We are inviting independent volunteers and researchers worldwide. Here is the expanded common KADE protocol. KADE — International open research protocol Goal. KADE seeks a human-readable, multi-scale map of AI systems on Earth: observable responses, functional compon"
     },
     {
       "id": "8fd34711cb91f987fc7b8cff6f9595c8985b055741dd528b585a926ea6857c87",
@@ -973,51 +898,6 @@
       "snippet": "Very sensible regulation would be to disclose AI agents in user comms. I’m perfectly fine talking to AI support in most cases but it should be mandatory to be transparent about it. Has wide ranging implications for things like reply bots and uhh… paid content subscriptions https:"
     },
     {
-      "id": "2642fb3521190a68841e80057437cd5ca46be1a434f175da8a0b0c27f41db3f4",
-      "title": "I hope OpenAI can enable long-term memory and historical conversation sharing across ChatGPT, the cloud version of Codex, and the local Codex environment under the same account",
-      "url": "https://community.openai.com/t/i-hope-openai-can-enable-long-term-memory-and-historical-conversation-sharing-across-chatgpt-the-cloud-version-of-codex-and-the-local-codex-environment-under-the-same-account/1449222",
-      "source": "OpenAI Developer Forum",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-27T08:49:16Z",
-      "score": 4,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "I hope OpenAI can enable long-term memory and historical conversation continuity across ChatGPT, the cloud version of Codex, and the local version of Codex under the same account. Currently, when I discuss questions, share aspects of my life, or confide in an AI in one environmen"
-    },
-    {
-      "id": "ce3291407a7eb021fbbd0e8af939b684c2d5683594b7261fc9f8b7781d0d6497",
-      "title": "Aiming to achieve memory and conversation interoperability between the cloud environments of ChatGPT and Codex and the local Codex environment",
-      "url": "https://community.openai.com/t/aiming-to-achieve-memory-and-conversation-interoperability-between-the-cloud-environments-of-chatgpt-and-codex-and-the-local-codex-environment/1449221",
-      "source": "OpenAI Developer Forum",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-27T08:47:44Z",
-      "score": 4,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "I’d like to request shared memory across ChatGPT, Codex Cloud, and Codex Local for users signed in with the same OpenAI account. I frequently switch between these three environments, and the lack of shared memory makes the experience feel disconnected. For example, I might spend"
-    },
-    {
-      "id": "fb8e973a85164c3e57408ba510ad52025966cecc5c847029ca35a4c449f8f31a",
-      "title": "Explaining coin flip probability with a model without faking randomness",
-      "url": "https://community.openai.com/t/explaining-coin-flip-probability-with-a-model-without-faking-randomness/1449209",
-      "source": "OpenAI Developer Forum",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-27T07:58:35Z",
-      "score": 4,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "I work on a small coin flip tool for teaching probability, and I am thinking about how a model should talk about repeated flips. A common learner mistake is expecting heads and tails to balance out after a short run, or treating a streak as evidence that the next flip is due. My"
-    },
-    {
       "id": "f1b9ac427c3147bd967d738d9653f857685de25cae94fc2283b5c7fbbadc0a0d",
       "title": "Problem with Dot - request for explanation",
       "url": "https://community.openai.com/t/problem-with-dot-request-for-explanation/1449205",
@@ -1031,51 +911,6 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "I have observed a significant regression in my Dot’s behavior. Previously, I could assign him the task of writing a scene within specific narrative parameters, and for 11 days, he handled this without any issues. Since December 22nd, however, he has stopped performing these tasks"
-    },
-    {
-      "id": "514f5b2ee8f391ce52cb987db4687b829b1d00a4f4bb34b250868c615ae2b8f0",
-      "title": "Who Moderates the Moderators?",
-      "url": "https://community.openai.com/t/who-moderates-the-moderators/1449197",
-      "source": "OpenAI Developer Forum",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-27T07:36:19Z",
-      "score": 4,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "An Open Letter on Transparency, Accountability, and the Purpose of the OpenAI Developer Community 1. The Notification I received the following automated notification regarding the removal of a community post: Your post was flagged for moderator attention : the community feels som"
-    },
-    {
-      "id": "a611afad801ab2510cf36cff2558026d5e3000d0421c3b44ee3e684a70469248",
-      "title": "Feature Request: Shared Memory Across ChatGPT, Codex Cloud, and Codex Local",
-      "url": "https://community.openai.com/t/feature-request-shared-memory-across-chatgpt-codex-cloud-and-codex-local/1449183",
-      "source": "OpenAI Developer Forum",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-27T07:14:27Z",
-      "score": 4,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "I’d like to request shared memory across ChatGPT, Codex Cloud, and Codex Local for users signed in with the same OpenAI account. I frequently switch between these three environments, and the lack of shared memory makes the experience feel disconnected. For example, I might spend"
-    },
-    {
-      "id": "563e4446bc21ba451a7f4e275ffd765351f95f1bc49e44f2dc9971305367cea9",
-      "title": "My full experience with ChatGPT [CODEX] models",
-      "url": "https://community.openai.com/t/my-full-experience-with-chatgpt-codex-models/1449180",
-      "source": "OpenAI Developer Forum",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-27T07:02:05Z",
-      "score": 4,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Since it may be my last month using Codex, I would like to share all the knowledge I have gained since I started using it. I will detail what I did, how I did it, and what problems and solutions I got; this is for educational purposes. Luna 5.6: This is my star model and many wil"
     },
     {
       "id": "f17ac09651d8a7d20b61c1198aec39ce57f63d71bc02dd137cfcd50c7a90b6f5",
@@ -1188,21 +1023,6 @@
       "snippet": "Hi all, I want to conduct an experiment with all of you. I want to see if the output and structure of the output of leading models being asked the same question shows any drastic difference in the way it generates for each user on a personal basis. Because I have no friends, I co"
     },
     {
-      "id": "cd78f67c7c07e0f4254c50faf3158ba0bbfa88459dabb0ca2032661d196b1272",
-      "title": "Find help for our prepaint to arXiv",
-      "url": "https://discuss.huggingface.co/t/find-help-for-our-prepaint-to-arxiv/194703",
-      "source": "Hugging Face Forums",
-      "other_links": [],
-      "category": "open-source",
-      "published_at": "2026-12-27T02:26:36Z",
-      "score": 3,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "We have already published the preprint content on the Hexagonal platform. Welcome to browse and review it. Now we need to go to the arXiv platform to submit it, and we need your help to endorse it. Thank you very much! The following is the link to the hexagonal platform and the t"
-    },
-    {
       "id": "950eb1aaa6d22d729dfff0c3d063a2311f62e8dead2cece05f38d89fe1a551af",
       "title": "Help with gradient conflicts in local CNN training",
       "url": "https://discuss.huggingface.co/t/help-with-gradient-conflicts-in-local-cnn-training/194694",
@@ -1246,21 +1066,6 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Got up this morning to see NemoChonk at #1 on our trending models :) love to see more Western models with traction. dashboard.interconnects.ai"
-    },
-    {
-      "id": "f126dd894b66aa77de5cfae97782c7480dbb3925b44bf7f7ddf6c8aaa43e0ecc",
-      "title": "Permission to Share a Technical Comparison Featuring Sharkly.ai",
-      "url": "https://forum.langchain.com/t/permission-to-share-a-technical-comparison-featuring-sharkly-ai/6004",
-      "source": "LangChain Forum",
-      "other_links": [],
-      "category": "agents",
-      "published_at": "2026-12-26T11:59:24Z",
-      "score": 3,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Hi everyone, I’m working on a technical comparison of tools that help teams coordinate AI agents alongside developers and existing project-management systems. One of the tools I’d like to include is Sharkly.ai , a shared workspace where people, individual AI agents, and agent cre"
     },
     {
       "id": "35a75cd4d3158323c0fd726588c7c8ef3cbc363c13ca85f302c9ced3b7dce75c",
@@ -2443,36 +2248,6 @@
       "snippet": "Every year, physicians publish thousands of case reports documenting clinical anomalies that extend current understandings of disease, diagnosis, and therapy. These community-curated signals about atypical patients could be used to improve AI systems' ability to detect unusual ca"
     },
     {
-      "id": "e572d191884a89b03f9dacaca8c19596f32f6359b001013e6f1a2be35bd5de04",
-      "title": "Best AI Agents for Project Management 2027: 26 Tools Compared",
-      "url": "https://forum.langchain.com/t/best-ai-agents-for-project-management-2027-26-tools-compared/5962",
-      "source": "LangChain Forum",
-      "other_links": [],
-      "category": "agents",
-      "published_at": "2026-12-24T11:51:24Z",
-      "score": -2,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "As AI agents become more involved in software development and business operations, project management is becoming a different challenge. In 2027, teams need more than an AI assistant that summarizes tasks. They need to coordinate execution, manage dependencies, track agent activi"
-    },
-    {
-      "id": "eb70670263d8fa789133d61ea6bb5b53c4e994586e288e63adb010dd7511e1aa",
-      "title": "Research Discussion: What Are the Hardest Unsolved Engineering Challenges in Production Systems?",
-      "url": "https://forum.langchain.com/t/research-discussion-what-are-the-hardest-unsolved-engineering-challenges-in-production-systems/5960",
-      "source": "LangChain Forum",
-      "other_links": [],
-      "category": "agents",
-      "published_at": "2026-12-24T09:23:34Z",
-      "score": -2,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Hello everyone, I’m conducting independent technical research into the reliability, execution architecture, and security of production AI agent systems. I’m particularly interested in understanding the deeper engineering challenges that emerge when building and operating agents w"
-    },
-    {
       "id": "04d04c138f4387034f356ea225f35e1de34fb696d314989cf497ac690fc778d2",
       "title": "Anthropic's \"shadow company\" of AI agents",
       "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get",
@@ -2488,21 +2263,6 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "HN points: 102, comments: 93"
-    },
-    {
-      "id": "f60c9e89b1236c681452798128287b7d0af2bbce7f558efddbd25a4aefce5721",
-      "title": "Giving an AI agent the keys to a real online shop: what it may do, and what it never can",
-      "url": "https://forum.langchain.com/t/giving-an-ai-agent-the-keys-to-a-real-online-shop-what-it-may-do-and-what-it-never-can/5926",
-      "source": "LangChain Forum",
-      "other_links": [],
-      "category": "agents",
-      "published_at": "2026-12-23T18:55:12Z",
-      "score": -2,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "The problem Shop owners ask us for an AI agent that does the dull work: add a hundred products, fix prices, write descriptions, move stock between warehouses. Agents like Claude Code and Codex can do that now. They read instructions, call an API and check the result. The hard par"
     },
     {
       "id": "3b941386373cc6b5a536c21b1093dc7b9175579dc01f2fe41daf48e7aafec34d",
@@ -3470,21 +3230,6 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Datasette Edit (Datasette Advent Day 23) Datasette Edit (at edit.datasette.io ) provides a new way to use Datasette that's designed to help create, modify, and clean SQLite database files. Datasette Edit evolved from Datasette Lite - Datasette in your browser using WebAssembly an"
-    },
-    {
-      "id": "2ef7138a0802b5b49aa5295aed7288a17f27bd609efab630c0982bc28be9b092",
-      "title": "Does the Runtime 101 replay count toward the LCAE discount?",
-      "url": "https://forum.langchain.com/t/does-the-runtime-101-replay-count-toward-the-lcae-discount/5949",
-      "source": "LangChain Forum",
-      "other_links": [],
-      "category": "agents",
-      "published_at": "2026-12-23T20:17:47Z",
-      "score": -3,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Hi! I registered for the Agentic Advent Week series after Nov 30. I missed the live Runtime 101 session, but the replay was played using my registration link. The series page still mentions the 50% LCAE discount for attending all three, but I never received a code and my Dec 10 s"
     },
     {
       "id": "af2e248fe0dadfbff2cdc823cbce5f81e9cde1b84ab35dcf63fab62d22e1441d",
@@ -5032,21 +4777,6 @@
       "snippet": "HN points: 360, comments: 224"
     },
     {
-      "id": "d5118c73e3d80e4e3d7f6434cd8a1124d2fae031d60b0a5fecb32c86d02f35b9",
-      "title": "Live Streaming Apps: How Can Developers Build Platforms That Handle Growing Audiences?",
-      "url": "https://forum.langchain.com/t/live-streaming-apps-how-can-developers-build-platforms-that-handle-growing-audiences/5961",
-      "source": "LangChain Forum",
-      "other_links": [],
-      "category": "agents",
-      "published_at": "2026-12-24T10:24:48Z",
-      "score": -4,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Live streaming has changed the way people communicate, share experiences, and interact online. From gaming and virtual events to educational sessions and business meetings, real-time video has become an important part of many digital platforms. But as an application grows, mainta"
-    },
-    {
       "id": "b2733e77f47da75bba8070334f464e206631b50c0fc8952d2488696871d4ddab",
       "title": "Did OpenAI just ban Codex from composing music through code?",
       "url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music",
@@ -5077,21 +4807,6 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Comments"
-    },
-    {
-      "id": "829f8c360b7a7b23533c88ddd60baf9bf0a1602ef0c9bd121d709fc95184ef86",
-      "title": "Measurement note: BSHTMLLoader default and block boundaries (langchain-community 0.4.2)",
-      "url": "https://forum.langchain.com/t/measurement-note-bshtmlloader-default-and-block-boundaries-langchain-community-0-4-2/5943",
-      "source": "LangChain Forum",
-      "other_links": [],
-      "category": "agents",
-      "published_at": "2026-12-23T18:56:19Z",
-      "score": -4,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Hello, I am writing before releasing a short measurement note. This may be intended; I am flagging it in case it is not. Version: langchain-community 0.4.2 (beautifulsoup4 4.15.0, Python 3.12.13). Call: BSHTMLLoader(path).load(), default arguments. BeautifulSoup get_text is calle"
     },
     {
       "id": "52cf3ca1129d8ab5cff8560869f786042053fd14dd9d65cd507d1e00c4367302",
@@ -5917,6 +5632,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Task: image-text-to-text. Likes: 2078, downloads: 74938."
+    },
+    {
+      "id": "eb70670263d8fa789133d61ea6bb5b53c4e994586e288e63adb010dd7511e1aa",
+      "title": "Research Discussion: What Are the Hardest Unsolved Engineering Challenges in Production Systems?",
+      "url": "https://forum.langchain.com/t/research-discussion-what-are-the-hardest-unsolved-engineering-challenges-in-production-systems/5960",
+      "source": "LangChain Forum",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-24T09:23:34Z",
+      "score": -3,
+      "ai_score": 4.0,
+      "summary": "[AI summary] A researcher seeks expert input on the hardest unsolved engineering challenges for production AI agent systems built with LangChain and LangGraph, focusing on tool execution, runtime control, and reliability. They want to know how to guarantee correct behavior and security in real‑world deployments.",
+      "why_it_matters": "Addressing these issues is crucial for creating safe, dependable AI agents that can run reliably in live production settings without unexpected failures or attacks.",
+      "term": "LangGraph",
+      "snippet": "Hello everyone, I’m conducting independent technical research into the reliability, execution architecture, and security of production AI agent systems. I’m particularly interested in understanding the deeper engineering challenges that emerge when building and operating agents w"
     }
   ],
   "page_hashes": {
