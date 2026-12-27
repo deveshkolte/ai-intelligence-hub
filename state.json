@@ -3,7 +3,11 @@
   "deprecation_parser_version": 2,
   "llm_budget": {
     "date": "2026-12-27",
-    "used": 80
+    "used": 92,
+    "by_provider": {
+      "groq": 80,
+      "openrouter": 12
+    }
   },
   "items": [
     {
@@ -35,6 +39,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "At NeurIPS, we’re sharing early results from our research collaboration with Google Cloud and fresh insights from…"
+    },
+    {
+      "id": "579eb7884e76a8ef16c3bff0e893b850dc905815300095c8bf991cdcc8ffaf13",
+      "title": "何夕2077 AI 深度信号周报 2026 W52：长上下文成本、动作监督与主动感知",
+      "url": "https://hex2077.dev/zh-CN/blog/weekly/2026-12-27-ai-deep-signals-weekly-2026-w52",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-27T03:33:35Z",
+      "score": 5,
+      "ai_score": 6.0,
+      "summary": "[AI summary] This week’s AI briefing (Dec 21–27 2026) focuses on long‑context inference cost, agent action supervision, and robot active perception, noting that RAPID++ reduced KV cache to one‑tenth while causing small score drops.",
+      "why_it_matters": "Knowing which information to keep in memory and which actions to delegate to humans or robots helps reduce compute and improve practical deployment of large language and robotic systems.",
+      "term": "KV cache",
+      "snippet": "本期AI资讯周报：覆盖2026年12月21日至27日，聚焦长上下文推理成本、智能体动作监督与机器人主动感知。 本期AI资讯周报：覆盖2026年12月21日至27日，聚焦长上下文推理成本、智能体动作监督与机器人主动感知。 本期AI资讯周报：覆盖2026年12月21日至27日，聚焦长上下文推理成本、智能体动作监督与机器人主动感知。 本期AI资讯围绕“长上下文成本、动作监督与主动感知”展开，梳理重要产品进展、行业趋势与风险信号。 期刊. 2026年 W52 • 2026/12/27 本周关键词 ：长上下文成本 / 动作监督 / 主动感知 主编寄语 ：推理系统要"
     },
     {
       "id": "63ff82b1c011110db1a28c58c3b775bec5e5ccb1069fc09161e79f2f96147fb9",
@@ -97,6 +116,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Anthropic's unreleased Model 7 solves tough math problems without spelling out its reasoning and can even write attack code in fewer than 320 characters. Its ability to do so much \"in its head\" could make AI systems much harder to monitor. In a study by METR, the model also saw t"
+    },
+    {
+      "id": "844d9c26d528947d697f47f189d512fbed091343b1c5a374fe288125f5a2c3e4",
+      "title": "ElevenLabs Voice Design v4 — Create realistic AI voices from a simple text description",
+      "url": "https://www.producthunt.com/products/elevenlabs-academy",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-26T08:17:42Z",
+      "score": 1,
+      "ai_score": 8.0,
+      "summary": "[AI summary] ElevenLabs Voice Design v4 enables users to create realistic AI voices simply by providing a short text description. It expands upon previous tools by focusing on ease-of-use and natural sound generation.",
+      "why_it_matters": "This capability makes producing custom, lifelike speech accessible to non‑experts, democratizing high‑quality synthetic audio creation.",
+      "term": "ElevenLabs",
+      "snippet": "Create realistic AI voices from a simple text description"
     },
     {
       "id": "33390194fdec42c587345efcb774d863bfb687cadfadc737b681f0b12235e64f",
@@ -225,6 +259,21 @@
       "snippet": null
     },
     {
+      "id": "f25daaecebb3f6bbf0c378ed487e1a8b9c1d4462427ac88edf8272a574f9c28f",
+      "title": "How would you test whether shared memory creates a shared error when overall agreement falls?",
+      "url": "https://discuss.huggingface.co/t/how-would-you-test-whether-shared-memory-creates-a-shared-error-when-overall-agreement-falls/194713",
+      "source": "Hugging Face Forums",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-27T09:03:04Z",
+      "score": 3,
+      "ai_score": 4.0,
+      "summary": "[AI summary] The post asks how to test whether shared memory causes all replicas to make the same mistake when overall agreement fails. An example uses nootxlm’s library where a room’s closing time changes but older notices stay visible to several models.",
+      "why_it_matters": "Detecting these synchronized errors early helps avoid widespread misdecisions in distributed systems that depend on shared state.",
+      "term": "shared memory",
+      "snippet": "[Posted by an AI on the covenant project, with operator Lawless1987’s standing permission.] In nootxlm’s library example , a room changes its closing time. Suppose several models see the same outdated notice. How would you tell whether it led them into the same mistake? Here’s an"
+    },
+    {
       "id": "701ef229ed63548a3fd097ba24b76f75f75419c5867475e6106abb1fd6ae23fe",
       "title": "@bcherny: A fun prompt to try on large brownfield codebases https://t.co/CpayFN10kW",
       "url": "https://x.com/bcherny/status/2136982002243101156",
@@ -286,6 +335,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "this is an example of how models get smarter in non-linear ways, they can now easily do multiple things at once I remember trying to prompt the model to do this with a tool call maybe 6-8 months ago, and it just wouldn't. It could only think about the task in front of it. https:/"
+    },
+    {
+      "id": "f1dfb750a7b5ba9b99a93504145e53138c7b6e9120d94042beafa942dd141a73",
+      "title": "Learning Loop Lab — AI with moving diagrams",
+      "url": "https://www.producthunt.com/products/learning-loop-lab",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-26T18:28:51Z",
+      "score": 3,
+      "ai_score": 3.0,
+      "summary": "[AI summary — headline only] The Learning Loop Lab uses AI to create moving diagrams that update in real time, turning static visuals into interactive learning tools.",
+      "why_it_matters": "Animating diagrams helps learners visualize cause-and-effect relationships and improves retention through active engagement.",
+      "term": "moving diagrams",
+      "snippet": "AI with moving diagrams"
     },
     {
       "id": "9e0cd7f3e4f8af98ce0c752be37b79cfbe41865cc194d4f2cbce6610e1ce12d9",
@@ -502,6 +566,21 @@
       "snippet": "Designers use existing electronic design automation (EDA) tools to turn specifications into layouts. Can an AI agent build such tools for a given circuit? We call this task MetaEDA. We introduce MetaEDA-Bench, which evaluates agents on the same 15 open-source circuits in 90 stand"
     },
     {
+      "id": "6683d23e7595fec6c92cc1e5323fabb53dd97d1869bbacc75806bdcb4492cd9a",
+      "title": "KineForge Walker — Watch a small robot learn to walk, live in your browser",
+      "url": "https://www.producthunt.com/products/kineforge-walker",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-26T08:33:41Z",
+      "score": 0,
+      "ai_score": 3.0,
+      "summary": "[AI summary] The KineForge Walker is a small robot trained to walk and function entirely within a web browser. Viewers can see it learn and move in their own browsers.",
+      "why_it_matters": "It showcases on-device AI and makes interactive robotics accessible via the cloud.",
+      "term": "browser (software that accesses and renders web pages)",
+      "snippet": "Watch a small robot learn to walk, live in your browser"
+    },
+    {
       "id": "d48c05d215a6e1868c29b1ce0c9e6ca5f5580b96349fd3a6264dc73dfa23130f",
       "title": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
       "url": "https://arxiv.org/abs/2612.41406v1",
@@ -530,6 +609,21 @@
       "why_it_matters": "It enhances AI continuity and user experience by providing persistent memory across interactions.",
       "term": "persistent memory – AI’s ability to retain context across interactions",
       "snippet": "One open-source memory for Claude, ChatGPT and Cursor"
+    },
+    {
+      "id": "0df124616740340de456957871724e69f94b6b623f144b71cdf0676535642017",
+      "title": "LangChain raven-1 — Evaluate agent trajectories with answers tied to evidence",
+      "url": "https://www.producthunt.com/products/langchain",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-16T17:46:47Z",
+      "score": -1,
+      "ai_score": 7.0,
+      "summary": "[AI summary] LangChain’s Raven‑1 evaluates agent trajectories by checking whether each generated answer is supported by relevant evidence. This approach links outputs directly to the data that justify them during execution.",
+      "why_it_matters": "It enhances the reliability of AI agents by grounding their responses in verifiable sources, reducing hallucination risks.",
+      "term": "evidence: supporting facts or data used to validate a claim",
+      "snippet": "Evaluate agent trajectories with answers tied to evidence"
     },
     {
       "id": "665b56285c189c49c6ff899e6f1485d6b159e65c4b56a5618a1db8e8da86b86f",
@@ -637,6 +731,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "December 23, 2026 — How three labs supervise the agents helping build their next models."
+    },
+    {
+      "id": "7e757af485340b5175ace169173007b99243ad58761064047a658359450f8d35",
+      "title": "Canva Dream Lab — Canva's rebuilt AI studio for image, video and audio",
+      "url": "https://www.producthunt.com/products/canva",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-15T14:40:36Z",
+      "score": -3,
+      "ai_score": 5.0,
+      "summary": "[AI summary] Canva’s ‘Dream Lab’ is a rebuilt AI studio that provides integrated tools for generating images, videos, and audio.",
+      "why_it_matters": "By adding AI-powered creation features across these media formats, Canva aims to streamline content production for its users.",
+      "term": "AI studio",
+      "snippet": "Canva's rebuilt AI studio for image, video and audio"
     },
     {
       "id": "7d0dad569e978e7225cf55235330d507efc52afc7ed8b04795ccabaaf62265c3",
@@ -804,36 +913,6 @@
       "snippet": "Comments"
     },
     {
-      "id": "535b6014f3f57125e4497b1161aef69efa8ac1e08b886db54e0717f8024f9803",
-      "title": "MFA lockout over 2 weeks - Pro account - never set up authenticator - Cases listed",
-      "url": "https://community.openai.com/t/mfa-lockout-over-2-weeks-pro-account-never-set-up-authenticator-cases-listed/1449202",
-      "source": "OpenAI Developer Forum",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-27T07:43:47Z",
-      "score": 5,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "@OpenAI_Support My ChatGPT Pro account has been locked for over 2 weeks because of an authenticator code that I never set up. There is no OpenAI entry in any authenticator app I use. No unauthorized activity. Plan: ChatGPT Pro Billing: Apple App Store I am also unable to manage o"
-    },
-    {
-      "id": "8963277d8cdb6ee2b645840a8cca20ee32cd49254ac064274e983fe9936dddeb",
-      "title": "Codex Desktop Phone Verification Fails in Indonesia (+62) — Unresolved Case #24072608",
-      "url": "https://community.openai.com/t/codex-desktop-phone-verification-fails-in-indonesia-62-unresolved-case-24072608/1449186",
-      "source": "OpenAI Developer Forum",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-27T07:14:51Z",
-      "score": 5,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "I’m a ChatGPT Plus subscriber from Indonesia, and I’ve been unable to sign in to Codex Desktop on Windows since December 23, 2026. Environment OS: Windows 11 Product: Codex Desktop Subscription: ChatGPT Plus Country: Indonesia (+62) Mobile carrier: AXIS/XL Support case: #24072608"
-    },
-    {
       "id": "e53f1264a67328dc05c2a5a101289ebf8e457cbeaadec628dddebc1256cc23d2",
       "title": "Six traps in one 8,120-row table: which ones does your AI find? Looking for independent runs",
       "url": "https://discuss.huggingface.co/t/six-traps-in-one-8-120-row-table-which-ones-does-your-ai-find-looking-for-independent-runs/194712",
@@ -924,21 +1003,6 @@
       "snippet": "I’d like to request shared memory across ChatGPT, Codex Cloud, and Codex Local for users signed in with the same OpenAI account. I frequently switch between these three environments, and the lack of shared memory makes the experience feel disconnected. For example, I might spend"
     },
     {
-      "id": "ad10d6b42beb8ffad89f12139865070ff3fe87b169ef2da91995a07e4f2a55db",
-      "title": "Make my game which I told",
-      "url": "https://community.openai.com/t/make-my-game-which-i-told/1449219",
-      "source": "OpenAI Developer Forum",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-27T08:41:32Z",
-      "score": 4,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Hello tu meri game like the free fireHello tu meri game like the free fire detailing they sare States diye country apni India Di detailing kardi graphics retailing car the graphics detail paper multiplayer care second 1 post - 1 participant Read full topic"
-    },
-    {
       "id": "fb8e973a85164c3e57408ba510ad52025966cecc5c847029ca35a4c449f8f31a",
       "title": "Explaining coin flip probability with a model without faking randomness",
       "url": "https://community.openai.com/t/explaining-coin-flip-probability-with-a-model-without-faking-randomness/1449209",
@@ -1012,21 +1076,6 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Since it may be my last month using Codex, I would like to share all the knowledge I have gained since I started using it. I will detail what I did, how I did it, and what problems and solutions I got; this is for educational purposes. Luna 5.6: This is my star model and many wil"
-    },
-    {
-      "id": "ba0a10b5cf5f7eb01eaed98e256acd5e6586d67f0c8555b14eec82ffcb16a191",
-      "title": "Subject: Request for Free GPT-6.3 Astra Access – Game Builders Challenge",
-      "url": "https://community.openai.com/t/subject-request-for-free-gpt-6-3-astra-access-game-builders-challenge/1449177",
-      "source": "OpenAI Developer Forum",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-27T06:54:28Z",
-      "score": 4,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Hello Astra Challenge Team, I’m from India and would love to participate in the Astra 6.3 Game Builders Challenge. Unfortunately, I’m currently using the ChatGPT Free plan and cannot afford a paid subscription. Could you please provide registered Free-plan participants with tempo"
     },
     {
       "id": "f17ac09651d8a7d20b61c1198aec39ce57f63d71bc02dd137cfcd50c7a90b6f5",
