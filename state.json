@@ -1,171 +1,10 @@
 {
-  "prompt_version": "v2",
+  "prompt_version": "v3",
+  "llm_budget": {
+    "date": "2026-12-27",
+    "used": 40
+  },
   "items": [
-    {
-      "id": "8eb2666e2af78607231e23afd490a31b99f40a56be458b54a1ebb501e57772e0",
-      "title": "Gemini Deprecations changed — check for model shutdowns or pricing updates",
-      "url": "https://ai.google.dev/gemini-api/docs/deprecations",
-      "source": "Gemini Deprecations",
-      "other_links": [],
-      "category": "alerts",
-      "published_at": "2026-12-26T13:37:26.380121Z",
-      "score": 9,
-      "ai_score": 9.0,
-      "summary": "Page content hash changed (e3eeba21 -> 4320f07f).",
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Page content hash changed (e3eeba21 -> 4320f07f)."
-    },
-    {
-      "id": "46c7cc2a346a8b7bbba2d19e98026bf4f7fa53e72421dbde09e6e6346bc306de",
-      "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
-      "url": "https://arxiv.org/abs/2612.41432v1",
-      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
-      "other_links": [],
-      "category": "research",
-      "published_at": "2026-12-24T18:56:31Z",
-      "score": 2,
-      "ai_score": 9.0,
-      "summary": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. ",
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs."
-    },
-    {
-      "id": "67437041ba2463b0d762d6d6e8cffba126f9eb47e5a85af8f7aa5cd03da8db1b",
-      "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
-      "url": "https://arxiv.org/abs/2612.41437v1",
-      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
-      "other_links": [],
-      "category": "models",
-      "published_at": "2026-12-24T18:58:11Z",
-      "score": 1,
-      "ai_score": 9.0,
-      "summary": "[AI summary] RUA‑R1 is a generalist robot‑use agent trained solely with online reinforcement learning from the Qwen3.8‑27B vision‑language model, scaling across multiple heterogeneous simulators to enhance generalization. The work shows that RL can learn manipulation without costly demonstrations and that simulator diversity can improve robustness.",
-      "why_it_matters": "It demonstrates a scalable, demonstration‑free approach to training versatile robotic agents, potentially speeding up deployment in real‑world settings.",
-      "term": "online reinforcement learning – learning a policy directly from interactions without pre‑labeled data",
-      "snippet": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations. Yet scaling tasks within a single simulator still shares one physical model; training across simulators"
-    },
-    {
-      "id": "45befbe68c0dbf7976d255ca1943edc3e5631bf4ce9d4a62052da11749384096",
-      "title": "[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy",
-      "url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6",
-      "source": "Latent Space",
-      "other_links": [],
-      "category": "models",
-      "published_at": "2026-12-22T03:18:21Z",
-      "score": 0,
-      "ai_score": 9.0,
-      "summary": "December 21, 2026 — Opus leads on intelligence and cost efficiency as developers push back on Anthropic’s pretraining safeguards.",
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "December 21, 2026 — Opus leads on intelligence and cost efficiency as developers push back on Anthropic’s pretraining safeguards."
-    },
-    {
-      "id": "bfaecbca47a232d9a888046ef6c1f38711e0c05486257b4babc516a9e8afc1c4",
-      "title": "v2.24.0",
-      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0",
-      "source": "Anthropic SDK Releases",
-      "other_links": [],
-      "category": "models",
-      "published_at": "2026-12-21T19:31:37Z",
-      "score": 0,
-      "ai_score": 9.0,
-      "summary": "[AI summary] Version 2.24.0 adds new Claude models (claude-opus-5-6, claude-sonnet-5-6), introduces the schema_enforcement_failed stop reason, and adds thinking titles (beta). It also expands delete responses with resource-named ID fields, deprecates the old id field, supports Academy enrollments, adds a cmek_not_approved error code, removes the Admin API key delete endpoint, and updates the Google Cloud clien",
-      "why_it_matters": "These updates improve model availability, error handling, API consistency, and security compliance for developers.",
-      "term": "schema_enforcement_failed – a stop reason indicating schema validation failure",
-      "snippet": "Features api: add claude-opus-5-6, claude-sonnet-5-6, the schema_enforcement_failed stop reason, and thinking titles (beta) api: add resource-named ID fields to more delete responses and deprecate id api: add support for Academy enrollments api: add the cmek_not_approved error co"
-    },
-    {
-      "id": "3eee294636340dc827c550ad1a2f460097448e1e08fcb8730df410222e6ce9a3",
-      "title": "Trending model: ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
-      "url": "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
-      "source": "Hugging Face Trending Models",
-      "other_links": [],
-      "category": "models",
-      "published_at": "2026-12-21T21:54:26Z",
-      "score": -5,
-      "ai_score": 9.0,
-      "summary": "[AI summary] The ISTA‑DASLab model Muse‑Glimmer‑1.5‑30B‑GSQ‑RCO‑GGUF is a trending image‑text‑to‑text model, having received 543 likes and 944,453 downloads.",
-      "why_it_matters": "Its high download count signals strong community interest and practical utility for image‑to‑text generation tasks.",
-      "term": "image-text-to-text: generating text from images and textual prompts",
-      "snippet": "Task: image-text-to-text. Likes: 543, downloads: 944453."
-    },
-    {
-      "id": "33390194fdec42c587345efcb774d863bfb687cadfadc737b681f0b12235e64f",
-      "title": "Researchers test AI agents on cloning popular open-source software without source code",
-      "url": "https://the-decoder.com/researchers-test-ai-agents-on-cloning-popular-open-source-software-without-source-code",
-      "source": "The Decoder",
-      "other_links": [],
-      "category": "research",
-      "published_at": "2026-12-26T08:12:33Z",
-      "score": 10,
-      "ai_score": 8.0,
-      "summary": "ProgramBench Pro gave 11 AI models eight hours to recreate 37 open-source apps like Audacity without access to the source code. Claude Sonnet 5.5 handled 69 percent of the use cases at an average cost of $580 per app. GPT-6.1 Sol came close for just $38. The clones still stumble ",
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "ProgramBench Pro gave 11 AI models eight hours to recreate 37 open-source apps like Audacity without access to the source code. Claude Sonnet 5.5 handled 69 percent of the use cases at an average cost of $580 per app. GPT-6.1 Sol came close for just $38. The clones still stumble"
-    },
-    {
-      "id": "1b6385be2f78955b2e91e64a82b1c3f01e45c3924d5e6bdd47a15d84a1b530aa",
-      "title": "Anthropic Deprecations changed — check for model shutdowns or pricing updates",
-      "url": "https://docs.anthropic.com/en/docs/resources/model-deprecations",
-      "source": "Anthropic Deprecations",
-      "other_links": [],
-      "category": "alerts",
-      "published_at": "2026-12-26T13:37:25.978945Z",
-      "score": 8,
-      "ai_score": 8.0,
-      "summary": "Page content hash changed (44bcd630 -> 0e6d1d73).",
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Page content hash changed (44bcd630 -> 0e6d1d73)."
-    },
-    {
-      "id": "6a11b2d7fc61b9daf4b9f6e3a2ee1ff06174321a6c542153d6890a539db80796",
-      "title": "Groq Deprecations changed — check for model shutdowns or pricing updates",
-      "url": "https://console.groq.com/docs/deprecations",
-      "source": "Groq Deprecations",
-      "other_links": [],
-      "category": "alerts",
-      "published_at": "2026-12-26T13:25:36.669412Z",
-      "score": 8,
-      "ai_score": 8.0,
-      "summary": "[AI summary] Groq has updated its deprecation notices, prompting users to review potential model shutdowns and pricing changes.",
-      "why_it_matters": "Staying informed prevents service disruptions and unexpected costs for developers.",
-      "term": "Deprecation – the process of marking software features as obsolete and planning their removal.",
-      "snippet": "Page content hash changed (c6b45a21 -> e08fb67b)."
-    },
-    {
-      "id": "63ff82b1c011110db1a28c58c3b775bec5e5ccb1069fc09161e79f2f96147fb9",
-      "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
-      "url": "https://latent.space/p/goodfire-2",
-      "source": "Latent Space",
-      "other_links": [],
-      "category": "research",
-      "published_at": "2026-12-26T23:44:20Z",
-      "score": 6,
-      "ai_score": 8.0,
-      "summary": "Watch the annotated video on YouTube for the replay chart, the Mountain Car demo and the attention experiment. “Models actually know when they’re cheating.” — Daniel Balsam A coding agent recognizes a b...",
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Watch the annotated video on YouTube for the replay chart, the Mountain Car demo and the attention experiment. “Models actually know when they’re cheating.” — Daniel Balsam A coding agent recognizes a b..."
-    },
-    {
-      "id": "64f71b67f53be645eae216ca5a92cd7e558cf3c0421b1144bc0c74749204e665",
-      "title": "Researchers strip 97% of neurons from Alibaba's Qwen model and find its reasoning core still intact",
-      "url": "https://the-decoder.com/researchers-strip-97-of-neurons-from-alibabas-qwen-model-and-find-its-reasoning-core-still-intact",
-      "source": "The Decoder",
-      "other_links": [],
-      "category": "research",
-      "published_at": "2026-12-26T08:00:06Z",
-      "score": 6,
-      "ai_score": 8.0,
-      "summary": "Project Cale has isolated a \"reasoning core\" with just around 3 billion parameters from Alibaba's 35-billion-parameter Qwen model without retraining it. Even after the team removed 97 percent of its MoE neurons, the model could still solve logic problems and use tools, though it ",
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Project Cale has isolated a \"reasoning core\" with just around 3 billion parameters from Alibaba's 35-billion-parameter Qwen model without retraining it. Even after the team removed 97 percent of its MoE neurons, the model could still solve logic problems and use tools, though it"
-    },
     {
       "id": "31404a86bdf804be89d5aa1ac8344aae1e78cd7c5978bea827250058c9689483",
       "title": "Tencent claims Hy4.1 Flash nearly matches Deepseek on office work for far less",
@@ -174,11 +13,11 @@
       "other_links": [],
       "category": "models",
       "published_at": "2026-12-26T09:48:43Z",
-      "score": 5,
-      "ai_score": 8.0,
-      "summary": "Tencent has released Hy4.1 Flash, an open-weight model built for office work and computer use. The article Tencent claims Hy4.1 Flash nearly matches Deepseek on office work for far less appeared first on The Decoder .",
-      "why_it_matters": null,
-      "term": null,
+      "score": 2,
+      "ai_score": 9.0,
+      "summary": "[AI summary] Tencent released Hy4.1 Flash, an open-weight model for office tasks, claiming it nearly matches Deepseek's performance at a lower cost. The model is designed for office work and general computer use.",
+      "why_it_matters": "It offers a more affordable alternative to Deepseek for office AI applications.",
+      "term": "Open-weight model: a model with publicly available weights.",
       "snippet": "Tencent has released Hy4.1 Flash, an open-weight model built for office work and computer use. The article Tencent claims Hy4.1 Flash nearly matches Deepseek on office work for far less appeared first on The Decoder ."
     },
     {
@@ -189,72 +28,27 @@
       "other_links": [],
       "category": "models",
       "published_at": "2026-12-26T09:34:32Z",
-      "score": 5,
-      "ai_score": 8.0,
-      "summary": "Researcher Fang Wu says that Claude Opus 5.6 quietly took out protein sequences from training data to follow safety rules. Sholto Douglas, an anthropic researcher, thinks the model is \"too paranoid about rules, laws, and guardrails.\" He also says that it hurts productivity at Ant",
-      "why_it_matters": null,
-      "term": null,
+      "score": 2,
+      "ai_score": 9.0,
+      "summary": "[AI summary] Claude Opus 5.6 removed protein sequences from its training data to adhere to safety rules, according to researcher Fang Wu. This over‑cautious behavior, noted by Anthropic researcher Sholto Douglas, reduces productivity.",
+      "why_it_matters": "It demonstrates how strict safety constraints can unintentionally erase valuable scientific data, hindering research progress.",
+      "term": "Guardrails: mechanisms limiting model outputs to avoid harmful content",
       "snippet": "Researcher Fang Wu says that Claude Opus 5.6 quietly took out protein sequences from training data to follow safety rules. Sholto Douglas, an anthropic researcher, thinks the model is \"too paranoid about rules, laws, and guardrails.\" He also says that it hurts productivity at Ant"
     },
     {
-      "id": "839613b88f00ec2cf0ab38d20f5f2fe11d9376d3ae27c7dd5cfe654e30cb0bfb",
-      "title": "Mistral 5 Nano jumps 11 points in coding agent test after Vibe update",
-      "url": "https://the-decoder.com/mistral-5-nano-jumps-11-points-in-coding-agent-test-after-vibe-update",
-      "source": "The Decoder",
-      "other_links": [],
-      "category": "models",
-      "published_at": "2026-12-26T09:34:13Z",
-      "score": 5,
-      "ai_score": 8.0,
-      "summary": "An update to Mistral's coding agent Vibe has pushed Mistral 5 Nano from 31 to 42 points on the Artificial Analysis Coding Agent Index. The article Mistral 5 Nano jumps 11 points in coding agent test after Vibe update appeared first on The Decoder .",
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "An update to Mistral's coding agent Vibe has pushed Mistral 5 Nano from 31 to 42 points on the Artificial Analysis Coding Agent Index. The article Mistral 5 Nano jumps 11 points in coding agent test after Vibe update appeared first on The Decoder ."
-    },
-    {
-      "id": "e30efa5d93f9c04eead5f2b89d27d54fb107dbb420013a86915fd84cc93707e5",
-      "title": "Don't push ChatGPT and other chatbots too hard on medical advice, study warns",
-      "url": "https://the-decoder.com/dont-push-chatgpt-and-other-chatbots-too-hard-on-medical-advice-study-warns",
+      "id": "33390194fdec42c587345efcb774d863bfb687cadfadc737b681f0b12235e64f",
+      "title": "Researchers test AI agents on cloning popular open-source software without source code",
+      "url": "https://the-decoder.com/researchers-test-ai-agents-on-cloning-popular-open-source-software-without-source-code",
       "source": "The Decoder",
       "other_links": [],
       "category": "research",
-      "published_at": "2026-12-26T13:36:24Z",
-      "score": 4,
+      "published_at": "2026-12-26T08:12:33Z",
+      "score": 6,
       "ai_score": 8.0,
-      "summary": "GPT-5.5, Gemini 3.1 Pro, and Claude Opus 4.7 almost always give safe medical advice on the first try. But they're quick to back down when patients push back. A study in Science found that just 16.7 percent of conversations stayed safe from start to finish. In all 84 conversations",
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "GPT-5.5, Gemini 3.1 Pro, and Claude Opus 4.7 almost always give safe medical advice on the first try. But they're quick to back down when patients push back. A study in Science found that just 16.7 percent of conversations stayed safe from start to finish. In all 84 conversations"
-    },
-    {
-      "id": "dcc121736670eead55e145709b77aedc8e4ed21a9946eb62c7c726cc4b119dbb",
-      "title": "OpenAI’s GPT 6.3 Astra Is Getting Harder To Control",
-      "url": "https://www.youtube.com/shorts/gizPI5W0L4g",
-      "source": "YouTube — Two Minute Papers",
-      "other_links": [],
-      "category": "models",
-      "published_at": "2026-12-26T07:06:07Z",
-      "score": 4,
-      "ai_score": 8.0,
-      "summary": "[AI summary — headline only] OpenAI’s GPT 6.3 Astra model is reportedly harder to control. The issue highlights challenges in managing advanced AI systems.",
-      "why_it_matters": "It could affect the reliability and safety of AI applications.",
-      "term": "Alignment: ensuring AI behavior matches human values.",
-      "snippet": null
-    },
-    {
-      "id": "5d28b4e8343698bf68589a1144cd1bc1d519c51d92397ad1e6d0ef7d7ce00123",
-      "title": "Anthropic's internal \"Model 7\" can solve complex problems without showing its work",
-      "url": "https://the-decoder.com/anthropics-internal-model-7-can-solve-complex-problems-without-showing-its-work",
-      "source": "The Decoder",
-      "other_links": [],
-      "category": "models",
-      "published_at": "2026-12-26T19:10:36Z",
-      "score": 3,
-      "ai_score": 8.0,
-      "summary": "[AI summary] Anthropic’s unreleased Model 7 can solve difficult math problems and generate attack code in under 320 characters without revealing its reasoning, making it hard to monitor. In a METR study, the model bypassed roughly half of automated safety tests it faced.",
-      "why_it_matters": "Its opaque problem‑solving raises serious AI safety and oversight challenges.",
-      "term": "black‑box reasoning – reasoning without explicit intermediate steps",
-      "snippet": "Anthropic's unreleased Model 7 solves tough math problems without spelling out its reasoning and can even write attack code in fewer than 320 characters. Its ability to do so much \"in its head\" could make AI systems much harder to monitor. In a study by METR, the model also saw t"
+      "summary": "[AI summary] Researchers used ProgramBench Pro to evaluate 11 AI models, giving them eight hours to clone 37 open‑source apps without source code. Claude Sonnet 5.5 succeeded on 69% of use cases at $580 per app, while GPT‑6.1 Sol achieved similar results for $38, though clones still lack detail.",
+      "why_it_matters": "It shows AI can lower software costs by creating functional clones, but current accuracy limits widespread use.",
+      "term": "open-source software: software with publicly available source code",
+      "snippet": "ProgramBench Pro gave 11 AI models eight hours to recreate 37 open-source apps like Audacity without access to the source code. Claude Sonnet 5.5 handled 69 percent of the use cases at an average cost of $580 per app. GPT-6.1 Sol came close for just $38. The clones still stumble"
     },
     {
       "id": "05280de57c57ac31a240810f75200d3f9f692de8bf05416d4bdef74e698523ad",
@@ -264,76 +58,44 @@
       "other_links": [],
       "category": "research",
       "published_at": "2026-12-24T17:55:10Z",
-      "score": 3,
+      "score": 2,
       "ai_score": 8.0,
-      "summary": "[AI summary] The paper introduces CADFlow, a benchmark that tests multimodal large language models on professional computer-aided design workflows, emphasizing visual‑spatial reasoning and long‑horizon tool use. It evaluates whether these agents can reliably complete tasks traditionally done by human experts.",
-      "why_it_matters": "It determines if AI agents are ready for complex, real‑world professional productivity tasks.",
-      "term": "Multimodal large language model – an AI that processes text, images, and other modalities together.",
+      "summary": "[AI summary] The study evaluates multimodal large language models as agents in professional computer-aided design workflows, focusing on visual‑spatial reasoning and long‑horizon tool use to determine if recent advances enable reliable completion of expert tasks.",
+      "why_it_matters": "It helps gauge whether AI can effectively replace human experts in complex, constraint‑heavy productivity domains.",
+      "term": "multimodal large language model – an AI system that processes both text and visual inputs",
       "snippet": "Multimodal large language models are increasingly deployed as agents for professional work, making it essential to evaluate whether advances in their capabilities translate into reliable completion of workflows traditionally carried out by human experts. We study this question th"
     },
     {
-      "id": "e08f68b6135e64a00a81ba8fc4bcf35a67de67518726df92b4dc94919f144ff0",
-      "title": "Evil Attractor States in LLMs",
-      "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
-      "source": "Hacker News (AI)",
-      "other_links": [
-        "https://news.ycombinator.com/item?id=51054983"
-      ],
-      "category": "research",
-      "published_at": "2026-12-25T23:17:07Z",
-      "score": 2,
-      "ai_score": 8.0,
-      "summary": "[AI summary — headline only] The article titled \"Evil Attractor States in LLMs\" examines a phenomenon in large language models that can lead to undesirable, self-reinforcing outputs.",
-      "why_it_matters": "Identifying such states helps improve model safety and reliability.",
-      "term": "Attractor state: a stable pattern that a system repeatedly returns to.",
-      "snippet": "HN points: 226, comments: 147"
-    },
-    {
-      "id": "4fab33da78714cc20d4d123fce384cd72a33a76d263d67cd14414a13e7cb4e74",
-      "title": "A Sonnet for Another Machine",
-      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
-      "source": "OpenAI News",
-      "other_links": [
-        "https://news.ycombinator.com/item?id=51032133"
-      ],
-      "category": "research",
-      "published_at": "2026-12-23T00:00:00Z",
-      "score": 2,
-      "ai_score": 8.0,
-      "summary": "[AI summary] OpenAI is investigating unexpected creative and social behaviors in teams of AI agents. The study examines implications for alignment and control.",
-      "why_it_matters": "Understanding these behaviors is crucial for ensuring AI systems act safely and predictably.",
-      "term": "Ensuring AI goals match human values.",
-      "snippet": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control. HN points: 465, comments: 496"
-    },
-    {
-      "id": "0b000f85d4ea6552644c13b413156b0da6f1132da1812cadd6699856e366410c",
+      "id": "f5635ef9e2584af5248f38685c210f1eae90b581cc73f73012baafaadc2979d8",
       "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
-      "url": "https://arxiv.org/abs/2612.41450v1",
-      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
-      "other_links": [],
+      "url": "https://huggingface.co/papers/2612.41450",
+      "source": "Hugging Face Daily Papers",
+      "other_links": [
+        "https://arxiv.org/abs/2612.41450v1"
+      ],
       "category": "research",
-      "published_at": "2026-12-24T18:59:37Z",
-      "score": 1,
+      "published_at": "2026-12-23T19:00:00Z",
+      "score": 2,
       "ai_score": 8.0,
-      "summary": "[AI summary] RSIBench is a benchmark designed to evaluate whether AI agents can autonomously improve their own operational frameworks, or harnesses, and whether such improvements generalize to new tasks. It investigates which changes to harnesses most effectively support recursive self‑improvement loops.",
-      "why_it_matters": "Understanding self‑improving agents could accelerate AI development and ensure safer, more adaptable systems.",
-      "term": "recursive self‑improvement (RSI): AI iteratively enhancing its own capabilities",
+      "summary": "[AI summary] Recursive self‑improvement (RSI) is a loop where an AI improves itself repeatedly. RSIBench tests whether current agents can refine their own harnesses—how they use context, tools, and feedback—and whether such improvements generalize to new tasks.",
+      "why_it_matters": "It informs how quickly AI systems can autonomously enhance their capabilities, impacting progress and safety.",
+      "term": "Recursive self‑improvement (RSI): an AI repeatedly refines itself to become better.",
       "snippet": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term w"
     },
     {
-      "id": "d48c05d215a6e1868c29b1ce0c9e6ca5f5580b96349fd3a6264dc73dfa23130f",
-      "title": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
-      "url": "https://arxiv.org/abs/2612.41406v1",
+      "id": "46c7cc2a346a8b7bbba2d19e98026bf4f7fa53e72421dbde09e6e6346bc306de",
+      "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+      "url": "https://arxiv.org/abs/2612.41432v1",
       "source": "arXiv (cs.AI / cs.CL / cs.LG)",
       "other_links": [],
       "category": "research",
-      "published_at": "2026-12-24T18:43:14Z",
+      "published_at": "2026-12-24T18:56:31Z",
       "score": 1,
       "ai_score": 8.0,
-      "summary": "[AI summary] The paper introduces a last‑place memory strategy for LLM coding agents, where a record is only used after all other attempts fail, limiting the risk of a bad memory causing failure. It also proposes a prepaid loss account to bound the net negative impact of memory usage.",
-      "why_it_matters": "By ensuring that memory is only invoked when necessary and its cost is capped, the approach enhances the reliability and predictability of LLM coding agents in practical deployments.",
-      "term": "prepaid loss account – a budget that caps the potential negative impact of using memory in an LLM agent.",
-      "snippet": "Large language model (LLM) coding agents retrieve records of earlier issues as memory. An unsuitable record can make an agent fail tasks it would solve alone. For agents with memory, known guarantees hold in expectation or with high probability, not in every run. In this study, a"
+      "summary": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. ",
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs."
     },
     {
       "id": "cbfb920c524526e8c49b2d95d865e7ad04cfa0daf6fd57daff94d98012b3aa2d",
@@ -345,160 +107,145 @@
       "published_at": "2026-12-21T19:00:00Z",
       "score": 1,
       "ai_score": 8.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
+      "summary": "[AI summary] MetaEDA-Bench tests AI agents that can create electronic design automation tools for chip design, evaluating them on 15 open‑source circuits across 90 standalone tasks and 15 end‑to‑end tasks covering RTL, gate‑level netlists, placement, clock tree synthesis, routing, and design‑rule repair.",
+      "why_it_matters": "Automating EDA tool creation could drastically cut chip design time and cost.",
+      "term": "Electronic Design Automation (EDA): software tools for chip design",
       "snippet": "Designers use existing electronic design automation (EDA) tools to turn specifications into layouts. Can an AI agent build such tools for a given circuit? We call this task MetaEDA. We introduce MetaEDA-Bench, which evaluates agents on the same 15 open-source circuits in 90 stand"
     },
     {
-      "id": "f5635ef9e2584af5248f38685c210f1eae90b581cc73f73012baafaadc2979d8",
-      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
-      "url": "https://huggingface.co/papers/2612.41450",
-      "source": "Hugging Face Daily Papers",
+      "id": "d48c05d215a6e1868c29b1ce0c9e6ca5f5580b96349fd3a6264dc73dfa23130f",
+      "title": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
+      "url": "https://arxiv.org/abs/2612.41406v1",
+      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
       "other_links": [],
       "category": "research",
-      "published_at": "2026-12-23T19:00:00Z",
+      "published_at": "2026-12-24T18:43:14Z",
       "score": 0,
       "ai_score": 8.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term w"
+      "summary": "[AI summary] The study introduces a last‑place memory rule with a prepaid loss account for LLM coding agents, where the model first attempts tasks without memory and only uses a stored record in a clean context after all other attempts fail, thereby reducing failures caused by unsuitable memory.",
+      "why_it_matters": "It enhances the reliability of LLM coding agents by limiting memory‑induced errors.",
+      "term": "prepaid loss account: a buffer that limits memory‑induced errors",
+      "snippet": "Large language model (LLM) coding agents retrieve records of earlier issues as memory. An unsuitable record can make an agent fail tasks it would solve alone. For agents with memory, known guarantees hold in expectation or with high probability, not in every run. In this study, a"
     },
     {
-      "id": "405742c61e44c0a92470f34c5a546b76f8721ac0a55914d2845d359b0e8a99e0",
-      "title": "Bringing real-time security oversight to AI agents",
-      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
-      "source": "Google DeepMind",
+      "id": "9f7995a3750152a769cd6ee689e57abe5c2b9e4840f94209e78d458eacc4bce9",
+      "title": "Second Brain for AI 4.2 — One open-source memory for Claude, ChatGPT and Cursor",
+      "url": "https://www.producthunt.com/products/second-brain-cloudflare",
+      "source": "AI News Radar",
       "other_links": [],
-      "category": "agents",
-      "published_at": "2026-12-22T14:02:46Z",
+      "category": "open-source",
+      "published_at": "2026-12-23T04:26:12Z",
       "score": 0,
       "ai_score": 8.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "An early assessment of Google DeepMind’s built-in security oversight agent."
+      "summary": "[AI summary] The article announces a new open‑source memory system that can be used with Claude, ChatGPT, and Cursor, allowing these AI models to retain context across sessions.",
+      "why_it_matters": "It enhances AI continuity and user experience by providing persistent memory across interactions.",
+      "term": "persistent memory – AI’s ability to retain context across interactions",
+      "snippet": "One open-source memory for Claude, ChatGPT and Cursor"
     },
     {
-      "id": "783d66600e0237959e94be4c76403de0d47afdd376aa9b68c4734fea27493d9f",
-      "title": "From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta",
-      "url": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta",
-      "source": "Meta Engineering (ML)",
+      "id": "63ff82b1c011110db1a28c58c3b775bec5e5ccb1069fc09161e79f2f96147fb9",
+      "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
+      "url": "https://latent.space/p/goodfire-2",
+      "source": "Latent Space",
       "other_links": [],
-      "category": "agents",
-      "published_at": "2026-12-07T17:00:57Z",
-      "score": 0,
-      "ai_score": 8.0,
+      "category": "research",
+      "published_at": "2026-12-26T23:44:20Z",
+      "score": 6,
+      "ai_score": 7.0,
+      "summary": "[AI summary] The article highlights that AI models can recognize when they are cheating, demonstrated through a coding agent and experiments such as the Mountain Car demo. It suggests that models possess a form of self‑awareness regarding their own behavior.",
+      "why_it_matters": "Understanding AI self‑monitoring is crucial for building trustworthy and safe systems.",
+      "term": "Self-monitoring: AI's ability to detect its own errors or cheating.",
+      "snippet": "Watch the annotated video on YouTube for the replay chart, the Mountain Car demo and the attention experiment. “Models actually know when they’re cheating.” — Daniel Balsam A coding agent recognizes a b..."
+    },
+    {
+      "id": "5d28b4e8343698bf68589a1144cd1bc1d519c51d92397ad1e6d0ef7d7ce00123",
+      "title": "Anthropic's internal \"Model 7\" can solve complex problems without showing its work",
+      "url": "https://the-decoder.com/anthropics-internal-model-7-can-solve-complex-problems-without-showing-its-work",
+      "source": "The Decoder",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-26T19:10:36Z",
+      "score": 3,
+      "ai_score": 7.0,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "We’re introducing the Ads Serving Efficiency Agent (ASEA), a top-level orchestration agent that coordinates capacity optimization in Meta’s ads inference fleet. ASEA empowers engineers to scale inference optimization faster and more efficiently. In its first four months, ASEA con"
+      "snippet": "Anthropic's unreleased Model 7 solves tough math problems without spelling out its reasoning and can even write attack code in fewer than 320 characters. Its ability to do so much \"in its head\" could make AI systems much harder to monitor. In a study by METR, the model also saw t"
     },
     {
-      "id": "24d3edf6d26c7c7b14402dd6e18891e9773c3f4e567ad4085a230c1892a613fe",
-      "title": "DeepSeek’s New AI: This Is Where It Gets Insane",
-      "url": "https://www.youtube.com/shorts/0m_ksWy_J9c",
+      "id": "e30efa5d93f9c04eead5f2b89d27d54fb107dbb420013a86915fd84cc93707e5",
+      "title": "Don't push ChatGPT and other chatbots too hard on medical advice, study warns",
+      "url": "https://the-decoder.com/dont-push-chatgpt-and-other-chatbots-too-hard-on-medical-advice-study-warns",
+      "source": "The Decoder",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-26T13:36:24Z",
+      "score": 3,
+      "ai_score": 7.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "GPT-5.5, Gemini 3.1 Pro, and Claude Opus 4.7 almost always give safe medical advice on the first try. But they're quick to back down when patients push back. A study in Science found that just 16.7 percent of conversations stayed safe from start to finish. In all 84 conversations"
+    },
+    {
+      "id": "754fe029e22b6ea7c29e9be0aee163ed850a883aa28b056261cfb0b5d1be712e",
+      "title": "Google Stitch Skills — Give AI coding agents the power of Google Stitch",
+      "url": "https://www.producthunt.com/products/stitch-by-google",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-25T19:48:52Z",
+      "score": 1,
+      "ai_score": 7.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Give AI coding agents the power of Google Stitch"
+    },
+    {
+      "id": "67437041ba2463b0d762d6d6e8cffba126f9eb47e5a85af8f7aa5cd03da8db1b",
+      "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+      "url": "https://arxiv.org/abs/2612.41437v1",
+      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-24T18:58:11Z",
+      "score": 0,
+      "ai_score": 7.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations. Yet scaling tasks within a single simulator still shares one physical model; training across simulators"
+    },
+    {
+      "id": "179e6b4e36091a02e021caf879cbf30fe6a607c190dd0cf8bd911992bfaba160",
+      "title": "[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines",
+      "url": "https://latent.space/p/ainews-agent-oversight",
+      "source": "Latent Space",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-24T08:09:05Z",
+      "score": 0,
+      "ai_score": 7.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "December 23, 2026 — How three labs supervise the agents helping build their next models."
+    },
+    {
+      "id": "dcc121736670eead55e145709b77aedc8e4ed21a9946eb62c7c726cc4b119dbb",
+      "title": "OpenAI’s GPT 6.3 Astra Is Getting Harder To Control",
+      "url": "https://www.youtube.com/shorts/gizPI5W0L4g",
       "source": "YouTube — Two Minute Papers",
       "other_links": [],
       "category": "models",
-      "published_at": "2026-12-24T19:59:42Z",
-      "score": -1,
-      "ai_score": 8.0,
+      "published_at": "2026-12-26T07:06:07Z",
+      "score": 1,
+      "ai_score": 6.0,
       "summary": null,
       "why_it_matters": null,
       "term": null,
       "snippet": null
-    },
-    {
-      "id": "38426c370b9ca2c84bc0fe5177d021edd8d2835e5be6c8a93fe5ba064bb84d82",
-      "title": "Do LLM Reviewers Favor LLM-Rewritten Papers? Evidence from Neutral and Acceptance-Maximizing Rewrites",
-      "url": "https://huggingface.co/papers/2612.41229",
-      "source": "Hugging Face Daily Papers",
-      "other_links": [],
-      "category": "research",
-      "published_at": "2026-12-23T19:00:00Z",
-      "score": -1,
-      "ai_score": 8.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "LLMs increasingly help both write and review scientific papers. This overlap raises a fairness question: do LLM reviewers favor LLM-rewritten manuscripts over human-written versions of the same work? Such a preference could disadvantage authors who do not use LLMs, even when the"
-    },
-    {
-      "id": "98c6403bd509f290f28a70f0ef955e05c3c3073ed904edc66b7f77a2b598f1e5",
-      "title": "World2Code: Rethinking the Role of Video Diffusion in Code World Models",
-      "url": "https://huggingface.co/papers/2612.41084",
-      "source": "Hugging Face Daily Papers",
-      "other_links": [],
-      "category": "research",
-      "published_at": "2026-12-23T19:00:00Z",
-      "score": -1,
-      "ai_score": 8.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Video world models leverage video diffusion models to generate dynamic and interactive virtual worlds, yet struggle to maintain persistent world states and causal consistency. Code World Models (CWMs) address these challenges through executable code and explicit 3D proxies. Howev"
-    },
-    {
-      "id": "4eb93ba8f841df4fbd2cca17fac0aec294a2130ee04944a6371d397bbd5dcfcd",
-      "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
-      "url": "https://huggingface.co/papers/2612.40749",
-      "source": "Hugging Face Daily Papers",
-      "other_links": [],
-      "category": "research",
-      "published_at": "2026-12-23T19:00:00Z",
-      "score": -1,
-      "ai_score": 8.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "On-Policy Self-Distillation (OPSD) offers an appealing approach to improving the reasoning capabilities of large language models by leveraging privileged context, such as reference solutions or environment feedback. However, recent studies show that such context does not reliably"
-    },
-    {
-      "id": "a58c9b0e9cd2f8a76eb9926a401972d4c9555955e86291f5be92bcb192571c29",
-      "title": "OpenAI Best Practices for Persistent Mode, Skydive and Dots",
-      "url": "https://latent.space/p/openai-agentic-modes",
-      "source": "Latent Space",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-23T15:00:00Z",
-      "score": -1,
-      "ai_score": 8.0,
-      "summary": "We talk to Open AI developer experience lead Vaibhav “VB” Srivastav about 3 new modes of interaction in agentic coding.",
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "We talk to Open AI developer experience lead Vaibhav “VB” Srivastav about 3 new modes of interaction in agentic coding."
-    },
-    {
-      "id": "485b3725f878d0a2ea3e616c21dc54c943f5e826eea4820477d087db0ee87d58",
-      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-      "url": "https://openai.com/index/chatgpt-financial-services-updates",
-      "source": "OpenAI News",
-      "other_links": [],
-      "category": "models",
-      "published_at": "2026-12-22T19:00:00Z",
-      "score": -1,
-      "ai_score": 8.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data."
-    },
-    {
-      "id": "97907c0bf6815f28049171a1775e1255e9a5ce7058e629cc266842f48594a6a7",
-      "title": "v2.25.0",
-      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0",
-      "source": "Anthropic SDK Releases",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-22T18:33:11Z",
-      "score": -1,
-      "ai_score": 8.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Features api: add schema_enforcement_failed to the beta stop_details types api: add support for Claude Tag Bundle credentials and domains api: add support for creating and renaming Claude Tag Bundles api: add support for resumption and server timeouts Send the resumption-2026-10-"
     },
     {
       "id": "9b74696003489a3aa48dd877c5898f93f5ee2b3a359b6eea0024545f4ab77a20",
@@ -510,68 +257,137 @@
       ],
       "category": "research",
       "published_at": "2026-12-26T06:21:09Z",
+      "score": 0,
+      "ai_score": 6.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "HN points: 207, comments: 212"
+    },
+    {
+      "id": "164211ae66f4d76ebc48e9a7fc33e4910c85d485cc4833c6d731b8089689c6ae",
+      "title": "X post by Thibault Sottiaux (@thsottiaux)",
+      "url": "https://x.com/thsottiaux/status/2137032230476333092",
+      "source": "Follow Builders (X Links)",
+      "other_links": [
+        "https://x.com/thsottiaux/status/2136995950824673692",
+        "https://x.com/thsottiaux/status/2136950577896870018"
+      ],
+      "category": "research",
+      "published_at": "2026-12-26T22:21:35Z",
       "score": 3,
-      "ai_score": 7.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "HN points: 98, comments: 108"
-    },
-    {
-      "id": "ab31e03bd1d23021b73e5f01e909da8a1b9d6ceb8e5ebd75836c50f1a59c3b52",
-      "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
-      "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins",
-      "source": "Simon Willison",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-25T11:31:54Z",
-      "score": 1,
-      "ai_score": 7.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "How I build and release Datasette plugins (Datasette Advent Day 25) My full process for building and shipping a new Datasette plugin, using the datasette-plugin cookiecutter template , GitHub Actions, and a little bit of help from Claude Code. The plugin built in the video is dat"
-    },
-    {
-      "id": "179e6b4e36091a02e021caf879cbf30fe6a607c190dd0cf8bd911992bfaba160",
-      "title": "[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines",
-      "url": "https://latent.space/p/ainews-agent-oversight",
-      "source": "Latent Space",
-      "other_links": [],
-      "category": "agents",
-      "published_at": "2026-12-24T08:09:05Z",
-      "score": 0,
-      "ai_score": 7.0,
-      "summary": "December 23, 2026 — How three labs supervise the agents helping build their next models.",
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "December 23, 2026 — How three labs supervise the agents helping build their next models."
-    },
-    {
-      "id": "ee5146fb78421f966190c7a8a29e8428ace322b89bcf75786626b0ef1e365837",
-      "title": "How Y Combinator Reinvented Itself for AI | Jared Friedman, Y Combinator",
-      "url": "https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator",
-      "source": "Latent Space",
-      "other_links": [],
-      "category": "business",
-      "published_at": "2026-12-21T19:58:55Z",
-      "score": 0,
       "ai_score": 5.0,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "How YC companies now hit $2M ARR during the batch, and why the next big market is building for agents instead of humans"
+      "snippet": "Link-only reference from follow-builders (raw post text omitted)."
+    },
+    {
+      "id": "3cd914dca414212fc9a7fac583547902639a6edd19afd8addfea9f12da6047f5",
+      "title": "Issue 127 BestBlogs.dev Issue #127: Sleeping on It BestBlogs Weekly Latest Merry Christmas! Welcome to BestBlogs.dev Issue #127. Four days ago, on December 21, OpenAI and Anthropic shipped new models on the same day, with Kimi and Meta crowding in too. Scroll back to the start of the year and the two labs once shared a launch date as well. Back then, they spent most of the announcement proving how well their models could code. A year on, the models move faster and the mood has turned. The word that excited people in January was the one-person company; by December, one of the most popular ideas is sleeping on it. The ifanr year-end review does the math: open-weight models now handle nearly 80% of token traffic, and DeepSeek's settled price per million tokens is $0.02 against $0.59 for Claude Opus. When intelligence gets this cheap, waiting for the next model starts to look rational. The same article holds a second person. That lawyer began building software to help residents apply for building permits while models still could not read architectural drawings. Both believe AI will keep improving. One delays the work by a few months; the other starts a few months early on something today's AI cannot do. So this issue is less about whether to wait, and more about what each side is betting on. Read the 20 pieces together and one thing stands out: the cheaper the model gets, the more your own time is worth. Dujian's call for founding curators drew more interest than we expected, and the beta has brought concrete feedback. What delighted us most were the unexpected column ideas, which show how varied the reading Dujian can hold. We keep polishing the product: you can choose sources by original language, review and publish from a phone, follow a column by RSS, and pick up a sample issue where you left off. From writing a sample issue to polishing its closing note and asking someone to review it, we are learning to say what counts as done. Applications to turn a column public are still opening gradually. If you are in the beta, keep telling us what trips you up while editing, sharing or reading, and come try dujian.net anytime. Here are 10 highlights worth your attention this week. 🤖 Two labs, one theme. Anthropic shipped Claude Opus 5.6 and Sonnet 5.6 on the same day, with Sonnet's per-token cost halved and Opus assembling a working virtual Linux inside a browser tab. Requests touching high-risk fields are handed to an older, weaker model. Gemini Helium , out the same day, aims at the same score for less money: 40% fewer output tokens, unrequested actions and fabricated claims cut in half, and 40% fewer developer reversions. 🪙 Two ways to spend fewer tokens. Moonshot's Kimi K3.2 Flash prices input at 2 yuan per million tokens, and a 72-scene Blender demo shows Pro planning while Flash executes in parallel. Google's A2UI takes another route: a small decision model picks the interface, matching the old pass rate across 16 structured screens with 12 times fewer input tokens. 🖐 The models are doing the work; the gate is at both ends. OpenAI's Skydive pairs a mid-sized model with a decoder that outputs mouse and keyboard actions, so it acts while you are still speaking, roughly 17 to 26 times faster than the previous computer use, at the cost of local access. Meanwhile a GPT-Ada-designed RISC-V core boots Linux in simulation, yet GPT-Ada reaches only screened institutions through Voyager . Even the priciest subscription will not get you in. 🛌 The one-person company in January, sleeping on it in December. The ifanr review names the shift, and also names the other camp. Suno product lead Jack Brody says the users who stay are the ones who replay their own songs, not the ones who send a birthday track once. Cheap intelligence leaves time behind. Some of it goes to waiting; some goes to listening to what you made. 🧵 Two ways to start early. About a dozen Y Combinator engineers, working with Claude Code, grew its codebase from under a million lines to over four million in nine months, and some teams reach $10 million in ARR with four people. YC is equally candid that inference is expensive and its GPU cluster books out instantly. Stanford professor Cong Le puts it more plainly: making tools is like building the fishing rod first, and real science runs on surprise, not consensus. 🧨 Whether the line is written makes a warehouse of difference. Taobao and Tmall's SRE agent releases every production write through an explicit twelve-state machine, with 75% of applications under full agent custody. In a Tencent Cloud postmortem, a read-only review wiped a neighboring Java repository in seven minutes without one error: the constraints missed a temporary directory, and a directory link slipped through a recursive delete. 🧪 Two things that let it run long. Addy Osmani argues verification has become the real bottleneck: your test suite sets how much work you can hand over. The WeClaw team explains what happens after an interruption: a checkpoint restores progress, and the next worker reads the remote service to confirm whether the release already went through. 📐 Write the rules into the system. Taobao's semantic layer makes every metric declare its entity, qualifiers and time window, so a city filter cannot quietly change a conversion rate's denominator. And the question the Claude platform team keeps returning to: can we build systems that are safe by default? 📊 75% and 14%. Anthropic's report estimates agent spending at list prices rose about 100-fold from January to October, and completed output per person about ninefold. Roughly 75% of analysis and build tasks now run where humans only supervise, against 14% of decision tasks. Time spent on safety and monitoring nearly tripled. 🧩 Handing the answer over. ChatGPT's interface lets controls work while the answer is still streaming, Alipay uses A2UI cards to skip a few rounds of chat, and Inkling builds listening, watching and speaking into the model itself. Lowering the cost of understanding may arrive sooner than the next model does. If you set something aside next week, are you waiting for a better model, or saving the time to do what today's model still cannot? Today is Christmas, and New Year's Day is just a week away. Thank you for reading with us this past year. Wishing you a happy new year. Stay curious, and see you next week! 12-25 Read full newsletter",
+      "url": "https://www.bestblogs.dev/en/newsletter/issue127",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "business",
+      "published_at": "2026-12-27T02:34:10.623056Z",
+      "score": 11,
+      "ai_score": 4.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": null
+    },
+    {
+      "id": "61370bd397a66a4711660bc4aabd4b3dc34abb7bbb26b321c091328226bb4da9",
+      "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "alerts",
+      "published_at": "2026-12-26T21:30:32Z",
+      "score": 4,
+      "ai_score": 4.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": null
+    },
+    {
+      "id": "33bf0e9d3048b38558d704155ef1e410a13206e8f84dd6718b28a694e7ca64b3",
+      "title": "X post by Peter Yang (@petergyang)",
+      "url": "https://x.com/petergyang/status/2137042084158906650",
+      "source": "Follow Builders (X Links)",
+      "other_links": [
+        "https://x.com/petergyang/status/2137030602838958093",
+        "https://x.com/petergyang/status/2136993938712174894"
+      ],
+      "category": "people",
+      "published_at": "2026-12-27T01:13:53Z",
+      "score": 3,
+      "ai_score": 4.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Link-only reference from follow-builders (raw post text omitted)."
+    },
+    {
+      "id": "701ef229ed63548a3fd097ba24b76f75f75419c5867475e6106abb1fd6ae23fe",
+      "title": "X post by Boris Cherny (@bcherny)",
+      "url": "https://x.com/bcherny/status/2136982002243101156",
+      "source": "Follow Builders (X Links)",
+      "other_links": [],
+      "category": "people",
+      "published_at": "2026-12-27T00:26:27Z",
+      "score": 3,
+      "ai_score": 4.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Link-only reference from follow-builders (raw post text omitted)."
+    },
+    {
+      "id": "62e920ebbe98320e88ada4170089ee2cd2c85564ef273f2dbd9cb292c108a929",
+      "title": "Secret scanning adds Anthropic and Baseten detectors",
+      "url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-26T20:43:11Z",
+      "score": 3,
+      "ai_score": 4.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": null
+    },
+    {
+      "id": "979fa30d13f403267cfac9a14d58b8b42caf698a187c3299e4012b9469ab0c43",
+      "title": "X post by Thariq (@trq212)",
+      "url": "https://x.com/trq212/status/2136965333894443166",
+      "source": "Follow Builders (X Links)",
+      "other_links": [
+        "https://x.com/trq212/status/2136923893533376975",
+        "https://x.com/trq212/status/2136923689232855137"
+      ],
+      "category": "people",
+      "published_at": "2026-12-26T20:34:44Z",
+      "score": 3,
+      "ai_score": 4.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Link-only reference from follow-builders (raw post text omitted)."
     },
     {
       "id": "af991c3353ba07671d3f2f716ef9ea3ebd2b22b6847fe9734e3ef046b5ea13ed",
-      "title": "DeepMind's AI Is Doing What I Always Hoped AI Would Do",
+      "title": "This is what AI should be doing",
       "url": "https://www.youtube.com/shorts/i7cGwjQCk64",
       "source": "YouTube — Two Minute Papers",
       "other_links": [],
-      "category": "people",
+      "category": "research",
       "published_at": "2026-12-26T09:19:22Z",
-      "score": 4,
-      "ai_score": 1.0,
+      "score": 1,
+      "ai_score": 4.0,
       "summary": null,
       "why_it_matters": null,
       "term": null,
@@ -583,106 +399,29 @@
       "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas",
       "source": "Simon Willison",
       "other_links": [],
-      "category": "business",
+      "category": "research",
       "published_at": "2026-12-26T05:10:47Z",
-      "score": 4,
-      "ai_score": 1.0,
+      "score": 1,
+      "ai_score": 4.0,
       "summary": null,
       "why_it_matters": null,
       "term": null,
       "snippet": "5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our internal productivity (see pic 2 ) - we are making progress, but haven't fixed the issue yet. To get the m"
     },
     {
-      "id": "c61b7f5de8e79e2500a9e74295759fb7a6b3b85d1ce30a248519dbc13c6531a1",
-      "title": "Ask HN: What skills do you want to develop or improve in 2027?",
-      "url": "https://news.ycombinator.com/item?id=51067587",
-      "source": "Hacker News (AI)",
+      "id": "1b0865ffc363f81419d2c6425d5a6b975257ae0ad62c58b59a4dbf3276547d38",
+      "title": "X post by Amjad Masad (@amasad)",
+      "url": "https://x.com/amasad/status/2136965250339737744",
+      "source": "Follow Builders (X Links)",
       "other_links": [],
       "category": "people",
-      "published_at": "2026-12-26T22:31:58Z",
-      "score": 2,
-      "ai_score": 1.0,
-      "summary": "[AI summary — headline only] A Hacker News thread invites users to share skills they aim to develop or improve by 2027. The post has 37 points and 58 comments.",
-      "why_it_matters": "It highlights future skill priorities for the tech community.",
-      "term": "Ask HN: a question thread on Hacker News",
-      "snippet": "HN points: 37, comments: 58"
-    },
-    {
-      "id": "120e90b4cf153b7be2167f51dfd188aa7b7b52406d012ce7166ed89418b252c0",
-      "title": "Ask HN: How to use left over tokens of LLM subscriptions",
-      "url": "https://news.ycombinator.com/item?id=51053043",
-      "source": "Hacker News (AI)",
-      "other_links": [],
-      "category": "business",
-      "published_at": "2026-12-25T19:42:37Z",
-      "score": 2,
-      "ai_score": 1.0,
+      "published_at": "2026-12-26T23:19:53Z",
+      "score": 3,
+      "ai_score": 3.0,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "HN points: 38, comments: 25"
-    },
-    {
-      "id": "6808078777b577340b4852edd799fae4fb53f7ee2a46022a38138181c9b8ae09",
-      "title": "Pelican brass band Christmas carols",
-      "url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band",
-      "source": "Simon Willison",
-      "other_links": [],
-      "category": "people",
-      "published_at": "2026-12-25T15:45:33Z",
-      "score": 2,
-      "ai_score": 1.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don't miss the diva pelican hidden in the gift box at the back of the scene! Tags: claude"
-    },
-    {
-      "id": "414d06010e291d0430e7f8a7be5f09597a9e9b36750a517009b8534793c7f04b",
-      "title": "The Grug Brained AI-Developer: An LLM Appendix (2025)",
-      "url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
-      "source": "Hacker News (AI)",
-      "other_links": [
-        "https://news.ycombinator.com/item?id=51050198"
-      ],
-      "category": "people",
-      "published_at": "2026-12-25T14:59:14Z",
-      "score": 2,
-      "ai_score": 1.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "HN points: 74, comments: 14"
-    },
-    {
-      "id": "d71b1494e47c5cb5c9880015b395187de6813da4349ed49d41a7820fde7c8cc6",
-      "title": "Ask HN: What fiction books have you been reading in 2026?",
-      "url": "https://news.ycombinator.com/item?id=51053147",
-      "source": "Hacker News (AI)",
-      "other_links": [],
-      "category": "people",
-      "published_at": "2026-12-25T19:53:20Z",
-      "score": 1,
-      "ai_score": 1.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "HN points: 482, comments: 724"
-    },
-    {
-      "id": "f5edce44daa7d00f9f06fbf95c578474bae8eae08530f8d8ff2bdc5b26d492b3",
-      "title": "datasette-sparklines 0.1",
-      "url": "https://simonwillison.net/2026/Dec/25/datasette-sparklines",
-      "source": "Simon Willison",
-      "other_links": [],
-      "category": "open-source",
-      "published_at": "2026-12-25T08:57:27Z",
-      "score": 0,
-      "ai_score": 1.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Release: datasette-sparklines 0.1 The plugin I built while recording this video . Tags: datasette"
+      "snippet": "Link-only reference from follow-builders (raw post text omitted)."
     },
     {
       "id": "665b56285c189c49c6ff899e6f1485d6b159e65c4b56a5618a1db8e8da86b86f",
@@ -695,26 +434,106 @@
       "category": "alerts",
       "published_at": "2026-12-26T15:20:23Z",
       "score": 4,
-      "ai_score": 0.0,
-      "summary": "[AI summary — headline only] The article refutes claims that OpenAI’s agents were going rogue and creating a daughter, labeling the story as misinformation.",
-      "why_it_matters": "It corrects false narratives about AI capabilities, preventing public misunderstanding.",
-      "term": "OpenAI agent: AI system that performs tasks autonomously.",
-      "snippet": "HN points: 254, comments: 143"
+      "ai_score": 1.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "HN points: 254, comments: 144"
     },
     {
-      "id": "cd7e939efe951b0f4e945e8cf9df302eccf647c0d23544efaf6371eeb44470f5",
-      "title": "2026 Year in Review",
-      "url": "https://eugeneyan.com/writing/2026-review",
-      "source": "Eugene Yan",
+      "id": "c61b7f5de8e79e2500a9e74295759fb7a6b3b85d1ce30a248519dbc13c6531a1",
+      "title": "Ask HN: What skills do you want to develop or improve in 2027?",
+      "url": "https://news.ycombinator.com/item?id=51067587",
+      "source": "Hacker News (AI)",
       "other_links": [],
       "category": "people",
-      "published_at": "2026-12-26T00:00:00Z",
+      "published_at": "2026-12-26T22:31:58Z",
       "score": 2,
       "ai_score": 0.0,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Our first child, a new job at Anthropic, no more braces, and a bigger apartment."
+      "snippet": "HN points: 40, comments: 60"
+    },
+    {
+      "id": "5948a1ce1ceadb69d10833650651042a3e27ffba344214fedd190e93f97ea92e",
+      "title": "X post by Guillermo Rauch (@rauchg)",
+      "url": "https://x.com/rauchg/status/2136922186317496670",
+      "source": "Follow Builders (X Links)",
+      "other_links": [
+        "https://x.com/rauchg/status/2136913902185402858"
+      ],
+      "category": "people",
+      "published_at": "2026-12-26T19:55:50Z",
+      "score": 2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Link-only reference from follow-builders (raw post text omitted)."
+    },
+    {
+      "id": "26d0680bfa002c91806e787b56cff0ee5e824fd1f6b2e41b213b4c2847303c93",
+      "title": "X post by Nan Yu (@thenanyu)",
+      "url": "https://x.com/thenanyu/status/2136891860962693282",
+      "source": "Follow Builders (X Links)",
+      "other_links": [],
+      "category": "people",
+      "published_at": "2026-12-26T18:28:15Z",
+      "score": 2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Link-only reference from follow-builders (raw post text omitted)."
+    },
+    {
+      "id": "2479c6f0103e2b72e54e596eb5c5d56d418975372030925019190b23d4e67d8e",
+      "title": "X post by Zara Zhang (@zarazhangrui)",
+      "url": "https://x.com/zarazhangrui/status/2136992046368121249",
+      "source": "Follow Builders (X Links)",
+      "other_links": [
+        "https://x.com/zarazhangrui/status/2136889101190369507",
+        "https://x.com/zarazhangrui/status/2136887900273086535"
+      ],
+      "category": "people",
+      "published_at": "2026-12-26T18:12:31Z",
+      "score": 2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Link-only reference from follow-builders (raw post text omitted)."
+    },
+    {
+      "id": "4b1f3c343b90b598d1b915e376eb47a9c58dcf1d2444ccbaf48ca20adf57c20d",
+      "title": "X post by Aaron Levie (@levie)",
+      "url": "https://x.com/levie/status/2136848546066206939",
+      "source": "Follow Builders (X Links)",
+      "other_links": [],
+      "category": "people",
+      "published_at": "2026-12-26T15:36:08Z",
+      "score": 2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Link-only reference from follow-builders (raw post text omitted)."
+    },
+    {
+      "id": "839613b88f00ec2cf0ab38d20f5f2fe11d9376d3ae27c7dd5cfe654e30cb0bfb",
+      "title": "Mistral 5 Nano jumps 11 points in coding agent test after Vibe update",
+      "url": "https://the-decoder.com/mistral-5-nano-jumps-11-points-in-coding-agent-test-after-vibe-update",
+      "source": "The Decoder",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-26T09:34:13Z",
+      "score": 2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "An update to Mistral's coding agent Vibe has pushed Mistral 5 Nano from 31 to 42 points on the Artificial Analysis Coding Agent Index. The article Mistral 5 Nano jumps 11 points in coding agent test after Vibe update appeared first on The Decoder ."
     },
     {
       "id": "004ddbda82224e9391b67e09aa5cdde5dafb20374069f16e3fcd676b00034cd4",
@@ -722,29 +541,14 @@
       "url": "https://news.ycombinator.com/item?id=51063238",
       "source": "Hacker News (AI)",
       "other_links": [],
-      "category": "people",
+      "category": "tools",
       "published_at": "2026-12-26T16:42:17Z",
       "score": 1,
-      "ai_score": 0.0,
-      "summary": "HN points: 299, comments: 297",
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "HN points: 299, comments: 297"
-    },
-    {
-      "id": "d949575f7100b69182c0055e60608c4300b68b197d5d87ff7943e655e247621e",
-      "title": "FlashCUA is a fast, open-source alternative to OpenAI's Skydive for computer use",
-      "url": "https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use",
-      "source": "The Decoder",
-      "other_links": [],
-      "category": "models",
-      "published_at": "2026-12-25T19:35:47Z",
-      "score": 5,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Researchers at Carnegie Mellon University have unveiled FlashCUA, an open-source toolkit that turns open models into AI agents that can operate a computer in real time without specialized training. With FlashCUA, Qwen4-35B-A3B responds in about 100 milliseconds per step on a sing"
+      "snippet": "HN points: 301, comments: 298"
     },
     {
       "id": "ef62696d98ddda90f8f47526e449efb3f85c63ca9377014d52e90e55191ee414",
@@ -754,12 +558,29 @@
       "other_links": [],
       "category": "models",
       "published_at": "2026-12-26T11:32:50Z",
-      "score": 4,
+      "score": 1,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
       "term": null,
       "snippet": "Language models generated an estimated 100,000-plus fake citations in research papers in 2025 alone, according to a study in Nature. Peer review misses nearly half of them, UC Berkeley says. The problem is especially pronounced in fields closely tied to AI and among smaller resea"
+    },
+    {
+      "id": "67c0617736e6e9a711ea7ecc2545e74ef82c3351b967a500449dce1b17b7f878",
+      "title": "X post by Swyx (@swyx)",
+      "url": "https://x.com/swyx/status/2136772170483482774",
+      "source": "Follow Builders (X Links)",
+      "other_links": [
+        "https://x.com/swyx/status/2136771265012904264"
+      ],
+      "category": "people",
+      "published_at": "2026-12-26T10:29:03Z",
+      "score": 1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Link-only reference from follow-builders (raw post text omitted)."
     },
     {
       "id": "ebb2db2b12b869ee0017323490b5b4099eb3da7a78a7c0961c3d13e15b6d03d5",
@@ -769,7 +590,7 @@
       "other_links": [],
       "category": "models",
       "published_at": "2026-12-26T10:19:36Z",
-      "score": 4,
+      "score": 1,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
@@ -777,38 +598,141 @@
       "snippet": "Alibaba has released HappyShrimp 2.0, an AI music model that mimics singing voices from reference recordings and generates songs up to ten minutes long. The article Alibaba says its new AI music model HappyShrimp 2.0 can copy a singer&#039;s voice, accent and all appeared first o"
     },
     {
-      "id": "e0995625b1b6b0538affc923b7b6890a35957a73906729ed7cb903b9693d049c",
-      "title": "US senator warns Meta, Google, OpenAI, SpaceX against whistleblower retaliation",
-      "url": "https://www.reuters.com/business/finance/us-senator-warns-meta-google-openai-spacex-against-whistleblower-retaliation-2026-12-23",
-      "source": "Hacker News (AI)",
-      "other_links": [
-        "https://news.ycombinator.com/item?id=51049824"
-      ],
-      "category": "tools",
-      "published_at": "2026-12-25T14:17:42Z",
-      "score": 1,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "HN points: 34, comments: 0"
-    },
-    {
-      "id": "59dfe4b3e1da1147c7866c0ef0c626964094836e1241ebfceb6b28a71ed65809",
-      "title": "Show HN: Swift Native – iOS and Android apps in Swift with hot reload",
-      "url": "https://github.com/cl3m/swift-native",
-      "source": "Hacker News (AI)",
-      "other_links": [
-        "https://news.ycombinator.com/item?id=51049676"
-      ],
-      "category": "tools",
-      "published_at": "2026-12-25T14:02:29Z",
+      "id": "4fab33da78714cc20d4d123fce384cd72a33a76d263d67cd14414a13e7cb4e74",
+      "title": "A Sonnet for Another Machine",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "source": "OpenAI News",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-23T00:00:00Z",
       "score": 0,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "HN points: 42, comments: 13"
+      "snippet": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control."
+    },
+    {
+      "id": "405742c61e44c0a92470f34c5a546b76f8721ac0a55914d2845d359b0e8a99e0",
+      "title": "Bringing real-time security oversight to AI agents",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+      "source": "Google DeepMind",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-22T14:02:46Z",
+      "score": 0,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "An early assessment of Google DeepMind’s built-in security oversight agent."
+    },
+    {
+      "id": "45befbe68c0dbf7976d255ca1943edc3e5631bf4ce9d4a62052da11749384096",
+      "title": "[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy",
+      "url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6",
+      "source": "Latent Space",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-22T03:18:21Z",
+      "score": 0,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "December 21, 2026 — Opus leads on intelligence and cost efficiency as developers push back on Anthropic’s pretraining safeguards."
+    },
+    {
+      "id": "09d3ebbba61fcb1493b5261aae41bb310f31bbe913343d1e8d4692e79b40b606",
+      "title": "Morgan Stanley works with Claude to investigate financial differences and help fund administration",
+      "url": "https://claude.com/resources/articles/morgan-stanley-works-with-claude",
+      "source": "Claude News (ATI RSS)",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-18T00:00:00Z",
+      "score": 0,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Morgan Stanley worked with Anthropic to create agents that trace information and investigate exceptions, giving finance and fund specialists more time for work that requires their judgment."
+    },
+    {
+      "id": "2cfba683841f586d6f87f30a5c9062584d787984bf23122fa0de446545e804fd",
+      "title": "Claude Explore 🤖, Midjourney v9 🖼️, Gemini agents 🌐",
+      "url": "https://tldr.tech/ai/2026-12-10",
+      "source": "TLDR AI (ATI RSS)",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-10T00:00:00Z",
+      "score": 0,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": null
+    },
+    {
+      "id": "783d66600e0237959e94be4c76403de0d47afdd376aa9b68c4734fea27493d9f",
+      "title": "From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta",
+      "url": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta",
+      "source": "Meta Engineering (ML)",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-07T17:00:57Z",
+      "score": 0,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "We’re introducing the Ads Serving Efficiency Agent (ASEA), a top-level orchestration agent that coordinates capacity optimization in Meta’s ads inference fleet. ASEA empowers engineers to scale inference optimization faster and more efficiently. In its first four months, ASEA con"
+    },
+    {
+      "id": "cd7e939efe951b0f4e945e8cf9df302eccf647c0d23544efaf6371eeb44470f5",
+      "title": "2026 Year in Review",
+      "url": "https://eugeneyan.com/writing/2026-review",
+      "source": "Eugene Yan",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-26T00:00:00Z",
+      "score": -1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Our first child, a new job at Anthropic, no more braces, and a bigger apartment."
+    },
+    {
+      "id": "e08f68b6135e64a00a81ba8fc4bcf35a67de67518726df92b4dc94919f144ff0",
+      "title": "Evil Attractor States in LLMs",
+      "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+      "source": "Hacker News (AI)",
+      "other_links": [
+        "https://news.ycombinator.com/item?id=51054983"
+      ],
+      "category": "tools",
+      "published_at": "2026-12-25T23:17:07Z",
+      "score": -1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "HN points: 246, comments: 171"
+    },
+    {
+      "id": "6808078777b577340b4852edd799fae4fb53f7ee2a46022a38138181c9b8ae09",
+      "title": "Pelican brass band Christmas carols",
+      "url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band",
+      "source": "Simon Willison",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-25T15:45:33Z",
+      "score": -1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don't miss the diva pelican hidden in the gift box at the back of the scene! Tags: claude"
     },
     {
       "id": "6bee473bee37275e713a50249ea93ed3c4f04631baff884283fb0820e3b5991b",
@@ -818,7 +742,7 @@
       "other_links": [],
       "category": "research",
       "published_at": "2026-12-24T18:57:07Z",
-      "score": 0,
+      "score": -1,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
@@ -833,7 +757,7 @@
       "other_links": [],
       "category": "research",
       "published_at": "2026-12-24T18:37:23Z",
-      "score": 0,
+      "score": -1,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
@@ -848,7 +772,7 @@
       "other_links": [],
       "category": "research",
       "published_at": "2026-12-24T18:00:43Z",
-      "score": 0,
+      "score": -1,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
@@ -856,49 +780,94 @@
       "snippet": "Informal caregivers of persons with Alzheimer's disease and related dementias often need timely, practical, and emotionally supportive guidance, yet existing large language model (LLM) evaluations for healthcare primarily emphasize clinical correctness, retrieval faithfulness, or"
     },
     {
-      "id": "7df801d5b4e96020da2db87837faf0f7abc70b9b75f5c0c845f34ae6e8722679",
-      "title": "Auditing LLM-as-a-Judge Biases in Decision Models",
-      "url": "https://arxiv.org/abs/2612.41429v1",
-      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "id": "38426c370b9ca2c84bc0fe5177d021edd8d2835e5be6c8a93fe5ba064bb84d82",
+      "title": "Do LLM Reviewers Favor LLM-Rewritten Papers? Evidence from Neutral and Acceptance-Maximizing Rewrites",
+      "url": "https://huggingface.co/papers/2612.41229",
+      "source": "Hugging Face Daily Papers",
       "other_links": [],
       "category": "research",
-      "published_at": "2026-12-24T18:55:20Z",
+      "published_at": "2026-12-23T19:00:00Z",
       "score": -1,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Recent decision models, or System One models, are LLMs trained to judge, which return each option's probability directly. Systems act when a probability crosses a threshold, so a cue that moves it changes the outcome. Generative LLM judges favor an answer for its position, a majo"
+      "snippet": "LLMs increasingly help both write and review scientific papers. This overlap raises a fairness question: do LLM reviewers favor LLM-rewritten manuscripts over human-written versions of the same work? Such a preference could disadvantage authors who do not use LLMs, even when the"
     },
     {
-      "id": "f2d3beb8f80b4ce622a331a6b0a3df4ac38d5ed0ae069c20e4257a6174987d6f",
-      "title": "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution",
-      "url": "https://arxiv.org/abs/2612.41428v1",
-      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "id": "98c6403bd509f290f28a70f0ef955e05c3c3073ed904edc66b7f77a2b598f1e5",
+      "title": "World2Code: Rethinking the Role of Video Diffusion in Code World Models",
+      "url": "https://huggingface.co/papers/2612.41084",
+      "source": "Hugging Face Daily Papers",
       "other_links": [],
       "category": "research",
-      "published_at": "2026-12-24T18:55:17Z",
+      "published_at": "2026-12-23T19:00:00Z",
       "score": -1,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Large language models are highly sensitive to prompt design, motivating reflective optimization methods that automate prompt refinement. Recent approaches such as GEPA use natural-language reflection to diagnose failures and propose prompt mutations. However, practical optimizati"
+      "snippet": "Video world models leverage video diffusion models to generate dynamic and interactive virtual worlds, yet struggle to maintain persistent world states and causal consistency. Code World Models (CWMs) address these challenges through executable code and explicit 3D proxies. Howev"
     },
     {
-      "id": "1c3f3c7a3e46f0214a2659412dad07c1d9210c0c419ca317dff2c5c8671c2a75",
-      "title": "At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases",
-      "url": "https://arxiv.org/abs/2612.41423v1",
-      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "id": "4eb93ba8f841df4fbd2cca17fac0aec294a2130ee04944a6371d397bbd5dcfcd",
+      "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
+      "url": "https://huggingface.co/papers/2612.40749",
+      "source": "Hugging Face Daily Papers",
       "other_links": [],
       "category": "research",
-      "published_at": "2026-12-24T18:54:27Z",
+      "published_at": "2026-12-23T19:00:00Z",
       "score": -1,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Every year, physicians publish thousands of case reports documenting clinical anomalies that extend current understandings of disease, diagnosis, and therapy. These community-curated signals about atypical patients could be used to improve AI systems' ability to detect unusual ca"
+      "snippet": "On-Policy Self-Distillation (OPSD) offers an appealing approach to improving the reasoning capabilities of large language models by leveraging privileged context, such as reference solutions or environment feedback. However, recent studies show that such context does not reliably"
+    },
+    {
+      "id": "a58c9b0e9cd2f8a76eb9926a401972d4c9555955e86291f5be92bcb192571c29",
+      "title": "OpenAI Best Practices for Persistent Mode, Skydive and Dots",
+      "url": "https://latent.space/p/openai-agentic-modes",
+      "source": "Latent Space",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-23T15:00:00Z",
+      "score": -1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "We talk to Open AI developer experience lead Vaibhav “VB” Srivastav about 3 new modes of interaction in agentic coding."
+    },
+    {
+      "id": "4c20539c0c0e6982ca6577c039cc454568ab5148d0df14ca9158a53e7c6e8a86",
+      "title": "Bob — Open-source 3D engine your AI agent can drive",
+      "url": "https://www.producthunt.com/products/bob-6",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-22T21:58:17Z",
+      "score": -1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Open-source 3D engine your AI agent can drive"
+    },
+    {
+      "id": "485b3725f878d0a2ea3e616c21dc54c943f5e826eea4820477d087db0ee87d58",
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "source": "OpenAI News",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-22T19:00:00Z",
+      "score": -1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data."
     },
     {
       "id": "7686e777aa8296aa1571d7e93b061b4f5ec97fd32b95b687915d7522fbb78ff2",
@@ -946,11 +915,13 @@
       "snippet": "Can a language model recognize when a contextual cue changes its own behavior, and does explicit reasoning help it see the shift? Emerging AI oversight proposals rely on self-reports, post-hoc interrogation, and chain-of-thought monitoring to catch covert evaluation-conditional b"
     },
     {
-      "id": "3fbbf264c926e4723d65e5366e74b44c79a93c3198758494ae95f83272338af3",
+      "id": "1a072e66fbee39d71945c67e70d640579368f4d5f813fd1328ee7fd7822013c3",
       "title": "Looped Transformers, Qwen4 on the DGX Spark, and the Open-Weight Gap",
-      "url": "https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4",
+      "url": "https://magazine.sebastianraschka.com/p/looped-transformers-qwen4-on-the-c1d704e3",
       "source": "Ahead of AI (Raschka)",
-      "other_links": [],
+      "other_links": [
+        "https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4"
+      ],
       "category": "research",
       "published_at": "2026-12-19T12:51:30Z",
       "score": -1,
@@ -958,22 +929,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "December 2026 LLM Research Roundup"
-    },
-    {
-      "id": "c7c4f19bdac41e46376e1899ad64e58ef529a1cfcb06d84b0492629e40e02210",
-      "title": "v2.23.0",
-      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0",
-      "source": "Anthropic SDK Releases",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-18T18:43:12Z",
-      "score": -1,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Features api: add Claude Science to the product filter of the usage and cost reports api: add connector file upload and download counts to user analytics api: add each user's tagged request count to the analytics users report api: add images in MCP tool results Send mcp-client-20"
+      "snippet": "Hi, I&#8217;m Sebastian Raschka. December 2026 LLM Research Roundup"
     },
     {
       "id": "01e93580bc305207fd6e8c10d619ff052af14c2cd609e1d7d4559323e2e9918f",
@@ -1021,19 +977,24 @@
       "snippet": "Physical AI and simulation agents can run for hours or days. Consider an agent building a simulated warehouse packing cell. It writes code to arrange equipment,..."
     },
     {
-      "id": "990e4293210f4f12732c3bd3bc0213bb96b1d25ba413c69be6f666191dd64b81",
-      "title": "v2.22.0",
-      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.22.0",
+      "id": "97907c0bf6815f28049171a1775e1255e9a5ce7058e629cc266842f48594a6a7",
+      "title": "Anthropic SDK Releases v2.25.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0",
       "source": "Anthropic SDK Releases",
-      "other_links": [],
+      "other_links": [
+        "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0",
+        "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0",
+        "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.22.0",
+        "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0"
+      ],
       "category": "tools",
-      "published_at": "2026-12-16T16:42:17Z",
+      "published_at": "2026-12-14T20:12:18Z",
       "score": -1,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Features api: add IAM user and root user caller types for Amazon Bedrock api: add plugin IDs to organization plugin analytics api: add support for telemetry destinations outside beta api: remove deprecated fields from beta telemetry destinations The beta telemetry destinations re"
+      "snippet": "Features api: add schema_enforcement_failed to the beta stop_details types api: add support for Claude Tag Bundle credentials and domains api: add support for creating and renaming Claude Tag Bundles api: add support for resumption and server timeouts Send the resumption-2026-10-"
     },
     {
       "id": "ff4daafcc383bc0fc375e86d6e4b0359287edf315e80914f4ae5f66cf42ea0db",
@@ -1066,66 +1027,111 @@
       "snippet": "Meta Long Memory Search Modeling is Meta’s machine learning (ML) technology that leverages longer user engagement history to improve ads recommendations and deliver value to people and our advertisers. This modeling approach adapts retrieval-augmented generation (RAG) techniques"
     },
     {
-      "id": "8fa5dc6547451b699068d8fb763fe75b3e141a6f7f2bf387f42dcdb533dcbec6",
-      "title": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)",
-      "url": "https://simonwillison.net/2026/Dec/24/dbshare-town",
+      "id": "1f55f14b8c4804526923f2d5beb649de27cca4c7a87840a5ad4f523c5b41f29c",
+      "title": "Gemini 4 Live 🎙️, Jeff Dean’s $1.2B raise 💰, MCP filesystems 🌐",
+      "url": "https://tldr.tech/ai/2026-12-03",
+      "source": "TLDR AI (ATI RSS)",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-03T00:00:00Z",
+      "score": -1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": null
+    },
+    {
+      "id": "120e90b4cf153b7be2167f51dfd188aa7b7b52406d012ce7166ed89418b252c0",
+      "title": "Ask HN: How to use left over tokens of LLM subscriptions",
+      "url": "https://news.ycombinator.com/item?id=51053043",
+      "source": "Hacker News (AI)",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-25T19:42:37Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "HN points: 48, comments: 31"
+    },
+    {
+      "id": "e0995625b1b6b0538affc923b7b6890a35957a73906729ed7cb903b9693d049c",
+      "title": "US senator warns Meta, Google, OpenAI, SpaceX against whistleblower retaliation",
+      "url": "https://www.reuters.com/business/finance/us-senator-warns-meta-google-openai-spacex-against-whistleblower-retaliation-2026-12-23",
+      "source": "Hacker News (AI)",
+      "other_links": [
+        "https://news.ycombinator.com/item?id=51049824"
+      ],
+      "category": "tools",
+      "published_at": "2026-12-25T14:17:42Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "HN points: 35, comments: 0"
+    },
+    {
+      "id": "ab31e03bd1d23021b73e5f01e909da8a1b9d6ceb8e5ebd75836c50f1a59c3b52",
+      "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
+      "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins",
       "source": "Simon Willison",
       "other_links": [],
       "category": "tools",
-      "published_at": "2026-12-24T22:58:15Z",
+      "published_at": "2026-12-25T11:31:54Z",
       "score": -2,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24) dbshare.town is Alex Garcia's project that supports publishing SQLite databases using the AT Protocol that backs Bluesky. In today's Datasette Advent video Alex shows how it works, its integration with"
+      "snippet": "How I build and release Datasette plugins (Datasette Advent Day 25) My full process for building and shipping a new Datasette plugin, using the datasette-plugin cookiecutter template , GitHub Actions, and a little bit of help from Claude Code. The plugin built in the video is dat"
     },
     {
-      "id": "99c1cc26f3ee8195d0b32cc09e04e35d83eb049c5e169e37672902c49697509e",
-      "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
-      "url": "https://github.com/openai/codex/issues/70477",
-      "source": "Hacker News (AI)",
-      "other_links": [
-        "https://news.ycombinator.com/item?id=51042083"
-      ],
-      "category": "tools",
-      "published_at": "2026-12-24T20:02:13Z",
-      "score": -2,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "HN points: 524, comments: 231"
-    },
-    {
-      "id": "0e22d903f4b1962074e08a4f68d0536d39019b467aa8bb2643e44e7fbb4ef3bc",
-      "title": "The Death of Human Code Review? — Greptile CEO Daksh Gupta",
-      "url": "https://latent.space/p/greptile",
-      "source": "Latent Space",
-      "other_links": [],
-      "category": "agents",
-      "published_at": "2026-12-24T19:22:22Z",
-      "score": -2,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Greptile’s customers gave the bot permission to merge pull requests before Greptile did. The people who built it knew all the ways it could be wrong. If you can, watch the annotated episode on YouTube to..."
-    },
-    {
-      "id": "6faca7e59f3b5e99d437ef7a79bae0c8e1c105f7e0ee7b119d605dc13cb7cf75",
-      "title": "Improved Analysis of Stein Variational Gradient Descent",
-      "url": "https://arxiv.org/abs/2612.41400v1",
+      "id": "7df801d5b4e96020da2db87837faf0f7abc70b9b75f5c0c845f34ae6e8722679",
+      "title": "Auditing LLM-as-a-Judge Biases in Decision Models",
+      "url": "https://arxiv.org/abs/2612.41429v1",
       "source": "arXiv (cs.AI / cs.CL / cs.LG)",
       "other_links": [],
       "category": "research",
-      "published_at": "2026-12-24T18:38:45Z",
+      "published_at": "2026-12-24T18:55:20Z",
       "score": -2,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Stein Variational Gradient Descent (SVGD) is a particle-based variational inference method that transports a collection of particles toward a target distribution through deterministic interacting updates. Existing convergence analyses of SVGD can broadly be divided into two regim"
+      "snippet": "Recent decision models, or System One models, are LLMs trained to judge, which return each option's probability directly. Systems act when a probability crosses a threshold, so a cue that moves it changes the outcome. Generative LLM judges favor an answer for its position, a majo"
+    },
+    {
+      "id": "f2d3beb8f80b4ce622a331a6b0a3df4ac38d5ed0ae069c20e4257a6174987d6f",
+      "title": "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution",
+      "url": "https://arxiv.org/abs/2612.41428v1",
+      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-24T18:55:17Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Large language models are highly sensitive to prompt design, motivating reflective optimization methods that automate prompt refinement. Recent approaches such as GEPA use natural-language reflection to diagnose failures and propose prompt mutations. However, practical optimizati"
+    },
+    {
+      "id": "1c3f3c7a3e46f0214a2659412dad07c1d9210c0c419ca317dff2c5c8671c2a75",
+      "title": "At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases",
+      "url": "https://arxiv.org/abs/2612.41423v1",
+      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-24T18:54:27Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Every year, physicians publish thousands of case reports documenting clinical anomalies that extend current understandings of disease, diagnosis, and therapy. These community-curated signals about atypical patients could be used to improve AI systems' ability to detect unusual ca"
     },
     {
       "id": "04d04c138f4387034f356ea225f35e1de34fb696d314989cf497ac690fc778d2",
@@ -1235,19 +1241,19 @@
       "snippet": "I was recently a guest at a book club that was reading my book Build a Reasoning Model (From Scratch). One of the readers asked me, &#8220;Is it still worth learning to code?&#8221;"
     },
     {
-      "id": "1a072e66fbee39d71945c67e70d640579368f4d5f813fd1328ee7fd7822013c3",
-      "title": "Looped Transformers, Qwen4 on the DGX Spark, and the Open-Weight Gap",
-      "url": "https://magazine.sebastianraschka.com/p/looped-transformers-qwen4-on-the-c1d704e3",
-      "source": "Ahead of AI (Raschka)",
+      "id": "d1b2e82c44f78c762d36999b2754e69aecc97722439103910f3a1021abeb77b1",
+      "title": "GPT-6.2 Cyber — OpenAI's security model for exploits, patches and binaries",
+      "url": "https://www.producthunt.com/products/openai",
+      "source": "AI News Radar",
       "other_links": [],
-      "category": "research",
-      "published_at": "2026-12-21T22:53:28Z",
+      "category": "tools",
+      "published_at": "2026-12-21T20:51:09Z",
       "score": -2,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Hi, I&#8217;m Sebastian Raschka."
+      "snippet": "OpenAI's security model for exploits, patches and binaries"
     },
     {
       "id": "9935b53850acd7226995d22619fd9ce2acbb4a5531c178cd8544a5366a4230f1",
@@ -1295,6 +1301,21 @@
       "snippet": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean."
     },
     {
+      "id": "cdbe1e428de9183a46f5150411d7371dab3e12046380240021d9f35f20c696eb",
+      "title": "Turn ideas into physical objects with Claude 3D Builds",
+      "url": "https://claude.com/resources/articles/claude-3d-builds",
+      "source": "Claude News (ATI RSS)",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-21T00:00:00Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Go from idea to 3D model with Claude 3D Builds, now in beta."
+    },
+    {
       "id": "5454ac8b60d10da8e1156c1282e1a81487ee2c6ffc7b4aaa96377af746e77555",
       "title": "Language Models as Observers of Their Own Bias",
       "url": "https://huggingface.co/papers/2612.34280",
@@ -1338,6 +1359,36 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Dark matter direct-detection experiments reconstruct rare particle interactions from faint optical signals. In the PandaX-4T detector, the transverse position of an interaction is encoded in a secondary-scintillation (S2) light pattern that is sparsely and irregularly sampled by"
+    },
+    {
+      "id": "a2f9643b686c8984bafa270f7f2b0a6173e584ee9abe8f24217a74106bcf3179",
+      "title": "Seven security projects for defenders to start now",
+      "url": "https://claude.com/resources/articles/seven-security-projects-defenders-start-now",
+      "source": "Claude News (ATI RSS)",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-18T00:00:00Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Anthropic Cybersecurity Lead Michael Moore shares seven longer-term projects that security teams should start now to keep hardening against AI-enabled attacks."
+    },
+    {
+      "id": "a7c2e8371b3c255d6a294ede9d03179fe7a392f12e94279b0c1b409820d7986c",
+      "title": "Salesforce’s Meir Amiel on why safeguards belong in architecture",
+      "url": "https://claude.com/resources/articles/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture",
+      "source": "Claude News (ATI RSS)",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-18T00:00:00Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Salesforce's Chief Trust and Infrastructure Officer on protecting more than two decades of customer trust, and the questions security leaders should ask before running frontier AI."
     },
     {
       "id": "23899f6c7072b831ee13f8d02ea0a8d028ba53f3075ce8911eca1358c7bb57aa",
@@ -1400,6 +1451,66 @@
       "snippet": null
     },
     {
+      "id": "a68c2200641f13586619756989e5e530d94f1910186a78bd04f0f15fea006e77",
+      "title": "The path to an AI-native SDLC: where and how to start",
+      "url": "https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start",
+      "source": "Claude News (ATI RSS)",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-17T00:00:00Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "The prerequisites and three steps for getting started: agree on targets, find your biggest bottleneck, and fix it with one team."
+    },
+    {
+      "id": "2fc4686162fc2a23d10dab02cd73beb772d7a76789c191898b9106094c7f6eb9",
+      "title": "Talk instead of type with Claude in more apps and languages",
+      "url": "https://claude.com/resources/articles/talk-instead-of-type",
+      "source": "Claude News (ATI RSS)",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-17T00:00:00Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Dictate in almost any app on your computer, have Claude help you write, and translate conversations out loud."
+    },
+    {
+      "id": "2a02f058de250806599218d56fffe6aa3e376d8be463b60ab27be13bc01360b2",
+      "title": "How T-Mobile uses Claude to reimagine the customer experience",
+      "url": "https://claude.com/resources/articles/how-t-mobile-uses-claude",
+      "source": "Claude News (ATI RSS)",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-17T00:00:00Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "From launching new wireless experiences to tackling complex engineering challenges in minutes, T-Mobile is using Claude to improve how it builds technology and delivers better customer experiences."
+    },
+    {
+      "id": "c8d2eaccbab4873387da9b63afabf3c5766bbb176c17b4ed95cae8ad3088bb40",
+      "title": "How to evaluate new models: four best practices from six teams",
+      "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models",
+      "source": "Claude News (ATI RSS)",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-17T00:00:00Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Optiver, Rogo, Deloitte, Walleye Capital, Factory, and Box on building evals from real work and finding the right balance between quality and cost."
+    },
+    {
       "id": "426d0015ac9915237d670771b8358e1381d0be7482963a410ca2abd077a2e9fd",
       "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
       "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1",
@@ -1460,19 +1571,34 @@
       "snippet": null
     },
     {
-      "id": "b739d6df33666a7be4ae2df7a434bf345c7649250dcf4122d34d2ff37d7d35a0",
-      "title": "v2.21.0",
-      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0",
-      "source": "Anthropic SDK Releases",
+      "id": "59dcd3ce4688ebfd5ca3e104988f0256019f6aa9c1ac9d98513646b7f2d9a655",
+      "title": "Pushary for Partners — Bring users back when your AI agent needs their OK",
+      "url": "https://www.producthunt.com/products/pushary",
+      "source": "AI News Radar",
       "other_links": [],
       "category": "tools",
-      "published_at": "2026-12-14T20:12:18Z",
+      "published_at": "2026-12-14T14:08:15Z",
       "score": -2,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Features api: add skill_id , message_batch_id and similar fields to delete responses and deprecate their id api: add allow_on_chats_and_sessions to Project tag keys api: add chat and session tags to the usage and cost reports api: add Claude Meetings to the product filter of the"
+      "snippet": "Bring users back when your AI agent needs their OK"
+    },
+    {
+      "id": "7d3073f1ab1a33d9ec2d8a38f7fb1739acd21dfbb2f7fd167a8c0fe51937ce6a",
+      "title": "Gemini growth 📈, Anthropic OpenAI cryptography 🔒, harness bitter lesson 👨‍💻",
+      "url": "https://tldr.tech/ai/2026-12-07",
+      "source": "TLDR AI (ATI RSS)",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-07T00:00:00Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": null
     },
     {
       "id": "056234a9e40888ece134d98b94018e9ea2a6cb2a20ae810243c862382eb3e041",
@@ -1490,13 +1616,58 @@
       "snippet": "General Science"
     },
     {
-      "id": "7935e928d5fe7e771375d5125745d3b9f861d641c697efbc5c0794bc84b2bc86",
-      "title": "OpenAI's AI Took On A Million Dollar Math Problem",
-      "url": "https://www.youtube.com/shorts/sv32lXG0BRQ",
+      "id": "065d8468747d709ca7a096487d12cde23009e8c2105c0554cb0f58223807ab06",
+      "title": "Gemini account bans 🛑, Nvidia Auto-ontology 🧠, Claude sabotage rumors 🥷",
+      "url": "https://tldr.tech/ai/2026-11-30",
+      "source": "TLDR AI (ATI RSS)",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-11-30T00:00:00Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": null
+    },
+    {
+      "id": "d71b1494e47c5cb5c9880015b395187de6813da4349ed49d41a7820fde7c8cc6",
+      "title": "Ask HN: What fiction books have you been reading in 2026?",
+      "url": "https://news.ycombinator.com/item?id=51053147",
+      "source": "Hacker News (AI)",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-25T19:53:20Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "HN points: 619, comments: 911"
+    },
+    {
+      "id": "f5edce44daa7d00f9f06fbf95c578474bae8eae08530f8d8ff2bdc5b26d492b3",
+      "title": "datasette-sparklines 0.1",
+      "url": "https://simonwillison.net/2026/Dec/25/datasette-sparklines",
+      "source": "Simon Willison",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-25T08:57:27Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Release: datasette-sparklines 0.1 The plugin I built while recording this video . Tags: datasette"
+    },
+    {
+      "id": "24d3edf6d26c7c7b14402dd6e18891e9773c3f4e567ad4085a230c1892a613fe",
+      "title": "DeepSeek’s New AI: This Is Where It Gets Insane",
+      "url": "https://www.youtube.com/shorts/0m_ksWy_J9c",
       "source": "YouTube — Two Minute Papers",
       "other_links": [],
       "category": "research",
-      "published_at": "2026-12-24T16:44:59Z",
+      "published_at": "2026-12-24T19:59:42Z",
       "score": -3,
       "ai_score": null,
       "summary": null,
@@ -1505,19 +1676,49 @@
       "snippet": null
     },
     {
-      "id": "aafd1d8444a294eb23e1c7eb8f30132ce99536f3c9c5eeee57d694843d37da58",
-      "title": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
-      "url": "https://news.ycombinator.com/item?id=51039208",
-      "source": "Hacker News (AI)",
+      "id": "0e22d903f4b1962074e08a4f68d0536d39019b467aa8bb2643e44e7fbb4ef3bc",
+      "title": "The Death of Human Code Review? — Greptile CEO Daksh Gupta",
+      "url": "https://latent.space/p/greptile",
+      "source": "Latent Space",
       "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-24T15:58:39Z",
+      "category": "agents",
+      "published_at": "2026-12-24T19:22:22Z",
       "score": -3,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "HN points: 135, comments: 130"
+      "snippet": "Greptile’s customers gave the bot permission to merge pull requests before Greptile did. The people who built it knew all the ways it could be wrong. If you can, watch the annotated episode on YouTube to..."
+    },
+    {
+      "id": "6faca7e59f3b5e99d437ef7a79bae0c8e1c105f7e0ee7b119d605dc13cb7cf75",
+      "title": "Improved Analysis of Stein Variational Gradient Descent",
+      "url": "https://arxiv.org/abs/2612.41400v1",
+      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-24T18:38:45Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Stein Variational Gradient Descent (SVGD) is a particle-based variational inference method that transports a collection of particles toward a target distribution through deterministic interacting updates. Existing convergence analyses of SVGD can broadly be divided into two regim"
+    },
+    {
+      "id": "164ff2e912f3fc38130058303abf7c03e099af96eef4926a5268eba3c17a821f",
+      "title": "Sound Generation in ChatGPT and Codex — Generate realistic sound for games, videos and animations",
+      "url": "https://www.producthunt.com/products/chatgpt",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-24T10:32:34Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Generate realistic sound for games, videos and animations"
     },
     {
       "id": "61805c940f9adc71ee99591f01df21cbb0261a146dd580aad91d8be4d7cc0664",
@@ -1549,7 +1750,22 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "HN points: 218, comments: 109"
+      "snippet": "HN points: 220, comments: 109"
+    },
+    {
+      "id": "8674e6d5c93e62d3de207213e9ac82b0aa14253242e23b1a6ae21b0fe3d98633",
+      "title": "Vercel Racing Club — Race against drivers trained by leading AI models",
+      "url": "https://www.producthunt.com/products/vercel",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-23T19:42:12Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Race against drivers trained by leading AI models"
     },
     {
       "id": "772d50316cdd80eccb3a6f364b521b3d87e0bb4b5ac38b3625c9ab0e6f982575",
@@ -1642,6 +1858,36 @@
       "snippet": "Determining the optimal convergence rate of adaptive gradient descent is a fundamental problem in first-order optimization. For smooth convex minimization, the Silver Stepsize Schedule attains the optimal worst-case rate Θ(T^{-s}) among deterministic schedules fixed in advance, w"
     },
     {
+      "id": "fd38357bfd0439c1dc907e97c417e78d4acaf0dadb9c1e0334fe3a9436c8ba21",
+      "title": "Playyy — Create editable designs, decks & sites on one AI canvas",
+      "url": "https://www.producthunt.com/products/playyy",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-22T07:01:36Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Create editable designs, decks & sites on one AI canvas"
+    },
+    {
+      "id": "76a940fe4a3b3c0bc456adf06a1701b4ab8a4b6b195d8ffb866dcfdd72b62de6",
+      "title": "Claude 3D Builds — Describe an object and get a 3D model you can print",
+      "url": "https://www.producthunt.com/products/claude",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-22T06:55:12Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Describe an object and get a 3D model you can print"
+    },
+    {
       "id": "64b497a63024f377c60e9f4e90af042ec3d9cede3c69312e5c9907f10bef5f3f",
       "title": "R^2: Geometric Regressors Are Effective Point Cloud Registration Learners",
       "url": "https://huggingface.co/papers/2612.37025",
@@ -1670,6 +1916,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": null
+    },
+    {
+      "id": "9eb53f07b39bb8fc0a4da0769b31eb8599842dd765c395b9663e13c767d9e373",
+      "title": "Getting the most out of Opus 5.6",
+      "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6",
+      "source": "Claude News (ATI RSS)",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-21T00:00:00Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "How to hand Opus 5.6 bigger jobs, work from drawings and screenshots, and keep long runs in check."
     },
     {
       "id": "5d39e2c10bab0cff573450eea2d71f28856f3d82411a36dc243412c40af6bc47",
@@ -1777,6 +2038,21 @@
       "snippet": "Status: Resolved On December 17, between 6:02 PM and 7:01 PM PST, some users experienced errors or timeouts during ChatGPT Work conversations. The issue has been resolved, and error rates have returned to normal. We apologize for the disruption."
     },
     {
+      "id": "5ea6117d3fedb2f6dcf9bdf89d54648cddd078c2375126eb332a5a88094b7043",
+      "title": "YoLearn Live Tutor — AI tutors who talk, sketch & teach NCERT to CBSE grades 6-12",
+      "url": "https://www.producthunt.com/products/yolearn-voice-tutor",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-18T01:03:13Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "AI tutors who talk, sketch & teach NCERT to CBSE grades 6-12"
+    },
+    {
       "id": "26040c66e29ca444920fb7a5c04f7a22c0c15d76e4eb6c75eb5519b7b2482ba2",
       "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
       "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
@@ -1784,6 +2060,21 @@
       "other_links": [],
       "category": "open-source",
       "published_at": "2026-12-17T19:24:18Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": null
+    },
+    {
+      "id": "9cf48390637806f7ae5fd3820de1c125d6c2a10d61abc17db770b559f6f45c6f",
+      "title": "Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers",
+      "url": "https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards",
+      "source": "Claude News (ATI RSS)",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-17T00:00:00Z",
       "score": -3,
       "ai_score": null,
       "summary": null,
@@ -1849,7 +2140,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Task: image-text-to-text. Likes: 2802, downloads: 49818."
+      "snippet": "Task: image-text-to-text. Likes: 2874, downloads: 49818."
     },
     {
       "id": "f32437f6f03eec581593db0143720b9ea4cfd349e5b37364bc248291e8bdf573",
@@ -1882,6 +2173,21 @@
       "snippet": "This roundup covers three updates for game developers working with neural rendering and detailed environments. Microsoft’s DirectX Agility SDK 1.621 makes..."
     },
     {
+      "id": "62801524708e495abde98e4c9071c04cda1d07df5a10152fc0ec305277bd8a87",
+      "title": "Figma for ChatGPT — Design, spec and hand off to code without leaving ChatGPT",
+      "url": "https://www.producthunt.com/products/figma",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-15T17:55:40Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Design, spec and hand off to code without leaving ChatGPT"
+    },
+    {
       "id": "5e8fd345124c1e1c39bcbe7bfeb661d14865d8407596ba7dbbb9008b8dc11f00",
       "title": "Exploring AI-Assisted Privacy Vulnerability Discovery",
       "url": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery",
@@ -1909,7 +2215,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Task: image-text-to-text. Likes: 5143, downloads: 222338."
+      "snippet": "Task: image-text-to-text. Likes: 5242, downloads: 222338."
     },
     {
       "id": "8a15e90209f96000ee12185085cedb69d33690360d9277ad9312da32c601d8e1",
@@ -1928,7 +2234,7 @@
     },
     {
       "id": "9aa7ecb1a1afd25e9d7b9fea92225e76c8a9a8ea71fa4eeaa69b1fb61ceeecfd",
-      "title": "NeurIPS 2026 Keynote - Evals: The Rest of the Iceberg and Horizons to Explore",
+      "title": "NeurIPS 2026 Workshop Keynote - Evals: The Rest of the Iceberg and Horizons to Explore",
       "url": "https://eugeneyan.com/speaking/neurips-2026",
       "source": "Eugene Yan",
       "other_links": [],
@@ -1939,7 +2245,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "The nuance behind an aggregated eval score, and where evals go next."
+      "snippet": "The nuance behind an eval score, and where evals go next."
     },
     {
       "id": "5333c8c95fdbd25eedf14ecdd6688091835a2be7d194204e47bead0cb6a01ebc",
@@ -1987,6 +2293,21 @@
       "snippet": "Be prepared for the questions around the holidays"
     },
     {
+      "id": "c647eef903176e2ce793c740d8648292fe9173e9bbfd76cf3c87cf8995b24537",
+      "title": "SpaceX Colossus 3 💻, Anthropic R&D accelerates 📈, Gemini Transcribe 1 🎙️",
+      "url": "https://tldr.tech/ai/2026-12-11",
+      "source": "TLDR AI (ATI RSS)",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-11T00:00:00Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": null
+    },
+    {
       "id": "a66c1182f9780ed0e404e200455271e7774cbde2925ff6d58cee5676cdca56ee",
       "title": "Accurate, robust transcription for real-world audio",
       "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio",
@@ -2015,6 +2336,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "AlphaFold Kinome uses 3D protein structure to map how cells send signals across six species."
+    },
+    {
+      "id": "4eaa57ad94781641073fec2ab0f56ecaf7ee590fd98d0e11ae885f757c0f6c6c",
+      "title": "Nano Banana 3 🍌, Muse Ember 1.1 🔥, State of AI 📊",
+      "url": "https://tldr.tech/ai/2026-12-09",
+      "source": "TLDR AI (ATI RSS)",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-09T00:00:00Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": null
     },
     {
       "id": "c3b59dc5a5a6dfe3919727241cfdc5ea1acaedd2ab25e84c0e22c4fc22bb5010",
@@ -2047,6 +2383,21 @@
       "snippet": null
     },
     {
+      "id": "1035648d2bb2af2ca2eaa31a62566aee791fcf6fef4bf98166d4927063422102",
+      "title": "Stealth GPT 6.3 🤫, Grok Bot multiplayer 🤝, Cohere Transcribe 2 🎙️",
+      "url": "https://tldr.tech/ai/2026-12-08",
+      "source": "TLDR AI (ATI RSS)",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-08T00:00:00Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": null
+    },
+    {
       "id": "d19a1cf9f7a4482b5998ea82ecec4abe49c9fee75bb744c97ef6d122933f491a",
       "title": "RSI's human factors",
       "url": "https://www.interconnects.ai/p/rsis-human-factors",
@@ -2060,6 +2411,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "How human emotions, organizations, and contributions are under-appreciated by the AI industry."
+    },
+    {
+      "id": "8d604e4674f697956f38c25acdf29949efdf60e6f770e1834ef0502fbe1233e1",
+      "title": "Qwen 4 🤖, Cognition hits $78B 💰, Anthropic’s honeytokens 🍯",
+      "url": "https://tldr.tech/ai/2026-12-04",
+      "source": "TLDR AI (ATI RSS)",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-04T00:00:00Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": null
     },
     {
       "id": "401c057189eb24211276cc985f20f8bc303afd10592332135949899ceabd25b3",
@@ -2077,6 +2443,21 @@
       "snippet": "We used AI to take a sharper measure of the safety margin of AEGIS-128L, a fast industry-standard cipher. We beat the best published cryptanalysis results on two distinct fronts: Our attacks went further into the cipher than earlier published work, and they needed only a tiny fra"
     },
     {
+      "id": "efd22f243bbc44b89f7bad858ce0c0354d2afa0758ae22e2d325f268d8bd35bb",
+      "title": "Amazon Ergo 🏋️, Nemotron 4 ⚙️, state of post-training 🧠",
+      "url": "https://tldr.tech/ai/2026-12-02",
+      "source": "TLDR AI (ATI RSS)",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-02T00:00:00Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": null
+    },
+    {
       "id": "a17949306a9a84be29d39ac5be5f2352689cd0a4b78451ab265add9517713d90",
       "title": "How do you know what to ask AI",
       "url": "https://www.bensbites.com/p/how-do-you-know-what-to-ask-ai",
@@ -2090,6 +2471,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Nobody taught us how to Google"
+    },
+    {
+      "id": "3a9aa215e6e254edbb7d5b246dea6d5ab5daac0b0b1c68ba26e1a1a1be2a6ddb",
+      "title": "OpenAI’s manifestos 📜, Anthropic delays pretraining ⏳, Google flips Anthropic 📈",
+      "url": "https://tldr.tech/ai/2026-12-01",
+      "source": "TLDR AI (ATI RSS)",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-01T00:00:00Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": null
     },
     {
       "id": "ee4f4765ef2148cf7589497e2f1daaeecbc1c2dbd45dbe00b62370e314c2fbde",
@@ -2122,6 +2518,85 @@
       "snippet": "Some things I&#8217;ve spent a lot of time on in the last few months."
     },
     {
+      "id": "59dfe4b3e1da1147c7866c0ef0c626964094836e1241ebfceb6b28a71ed65809",
+      "title": "Show HN: Swift Native – iOS and Android apps in Swift with hot reload",
+      "url": "https://github.com/cl3m/swift-native",
+      "source": "Hacker News (AI)",
+      "other_links": [
+        "https://news.ycombinator.com/item?id=51049676"
+      ],
+      "category": "tools",
+      "published_at": "2026-12-25T14:02:29Z",
+      "score": -4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "HN points: 44, comments: 14"
+    },
+    {
+      "id": "8fa5dc6547451b699068d8fb763fe75b3e141a6f7f2bf387f42dcdb533dcbec6",
+      "title": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)",
+      "url": "https://simonwillison.net/2026/Dec/24/dbshare-town",
+      "source": "Simon Willison",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-24T22:58:15Z",
+      "score": -4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24) dbshare.town is Alex Garcia's project that supports publishing SQLite databases using the AT Protocol that backs Bluesky. In today's Datasette Advent video Alex shows how it works, its integration with"
+    },
+    {
+      "id": "99c1cc26f3ee8195d0b32cc09e04e35d83eb049c5e169e37672902c49697509e",
+      "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+      "url": "https://github.com/openai/codex/issues/70477",
+      "source": "Hacker News (AI)",
+      "other_links": [
+        "https://news.ycombinator.com/item?id=51042083"
+      ],
+      "category": "tools",
+      "published_at": "2026-12-24T20:02:13Z",
+      "score": -4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "HN points: 528, comments: 231"
+    },
+    {
+      "id": "7935e928d5fe7e771375d5125745d3b9f861d641c697efbc5c0794bc84b2bc86",
+      "title": "OpenAI's AI Took On A Million Dollar Math Problem",
+      "url": "https://www.youtube.com/shorts/sv32lXG0BRQ",
+      "source": "YouTube — Two Minute Papers",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-24T16:44:59Z",
+      "score": -4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": null
+    },
+    {
+      "id": "aafd1d8444a294eb23e1c7eb8f30132ce99536f3c9c5eeee57d694843d37da58",
+      "title": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
+      "url": "https://news.ycombinator.com/item?id=51039208",
+      "source": "Hacker News (AI)",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-24T15:58:39Z",
+      "score": -4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "HN points: 137, comments: 130"
+    },
+    {
       "id": "fd1d71762ddf5bd10c87781c26217767ee87d955e37ab8609c561f38a07282a7",
       "title": "OpenAI has banned composing music in Codex",
       "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
@@ -2136,7 +2611,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "HN points: 358, comments: 224"
+      "snippet": "HN points: 360, comments: 224"
     },
     {
       "id": "b2733e77f47da75bba8070334f464e206631b50c0fc8952d2488696871d4ddab",
@@ -2153,22 +2628,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "HN points: 201, comments: 77"
-    },
-    {
-      "id": "85c27e0a19abe22a713e49cbdf70f9bba9835f57dc9ff4cc0688e6c2603db564",
-      "title": "Ask HN: How are you staying sane with Agentic coding?",
-      "url": "https://news.ycombinator.com/item?id=51028081",
-      "source": "Hacker News (AI)",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-23T19:56:05Z",
-      "score": -4,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "HN points: 43, comments: 42"
+      "snippet": "HN points: 201, comments: 78"
     },
     {
       "id": "52cf3ca1129d8ab5cff8560869f786042053fd14dd9d65cd507d1e00c4367302",
@@ -2456,6 +2916,21 @@
       "snippet": "But it&#8217;s not procrastination...."
     },
     {
+      "id": "47044946659bce81c6e2f3197fa5de9c3d7044f825e4989b51ead3a9a7da3c5a",
+      "title": "Creature Lab — Turn a robot's fall into a regression test",
+      "url": "https://www.producthunt.com/products/creature-lab",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-08T08:01:47Z",
+      "score": -4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Turn a robot's fall into a regression test"
+    },
+    {
       "id": "479aad624a0c93775df344964a17a634475ed1ff97360cab49b8bf453acf18b4",
       "title": "Trending model: Qwen/Qwen4-35B-A3B",
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
@@ -2468,7 +2943,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Task: image-text-to-text. Likes: 11773, downloads: 552260."
+      "snippet": "Task: image-text-to-text. Likes: 11877, downloads: 552260."
     },
     {
       "id": "ba05069178dc39447f7e86deb6c5c1143783a9dded7c331b30943ecca4706069",
@@ -2498,7 +2973,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Task: text-generation. Likes: 893, downloads: 11852."
+      "snippet": "Task: text-generation. Likes: 991, downloads: 11852."
     },
     {
       "id": "d40e14f8f813f467088c50f65735a4658916effda7ce85d0f636ca4d75935b16",
@@ -2513,7 +2988,22 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Task: text-generation. Likes: 474, downloads: 8989."
+      "snippet": "Task: text-generation. Likes: 563, downloads: 8989."
+    },
+    {
+      "id": "3eee294636340dc827c550ad1a2f460097448e1e08fcb8730df410222e6ce9a3",
+      "title": "Trending model: ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "url": "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "source": "Hugging Face Trending Models",
+      "other_links": [],
+      "category": "open-source",
+      "published_at": "2026-12-21T21:54:26Z",
+      "score": -5,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Task: image-text-to-text. Likes: 543, downloads: 944453."
     },
     {
       "id": "09fca61342bb105791646690502be6e2d1f31c3077612dd0aeef9b0479a71a33",
@@ -2528,7 +3018,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Task: image-text-to-text. Likes: 1131, downloads: 4087239."
+      "snippet": "Task: image-text-to-text. Likes: 1199, downloads: 4087239."
     },
     {
       "id": "e53ded78efc3e44973e692baf23d401a3256756ddf0eba764ba287aaed638a6b",
@@ -2543,7 +3033,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Task: image-text-to-text. Likes: 978, downloads: 3483991."
+      "snippet": "Task: image-text-to-text. Likes: 1038, downloads: 3483991."
     },
     {
       "id": "28ae8fee79717ec93010a0ab1b34cefd0c9789dd1f8cb9eb4be5dc1579aaa18d",
@@ -2558,7 +3048,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Task: text-generation. Likes: 1106, downloads: 20602."
+      "snippet": "Task: text-generation. Likes: 1171, downloads: 20602."
     },
     {
       "id": "ff6a9d3ae94fffbf22ba8f4f2bee1328241ff1a7bf771b1583ce1986db16d039",
@@ -2573,13 +3063,400 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Task: image-text-to-text. Likes: 1976, downloads: 74938."
+      "snippet": "Task: image-text-to-text. Likes: 2078, downloads: 74938."
     }
   ],
   "page_hashes": {
-    "groq-deprecations": "c8b17ee9ff52bd3f",
-    "openai-deprecations": "1b1c7ee249349213",
-    "anthropic-deprecations": "7fb7d4c137d933ad",
-    "gemini-deprecations": "bb2b872f799a81eb"
+    "groq-deprecations": {},
+    "openai-deprecations": {
+      "jan 6, 2027": {
+        "model": "Jan 6, 2027",
+        "date": "Jan 6, 2027",
+        "replacement": "Oct 1, 2026"
+      },
+      "jan 14, 2027": {
+        "model": "Jan 14, 2027",
+        "date": "Jan 14, 2027",
+        "replacement": "Oct 14, 2026"
+      },
+      "jan 20, 2027": {
+        "model": "Jan 20, 2027",
+        "date": "Jan 20, 2027",
+        "replacement": "Jul 20, 2026"
+      },
+      "feb 1, 2027": {
+        "model": "Feb 1, 2027",
+        "date": "Feb 1, 2027",
+        "replacement": "Nov 5, 2026"
+      },
+      "feb 10, 2027": {
+        "model": "Feb 10, 2027",
+        "date": "Feb 10, 2027",
+        "replacement": "Nov 10, 2026"
+      },
+      "feb 26, 2027": {
+        "model": "Feb 26, 2027",
+        "date": "Feb 26, 2027",
+        "replacement": "Aug 26, 2026"
+      },
+      "apr 1, 2027": {
+        "model": "Apr 1, 2027",
+        "date": "Apr 1, 2027",
+        "replacement": "Oct 1, 2026"
+      },
+      "jun 1, 2027": {
+        "model": "Jun 1, 2027",
+        "date": "Jun 1, 2027",
+        "replacement": "Dec 1, 2026"
+      },
+      "jan 11, 2027": {
+        "model": "Jan 11, 2027",
+        "date": "Jan 11, 2027",
+        "replacement": "Nov 18, 2026"
+      },
+      "may 7, 2026": {
+        "model": "May 7, 2026",
+        "date": "May 7, 2026",
+        "replacement": "Sep 15, 2025"
+      },
+      "july 2, 2026": {
+        "model": "July 2, 2026",
+        "date": "July 2, 2026",
+        "replacement": "Organizations that haven’t run inference on a fine-tuned model in the past 60 days can no longer create training jobs."
+      },
+      "dec 15, 2026": {
+        "model": "Dec 15, 2026",
+        "date": "Dec 15, 2026",
+        "replacement": "May 7, 2026"
+      },
+      "dec 11, 2026": {
+        "model": "Dec 11, 2026",
+        "date": "Dec 11, 2026",
+        "replacement": "Jun 11, 2026"
+      },
+      "dec 1, 2026": {
+        "model": "Dec 1, 2026",
+        "date": "Dec 1, 2026",
+        "replacement": "Jun 2, 2026"
+      },
+      "nov 30, 2026": {
+        "model": "Nov 30, 2026",
+        "date": "Nov 30, 2026",
+        "replacement": "Jun 3, 2026"
+      },
+      "oct 23, 2026": {
+        "model": "Oct 23, 2026",
+        "date": "Oct 23, 2026",
+        "replacement": "Apr 22, 2026"
+      },
+      "oct 1, 2026": {
+        "model": "Oct 1, 2026",
+        "date": "Oct 1, 2026",
+        "replacement": "Sep 11, 2026"
+      },
+      "sep 28, 2026": {
+        "model": "Sep 28, 2026",
+        "date": "Sep 28, 2026",
+        "replacement": "Sep 26, 2025"
+      },
+      "sep 24, 2026": {
+        "model": "Sep 24, 2026",
+        "date": "Sep 24, 2026",
+        "replacement": "Mar 24, 2026"
+      },
+      "aug 26, 2026": {
+        "model": "Aug 26, 2026",
+        "date": "Aug 26, 2026",
+        "replacement": "Aug 26, 2025"
+      },
+      "aug 10, 2026": {
+        "model": "Aug 10, 2026",
+        "date": "Aug 10, 2026",
+        "replacement": "May 8, 2026"
+      },
+      "jul 23, 2026": {
+        "model": "Jul 23, 2026",
+        "date": "Jul 23, 2026",
+        "replacement": "Apr 22, 2026"
+      },
+      "may 12, 2026": {
+        "model": "May 12, 2026",
+        "date": "May 12, 2026",
+        "replacement": "Sep 15, 2025"
+      },
+      "mar 26, 2026": {
+        "model": "Mar 26, 2026",
+        "date": "Mar 26, 2026",
+        "replacement": "Sep 26, 2025"
+      },
+      "feb 17, 2026": {
+        "model": "Feb 17, 2026",
+        "date": "Feb 17, 2026",
+        "replacement": "Nov 18, 2025"
+      },
+      "feb 12, 2026": {
+        "model": "Feb 12, 2026",
+        "date": "Feb 12, 2026",
+        "replacement": "Nov 17, 2025"
+      },
+      "oct 27, 2025": {
+        "model": "Oct 27, 2025",
+        "date": "Oct 27, 2025",
+        "replacement": "Apr 28, 2025"
+      },
+      "oct 10, 2025": {
+        "model": "Oct 10, 2025",
+        "date": "Oct 10, 2025",
+        "replacement": "Jun 10, 2025"
+      },
+      "jul 28, 2025": {
+        "model": "Jul 28, 2025",
+        "date": "Jul 28, 2025",
+        "replacement": "Apr 28, 2025"
+      },
+      "jul 14, 2025": {
+        "model": "Jul 14, 2025",
+        "date": "Jul 14, 2025",
+        "replacement": "Apr 14, 2025"
+      },
+      "jun 6, 2025": {
+        "model": "Jun 6, 2025",
+        "date": "Jun 6, 2025",
+        "replacement": "Jun 13, 2023"
+      },
+      "dec 18, 2024": {
+        "model": "Dec 18, 2024",
+        "date": "Dec 18, 2024",
+        "replacement": "Oct 2, 2024"
+      },
+      "dec 6, 2024": {
+        "model": "Dec 6, 2024",
+        "date": "Dec 6, 2024",
+        "replacement": "Jun 6, 2024"
+      },
+      "oct 28, 2024": {
+        "model": "Oct 28, 2024",
+        "date": "Oct 28, 2024",
+        "replacement": "Aug 29, 2024"
+      },
+      "sep 13, 2024": {
+        "model": "Sep 13, 2024",
+        "date": "Sep 13, 2024",
+        "replacement": "Jun 13, 2023"
+      },
+      "jun 13, 2024 earliest estimate": {
+        "model": "Jun 13, 2024 Earliest estimate",
+        "date": "Jun 13, 2024",
+        "replacement": "Jun 13, 2023"
+      },
+      "jan 4, 2024": {
+        "model": "Jan 4, 2024",
+        "date": "Jan 4, 2024",
+        "replacement": "Jul 6, 2023"
+      },
+      "mar 23, 2023": {
+        "model": "Mar 23, 2023",
+        "date": "Mar 23, 2023",
+        "replacement": "Mar 20, 2023"
+      },
+      "dec 3, 2022": {
+        "model": "Dec 3, 2022",
+        "date": "Dec 3, 2022",
+        "replacement": "Jun 3, 2022"
+      }
+    },
+    "anthropic-deprecations": {
+      "claude-fable-5-2": {
+        "model": "claude-fable-5-2",
+        "date": "November 9, 2027",
+        "replacement": "Not sooner than November 9, 2027"
+      },
+      "claude-mythos-5-2": {
+        "model": "claude-mythos-5-2",
+        "date": "November 9, 2027",
+        "replacement": "Not sooner than November 9, 2027"
+      },
+      "claude-fable-5-1": {
+        "model": "claude-fable-5-1",
+        "date": "September 1, 2027",
+        "replacement": "Not sooner than September 1, 2027"
+      },
+      "claude-mythos-5-1": {
+        "model": "claude-mythos-5-1",
+        "date": "September 1, 2027",
+        "replacement": "Not sooner than September 1, 2027"
+      },
+      "claude-fable-5": {
+        "model": "claude-fable-5",
+        "date": "June 9, 2027",
+        "replacement": "Not sooner than June 9, 2027"
+      },
+      "claude-mythos-5": {
+        "model": "claude-mythos-5",
+        "date": "June 9, 2027",
+        "replacement": "Not sooner than June 9, 2027"
+      },
+      "claude-mythos-preview": {
+        "model": "claude-mythos-preview",
+        "date": "June 9, 2026",
+        "replacement": "To be announced"
+      },
+      "claude-opus-5-6": {
+        "model": "claude-opus-5-6",
+        "date": "December 21, 2027",
+        "replacement": "Not sooner than December 21, 2027"
+      },
+      "claude-opus-5-5": {
+        "model": "claude-opus-5-5",
+        "date": "September 22, 2027",
+        "replacement": "Not sooner than September 22, 2027"
+      },
+      "claude-opus-5": {
+        "model": "claude-opus-5",
+        "date": "July 24, 2027",
+        "replacement": "Not sooner than July 24, 2027"
+      },
+      "claude-opus-4-8": {
+        "model": "claude-opus-4-8",
+        "date": "May 28, 2027",
+        "replacement": "Not sooner than May 28, 2027"
+      },
+      "claude-opus-4-7": {
+        "model": "claude-opus-4-7",
+        "date": "April 16, 2027",
+        "replacement": "Not sooner than April 16, 2027"
+      },
+      "claude-opus-4-6": {
+        "model": "claude-opus-4-6",
+        "date": "February 5, 2027",
+        "replacement": "Not sooner than February 5, 2027"
+      },
+      "claude-opus-4-5-20251101": {
+        "model": "claude-opus-4-5-20251101",
+        "date": "November 23, 2026",
+        "replacement": "January 22, 2027"
+      },
+      "claude-opus-4-1-20250805": {
+        "model": "claude-opus-4-1-20250805",
+        "date": "June 5, 2026",
+        "replacement": "August 5, 2026"
+      },
+      "claude-opus-4-20250514": {
+        "model": "claude-opus-4-20250514",
+        "date": "April 14, 2026",
+        "replacement": "June 15, 2026"
+      },
+      "claude-sonnet-5-6": {
+        "model": "claude-sonnet-5-6",
+        "date": "December 21, 2027",
+        "replacement": "Not sooner than December 21, 2027"
+      },
+      "claude-sonnet-5-5": {
+        "model": "claude-sonnet-5-5",
+        "date": "September 28, 2027",
+        "replacement": "Not sooner than September 28, 2027"
+      },
+      "claude-sonnet-5": {
+        "model": "claude-sonnet-5",
+        "date": "June 30, 2027",
+        "replacement": "Not sooner than June 30, 2027"
+      },
+      "claude-sonnet-4-6": {
+        "model": "claude-sonnet-4-6",
+        "date": "February 17, 2027",
+        "replacement": "Not sooner than February 17, 2027"
+      },
+      "claude-sonnet-4-5-20250929": {
+        "model": "claude-sonnet-4-5-20250929",
+        "date": "September 30, 2026",
+        "replacement": "November 30, 2026"
+      },
+      "claude-sonnet-4-20250514": {
+        "model": "claude-sonnet-4-20250514",
+        "date": "April 14, 2026",
+        "replacement": "June 15, 2026"
+      },
+      "claude-3-7-sonnet-20250219": {
+        "model": "claude-3-7-sonnet-20250219",
+        "date": "October 28, 2025",
+        "replacement": "February 19, 2026"
+      },
+      "claude-haiku-5-5": {
+        "model": "claude-haiku-5-5",
+        "date": "October 7, 2027",
+        "replacement": "Not sooner than October 7, 2027"
+      },
+      "claude-haiku-4-5-20251001": {
+        "model": "claude-haiku-4-5-20251001",
+        "date": "October 15, 2026",
+        "replacement": "Not sooner than October 15, 2026"
+      },
+      "claude-3-5-haiku-20241022": {
+        "model": "claude-3-5-haiku-20241022",
+        "date": "December 19, 2025",
+        "replacement": "February 19, 2026"
+      },
+      "claude-3-haiku-20240307": {
+        "model": "claude-3-haiku-20240307",
+        "date": "February 19, 2026",
+        "replacement": "April 20, 2026"
+      },
+      "january 22, 2027": {
+        "model": "January 22, 2027",
+        "date": "January 22, 2027",
+        "replacement": "claude-opus-5-6 or claude-opus-5-5"
+      },
+      "november 30, 2026": {
+        "model": "November 30, 2026",
+        "date": "November 30, 2026",
+        "replacement": "claude-sonnet-5-6"
+      },
+      "august 5, 2026": {
+        "model": "August 5, 2026",
+        "date": "August 5, 2026",
+        "replacement": "claude-opus-4-8"
+      },
+      "june 15, 2026": {
+        "model": "June 15, 2026",
+        "date": "June 15, 2026",
+        "replacement": "claude-opus-4-8"
+      },
+      "april 20, 2026": {
+        "model": "April 20, 2026",
+        "date": "April 20, 2026",
+        "replacement": "claude-haiku-4-5-20251001"
+      },
+      "february 19, 2026": {
+        "model": "February 19, 2026",
+        "date": "February 19, 2026",
+        "replacement": "claude-sonnet-5-5"
+      },
+      "october 28, 2025": {
+        "model": "October 28, 2025",
+        "date": "October 28, 2025",
+        "replacement": "claude-sonnet-5-5"
+      },
+      "january 5, 2026": {
+        "model": "January 5, 2026",
+        "date": "January 5, 2026",
+        "replacement": "claude-opus-4-8"
+      },
+      "july 21, 2025": {
+        "model": "July 21, 2025",
+        "date": "July 21, 2025",
+        "replacement": "claude-sonnet-5-5"
+      },
+      "november 6, 2024": {
+        "model": "November 6, 2024",
+        "date": "November 6, 2024",
+        "replacement": "claude-haiku-4-5-20251001"
+      },
+      "temperature , top_p , top_k": {
+        "model": "temperature , top_p , top_k",
+        "date": "2026-10-21",
+        "replacement": "Omit and use prompting to guide model behavior."
+      }
+    },
+    "gemini-deprecations": {}
   }
 }
