@@ -6,7 +6,7 @@ import json
 import os
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Callable
 
 import requests
@@ -59,14 +59,27 @@ _SYSTEM_ENRICH = (
 class RequestBudget:
     max_requests: int
     used: int = 0
+    provider_caps: dict[str, int] = field(default_factory=dict)
+    by_provider: dict[str, int] = field(default_factory=dict)
 
-    def can_spend(self) -> bool:
-        return self.used < self.max_requests
-
-    def spend(self) -> bool:
+    def can_spend(self, provider: str | None = None) -> bool:
         if self.used >= self.max_requests:
             return False
+        if provider and provider in self.provider_caps:
+            return self.by_provider.get(provider, 0) < self.provider_caps[provider]
+        if self.provider_caps:
+            return any(
+                self.by_provider.get(p, 0) < cap
+                for p, cap in self.provider_caps.items()
+            )
+        return True
+
+    def spend(self, provider: str | None = None) -> bool:
+        if not self.can_spend(provider):
+            return False
         self.used += 1
+        if provider:
+            self.by_provider[provider] = self.by_provider.get(provider, 0) + 1
         return True
 
 
@@ -128,10 +141,14 @@ def _call_chat_completion(
     ai_cfg: dict[str, Any],
     budget: RequestBudget,
     last_call_ts: list[float],
+    json_mode: bool = True,
     post_fn: Callable[..., Any] = requests.post,
 ) -> str | None:
+    provider_name = str(provider_cfg.get("provider", "default"))
     api_key = os.getenv(provider_cfg["api_key_env"], "")
     if not api_key:
+        return None
+    if not budget.can_spend(provider_name):
         return None
 
     url = f"{provider_cfg['base_url'].rstrip('/')}/chat/completions"
@@ -139,7 +156,7 @@ def _call_chat_completion(
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
     }
-    payload = {
+    payload: dict[str, Any] = {
         "model": provider_cfg["model"],
         "temperature": ai_cfg.get("temperature", 0.2),
         "max_tokens": ai_cfg.get("max_tokens", 512),
@@ -148,13 +165,15 @@ def _call_chat_completion(
             {"role": "user", "content": user_content},
         ],
     }
+    if json_mode:
+        payload["response_format"] = {"type": "json_object"}
 
     max_retries = int(ai_cfg.get("max_retries", 2))
     timeout_sec = int(ai_cfg.get("timeout_sec", 30))
     throttle_sec = float(ai_cfg.get("throttle_sec", 7.0))
 
     for attempt in range(max_retries + 1):
-        if not budget.spend():
+        if not budget.spend(provider_name):
             return None
         elapsed = time.monotonic() - last_call_ts[0]
         if last_call_ts[0] > 0 and elapsed < throttle_sec:
@@ -168,6 +187,10 @@ def _call_chat_completion(
                 if isinstance(content, str) and content.strip():
                     return content
                 return None
+            # Retry once without response_format if the provider rejects JSON mode.
+            if resp.status_code == 400 and "response_format" in payload and attempt < max_retries:
+                payload.pop("response_format", None)
+                continue
             if resp.status_code in (429, 500, 502, 503, 504) and attempt < max_retries:
                 time.sleep(2.0 * (2**attempt))
                 continue
@@ -246,11 +269,27 @@ def score_and_enrich(
     budget_cfg: dict[str, Any],
     *,
     already_used: int = 0,
+    already_used_by_provider: dict[str, int] | None = None,
     post_fn: Callable[..., Any] = requests.post,
-) -> dict[str, int]:
-    """Batch-score top N candidates (10x cheaper on RPD), then enrich top M within daily hard cap."""
+) -> dict[str, Any]:
+    """Batch-score top N candidates (per-provider daily budgets), then enrich top M."""
     max_requests = int(budget_cfg.get("max_requests", 80))
-    budget = RequestBudget(max_requests=max_requests, used=max(0, int(already_used)))
+    primary_name = str(ai_cfg.get("primary", {}).get("provider", "groq"))
+    fallback_name = str(ai_cfg.get("fallback", {}).get("provider", "openrouter"))
+    provider_caps: dict[str, int] = {}
+    if "primary_max_requests" in budget_cfg:
+        provider_caps[primary_name] = int(budget_cfg["primary_max_requests"])
+    if "fallback_max_requests" in budget_cfg:
+        provider_caps[fallback_name] = int(budget_cfg["fallback_max_requests"])
+    by_provider = dict(already_used_by_provider or {})
+    if already_used and not by_provider and primary_name in provider_caps:
+        by_provider[primary_name] = max(0, int(already_used))
+    budget = RequestBudget(
+        max_requests=max_requests,
+        used=max(0, int(already_used)),
+        provider_caps=provider_caps,
+        by_provider=by_provider,
+    )
     top_score_limit = int(budget_cfg.get("top_score_limit", 30))
     top_enrich_limit = int(budget_cfg.get("top_enrich_limit", 10))
     batch_size = max(1, int(budget_cfg.get("score_batch_size", 10)))
@@ -351,6 +390,7 @@ def score_and_enrich(
     return {
         "requests_used": budget.used,
         "requests_cap": budget.max_requests,
+        "by_provider": dict(budget.by_provider),
         "scored": len(scored_items),
         "enriched": enriched_count,
     }

@@ -39,8 +39,8 @@ def test_legacy_hash_alert_detection():
 
 def test_daily_budget_persists_across_runs_same_day():
     state = {"llm_budget": {"date": "2026-12-27", "used": 78}}
-    assert _load_daily_budget(state, "2026-12-27") == 78
-    assert _load_daily_budget(state, "2026-12-28") == 0
+    assert _load_daily_budget(state, "2026-12-27") == (78, {"groq": 78})
+    assert _load_daily_budget(state, "2026-12-28") == (0, {})
 
 
 def test_score_and_enrich_respects_already_used_budget(monkeypatch):

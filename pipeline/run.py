@@ -65,11 +65,39 @@ def _sanitize_cached_alerts(items: list[dict[str, Any]]) -> list[dict[str, Any]]
     return cleaned
 
 
-def _load_daily_budget(state: dict[str, Any], today_utc: str) -> int:
+def _load_daily_budget(state: dict[str, Any], today_utc: str) -> tuple[int, dict[str, int]]:
     rec = state.get("llm_budget") or {}
     if isinstance(rec, dict) and rec.get("date") == today_utc:
-        return max(0, int(rec.get("used", 0)))
-    return 0
+        used = max(0, int(rec.get("used", 0)))
+        raw_by = rec.get("by_provider")
+        by_provider: dict[str, int] = {}
+        if isinstance(raw_by, dict):
+            by_provider = {str(k): max(0, int(v)) for k, v in raw_by.items()}
+        elif used > 0:
+            # Backward compatibility: attribute legacy single-counter usage to primary (groq).
+            by_provider = {"groq": used}
+        return used, by_provider
+    return 0, {}
+
+
+def _prune_stale_forum_noise(items: list[dict[str, Any]], sources: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Apply current source exclude_keywords to cached forum items so old spam purges immediately."""
+    excludes_by_name: dict[str, list[str]] = {}
+    for src in sources:
+        ex = [str(k).lower() for k in (src.get("exclude_keywords") or [])]
+        if ex:
+            excludes_by_name[src.get("name", "")] = ex
+    if not excludes_by_name:
+        return items
+    kept: list[dict[str, Any]] = []
+    for it in items:
+        ex = excludes_by_name.get(it.get("source", ""))
+        if ex:
+            hay = f"{it.get('title', '')} {it.get('snippet', '')}".lower()
+            if any(bad in hay for bad in ex):
+                continue
+        kept.append(it)
+    return kept
 
 
 def main() -> int:
@@ -92,13 +120,16 @@ def main() -> int:
         # Prompt changed: re-triage fresh items under the updated rubric.
         cached_items = []
     else:
-        cached_items = _sanitize_cached_alerts(state.get("items", []))
+        cached_items = _prune_stale_forum_noise(
+            _sanitize_cached_alerts(state.get("items", [])),
+            sources,
+        )
     # Reset deprecation baseline cleanly once when parser format changes.
     if state.get("deprecation_parser_version") != DEPRECATION_PARSER_VERSION:
         prev_hashes = {}
     else:
         prev_hashes = state.get("page_hashes", {})
-    budget_used_today = _load_daily_budget(state, today_utc)
+    budget_used_today, budget_by_provider = _load_daily_budget(state, today_utc)
 
     raw_items, health, new_hashes = collect_all(
         sources, cfg.get("http", {}), page_hashes=prev_hashes
@@ -111,10 +142,16 @@ def main() -> int:
         retention_days=int(retention_cfg.get("days", 30)),
     )
 
-    max_reqs = int(cfg.get("budget", {}).get("max_requests", 80))
-    llm_stats = {"requests_used": budget_used_today, "requests_cap": max_reqs, "scored": 0, "enriched": 0}
+    budget_cfg = cfg.get("budget", {})
+    max_reqs = int(budget_cfg.get("max_requests", 120))
+    llm_stats: dict[str, Any] = {
+        "requests_used": budget_used_today,
+        "requests_cap": max_reqs,
+        "by_provider": dict(budget_by_provider),
+        "scored": 0,
+        "enriched": 0,
+    }
     if not args.dry_run and new_for_llm and budget_used_today < max_reqs:
-        budget_cfg = cfg.get("budget", {})
         llm_candidates = select_diverse_candidates(
             new_for_llm,
             limit=int(budget_cfg.get("top_score_limit", 30)),
@@ -125,6 +162,7 @@ def main() -> int:
             cfg.get("ai", {}),
             budget_cfg,
             already_used=budget_used_today,
+            already_used_by_provider=budget_by_provider,
         )
         all_items = sort_items_ranked(all_items)
 
@@ -139,7 +177,11 @@ def main() -> int:
         {
             "prompt_version": PROMPT_VERSION,
             "deprecation_parser_version": DEPRECATION_PARSER_VERSION,
-            "llm_budget": {"date": today_utc, "used": int(llm_stats["requests_used"])},
+            "llm_budget": {
+                "date": today_utc,
+                "used": int(llm_stats["requests_used"]),
+                "by_provider": llm_stats.get("by_provider", {}),
+            },
             "items": payload["items"],
             "page_hashes": new_hashes,
         },
@@ -151,7 +193,11 @@ def main() -> int:
         if not h.ok:
             print(f"  FAIL {h.source}: {h.error}")
     print(f"Collected: {len(raw_items)} raw -> {len(fresh)} unique -> {len(new_for_llm)} new")
-    print(f"LLM: {llm_stats['scored']} scored, {llm_stats['enriched']} enriched ({llm_stats['requests_used']}/{llm_stats['requests_cap']} reqs)")
+    print(
+        f"LLM: {llm_stats['scored']} scored, {llm_stats['enriched']} enriched "
+        f"({llm_stats['requests_used']}/{llm_stats['requests_cap']} reqs, "
+        f"by_provider={llm_stats.get('by_provider', {})})"
+    )
     print(f"Feed: {'wrote' if wrote else 'preserved previous'} {args.output} ({len(payload['items'])} items)")
     return 0
 
