@@ -1,8 +1,23 @@
 # AI Intelligence Hub
 
-A free, zero-server **AI news aggregator, LLM triage pipeline, and Expo Android reader app**. Collects from **64 active sources** (official AI labs, GitHub Releases, arXiv, Hugging Face, Hacker News, Lobsters, Bluesky, curated builder digests, and model deprecation pages), deduplicates across 4 layers, batch-scores under per-provider free-tier daily budgets (**Groq `80/day` + OpenRouter `40/day`**), and publishes a static Schema v1 `feed.json` on GitHub Pages.
+[![Update AI Intelligence Feed](https://github.com/deveshkolte/ai-intelligence-hub/actions/workflows/update-feed.yml/badge.svg)](https://github.com/deveshkolte/ai-intelligence-hub/actions/workflows/update-feed.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Tests](https://img.shields.io/badge/pytest-46%20passed-brightgreen.svg)](tests/)
+[![Feed](https://img.shields.io/badge/feed.json-Schema%20v1-D304C7.svg)](https://deveshkolte.github.io/ai-intelligence-hub/feed.json)
+
+A free, zero-server **AI news aggregator, LLM triage pipeline, and Expo Android reader app**. Collects from **65 active sources** (official AI labs, GitHub Releases, arXiv, Hugging Face, Hacker News, Lobsters, Bluesky, curated builder digests, and model deprecation pages), deduplicates across 4 layers, batch-scores under per-provider free-tier daily budgets (**Groq `80/day` + OpenRouter `40/day`**), and publishes a static Schema v1 `feed.json` on GitHub Pages.
 
 > **No server. No database. No login. No paid APIs.**
+
+## Why This vs. Alternatives
+
+| Feature | AI Intelligence Hub | Heavy Multi-Platform Aggregators | Paid AI News Apps |
+|---|---|---|---|
+| Runtime deps | **3** (`feedparser`, `requests`, `pyyaml`) | 50–60+ (MCP, Playwright, multiple SDKs) | Closed SaaS |
+| Hosting cost | **\$0** (GitHub Actions + Pages) | Server/Docker or heavy CI | Subscription |
+| Free-tier LLM budget cap | **Per-provider (`Groq 80 + OpenRouter 40`) + batch scoring** | Often uncapped / 1 call per item | Opaque |
+| Mobile reader | **Included** (Expo SDK 58 + Zod + FlashList + offline) | Usually Markdown only | Proprietary |
+| Deprecation table parsing | **Structured** (Groq, OpenAI, Anthropic) | Usually none | Rarely |
 
 ## Live Feed
 

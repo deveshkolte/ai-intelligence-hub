@@ -413,7 +413,8 @@ sources:
     weight: 4
     max_items: 8
     max_age_days: 45
-    enabled: true
+    # Disabled: 102d stale. Replaced by anthropics/claude-code & claude-agent-sdk-python below.
+    enabled: false
 
   - id: ati-cohere-blog
     name: Cohere Blog (ATI RSS)
@@ -443,7 +444,8 @@ sources:
     weight: 5
     max_items: 6
     max_age_days: 30
-    enabled: true
+    # Disabled: 176d stale (deeplearning.ai RSS returns 404).
+    enabled: false
 
   - id: ati-aisi-blog
     name: UK AI Security Institute (ATI RSS)
@@ -473,7 +475,8 @@ sources:
     weight: 4
     max_items: 6
     max_age_days: 60
-    enabled: true
+    # Disabled: 66d stale (x.ai/news/rss.xml returns 404). Replaced by xai-org/xai-sdk-python below.
+    enabled: false
 
   - id: follow-builders-podcasts
     name: Follow Builders (Podcasts)
@@ -662,6 +665,47 @@ sources:
     weight: 4
     max_items: 5
     max_age_days: 30
+    enabled: true
+
+  # Active replacements for stale Claude Blog / xAI / LangGraph agent releases
+  - id: gh-claude-code
+    name: Claude Code Releases
+    type: rss
+    url: "https://github.com/anthropics/claude-code/releases.atom"
+    category: agents
+    weight: 5
+    max_items: 5
+    max_age_days: 30
+    enabled: true
+
+  - id: gh-claude-agent-sdk
+    name: Claude Agent SDK Releases
+    type: rss
+    url: "https://github.com/anthropics/claude-agent-sdk-python/releases.atom"
+    category: agents
+    weight: 5
+    max_items: 5
+    max_age_days: 30
+    enabled: true
+
+  - id: gh-langgraph
+    name: LangGraph Releases
+    type: rss
+    url: "https://github.com/langchain-ai/langgraph/releases.atom"
+    category: agents
+    weight: 4
+    max_items: 5
+    max_age_days: 30
+    enabled: true
+
+  - id: gh-xai-sdk
+    name: xAI Python SDK Releases
+    type: rss
+    url: "https://github.com/xai-org/xai-sdk-python/releases.atom"
+    category: models
+    weight: 4
+    max_items: 5
+    max_age_days: 90
     enabled: true
 
   # Active primary-source GitHub Releases (verified HTTP 200 & updated Dec 2026)
