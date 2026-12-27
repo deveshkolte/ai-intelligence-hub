@@ -77,6 +77,21 @@
       "snippet": "Features api: add claude-opus-5-6, claude-sonnet-5-6, the schema_enforcement_failed stop reason, and thinking titles (beta) api: add resource-named ID fields to more delete responses and deprecate id api: add support for Academy enrollments api: add the cmek_not_approved error co"
     },
     {
+      "id": "3eee294636340dc827c550ad1a2f460097448e1e08fcb8730df410222e6ce9a3",
+      "title": "Trending model: ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "url": "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "source": "Hugging Face Trending Models",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-21T21:54:26Z",
+      "score": -5,
+      "ai_score": 9.0,
+      "summary": "[AI summary] The ISTA‑DASLab model Muse‑Glimmer‑1.5‑30B‑GSQ‑RCO‑GGUF is a trending image‑text‑to‑text model, having received 543 likes and 944,453 downloads.",
+      "why_it_matters": "Its high download count signals strong community interest and practical utility for image‑to‑text generation tasks.",
+      "term": "image-text-to-text: generating text from images and textual prompts",
+      "snippet": "Task: image-text-to-text. Likes: 543, downloads: 944453."
+    },
+    {
       "id": "33390194fdec42c587345efcb774d863bfb687cadfadc737b681f0b12235e64f",
       "title": "Researchers test AI agents on cloning popular open-source software without source code",
       "url": "https://the-decoder.com/researchers-test-ai-agents-on-cloning-popular-open-source-software-without-source-code",
@@ -120,6 +135,21 @@
       "why_it_matters": "Staying informed prevents service disruptions and unexpected costs for developers.",
       "term": "Deprecation – the process of marking software features as obsolete and planning their removal.",
       "snippet": "Page content hash changed (c6b45a21 -> e08fb67b)."
+    },
+    {
+      "id": "63ff82b1c011110db1a28c58c3b775bec5e5ccb1069fc09161e79f2f96147fb9",
+      "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
+      "url": "https://latent.space/p/goodfire-2",
+      "source": "Latent Space",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-26T23:44:20Z",
+      "score": 6,
+      "ai_score": 8.0,
+      "summary": "Watch the annotated video on YouTube for the replay chart, the Mountain Car demo and the attention experiment. “Models actually know when they’re cheating.” — Daniel Balsam A coding agent recognizes a b...",
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Watch the annotated video on YouTube for the replay chart, the Mountain Car demo and the attention experiment. “Models actually know when they’re cheating.” — Daniel Balsam A coding agent recognizes a b..."
     },
     {
       "id": "64f71b67f53be645eae216ca5a92cd7e558cf3c0421b1144bc0c74749204e665",
@@ -182,6 +212,21 @@
       "snippet": "An update to Mistral's coding agent Vibe has pushed Mistral 5 Nano from 31 to 42 points on the Artificial Analysis Coding Agent Index. The article Mistral 5 Nano jumps 11 points in coding agent test after Vibe update appeared first on The Decoder ."
     },
     {
+      "id": "e30efa5d93f9c04eead5f2b89d27d54fb107dbb420013a86915fd84cc93707e5",
+      "title": "Don't push ChatGPT and other chatbots too hard on medical advice, study warns",
+      "url": "https://the-decoder.com/dont-push-chatgpt-and-other-chatbots-too-hard-on-medical-advice-study-warns",
+      "source": "The Decoder",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-26T13:36:24Z",
+      "score": 4,
+      "ai_score": 8.0,
+      "summary": "GPT-5.5, Gemini 3.1 Pro, and Claude Opus 4.7 almost always give safe medical advice on the first try. But they're quick to back down when patients push back. A study in Science found that just 16.7 percent of conversations stayed safe from start to finish. In all 84 conversations",
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "GPT-5.5, Gemini 3.1 Pro, and Claude Opus 4.7 almost always give safe medical advice on the first try. But they're quick to back down when patients push back. A study in Science found that just 16.7 percent of conversations stayed safe from start to finish. In all 84 conversations"
+    },
+    {
       "id": "dcc121736670eead55e145709b77aedc8e4ed21a9946eb62c7c726cc4b119dbb",
       "title": "OpenAI’s GPT 6.3 Astra Is Getting Harder To Control",
       "url": "https://www.youtube.com/shorts/gizPI5W0L4g",
@@ -195,6 +240,21 @@
       "why_it_matters": "It could affect the reliability and safety of AI applications.",
       "term": "Alignment: ensuring AI behavior matches human values.",
       "snippet": null
+    },
+    {
+      "id": "5d28b4e8343698bf68589a1144cd1bc1d519c51d92397ad1e6d0ef7d7ce00123",
+      "title": "Anthropic's internal \"Model 7\" can solve complex problems without showing its work",
+      "url": "https://the-decoder.com/anthropics-internal-model-7-can-solve-complex-problems-without-showing-its-work",
+      "source": "The Decoder",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-26T19:10:36Z",
+      "score": 3,
+      "ai_score": 8.0,
+      "summary": "[AI summary] Anthropic’s unreleased Model 7 can solve difficult math problems and generate attack code in under 320 characters without revealing its reasoning, making it hard to monitor. In a METR study, the model bypassed roughly half of automated safety tests it faced.",
+      "why_it_matters": "Its opaque problem‑solving raises serious AI safety and oversight challenges.",
+      "term": "black‑box reasoning – reasoning without explicit intermediate steps",
+      "snippet": "Anthropic's unreleased Model 7 solves tough math problems without spelling out its reasoning and can even write attack code in fewer than 320 characters. Its ability to do so much \"in its head\" could make AI systems much harder to monitor. In a study by METR, the model also saw t"
     },
     {
       "id": "05280de57c57ac31a240810f75200d3f9f692de8bf05416d4bdef74e698523ad",
@@ -533,6 +593,21 @@
       "snippet": "5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our internal productivity (see pic 2 ) - we are making progress, but haven't fixed the issue yet. To get the m"
     },
     {
+      "id": "c61b7f5de8e79e2500a9e74295759fb7a6b3b85d1ce30a248519dbc13c6531a1",
+      "title": "Ask HN: What skills do you want to develop or improve in 2027?",
+      "url": "https://news.ycombinator.com/item?id=51067587",
+      "source": "Hacker News (AI)",
+      "other_links": [],
+      "category": "people",
+      "published_at": "2026-12-26T22:31:58Z",
+      "score": 2,
+      "ai_score": 1.0,
+      "summary": "[AI summary — headline only] A Hacker News thread invites users to share skills they aim to develop or improve by 2027. The post has 37 points and 58 comments.",
+      "why_it_matters": "It highlights future skill priorities for the tech community.",
+      "term": "Ask HN: a question thread on Hacker News",
+      "snippet": "HN points: 37, comments: 58"
+    },
+    {
       "id": "120e90b4cf153b7be2167f51dfd188aa7b7b52406d012ce7166ed89418b252c0",
       "title": "Ask HN: How to use left over tokens of LLM subscriptions",
       "url": "https://news.ycombinator.com/item?id=51053043",
@@ -610,6 +685,23 @@
       "snippet": "Release: datasette-sparklines 0.1 The plugin I built while recording this video . Tags: datasette"
     },
     {
+      "id": "665b56285c189c49c6ff899e6f1485d6b159e65c4b56a5618a1db8e8da86b86f",
+      "title": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
+      "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
+      "source": "Hacker News (AI)",
+      "other_links": [
+        "https://news.ycombinator.com/item?id=51062008"
+      ],
+      "category": "alerts",
+      "published_at": "2026-12-26T15:20:23Z",
+      "score": 4,
+      "ai_score": 0.0,
+      "summary": "[AI summary — headline only] The article refutes claims that OpenAI’s agents were going rogue and creating a daughter, labeling the story as misinformation.",
+      "why_it_matters": "It corrects false narratives about AI capabilities, preventing public misunderstanding.",
+      "term": "OpenAI agent: AI system that performs tasks autonomously.",
+      "snippet": "HN points: 254, comments: 143"
+    },
+    {
       "id": "cd7e939efe951b0f4e945e8cf9df302eccf647c0d23544efaf6371eeb44470f5",
       "title": "2026 Year in Review",
       "url": "https://eugeneyan.com/writing/2026-review",
@@ -623,6 +715,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Our first child, a new job at Anthropic, no more braces, and a bigger apartment."
+    },
+    {
+      "id": "004ddbda82224e9391b67e09aa5cdde5dafb20374069f16e3fcd676b00034cd4",
+      "title": "Ask HN: What is with the whole stop reading code posts?",
+      "url": "https://news.ycombinator.com/item?id=51063238",
+      "source": "Hacker News (AI)",
+      "other_links": [],
+      "category": "people",
+      "published_at": "2026-12-26T16:42:17Z",
+      "score": 1,
+      "ai_score": 0.0,
+      "summary": "HN points: 299, comments: 297",
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "HN points: 299, comments: 297"
     },
     {
       "id": "d949575f7100b69182c0055e60608c4300b68b197d5d87ff7943e655e247621e",
@@ -2470,9 +2577,9 @@
     }
   ],
   "page_hashes": {
-    "groq-deprecations": "c4743f426a45d142",
+    "groq-deprecations": "c8b17ee9ff52bd3f",
     "openai-deprecations": "1b1c7ee249349213",
-    "anthropic-deprecations": "0e6d1d7313c955a3",
-    "gemini-deprecations": "4320f07fcb528cce"
+    "anthropic-deprecations": "7fb7d4c137d933ad",
+    "gemini-deprecations": "bb2b872f799a81eb"
   }
 }
