@@ -19,6 +19,7 @@ import {
   ErrorView,
   LoadingView,
   OfflineBanner,
+  StaleFeedBanner,
 } from '@/components/StateBanner';
 
 type FilterCat = 'all' | Category;
@@ -58,7 +59,11 @@ export default function AllScreen() {
 
   return (
     <View style={styles.container}>
-      {offline ? <OfflineBanner lastUpdated={lastUpdated} error={error} /> : null}
+      {offline ? (
+        <OfflineBanner lastUpdated={lastUpdated} error={error} />
+      ) : (
+        <StaleFeedBanner generatedAt={feed?.generated_at ?? null} />
+      )}
       <View style={styles.searchRow}>
         <View style={styles.searchBox}>
           <Ionicons name="search-outline" size={16} color={X.textMuted} />

@@ -79,6 +79,21 @@ export function OfflineBanner({
   );
 }
 
+export function StaleFeedBanner({ generatedAt }: { generatedAt: string | null }) {
+  if (!generatedAt) return null;
+  const ts = Date.parse(generatedAt);
+  if (Number.isNaN(ts)) return null;
+  const ageHours = (Date.now() - ts) / 3600000;
+  if (ageHours <= 36) return null;
+  return (
+    <View style={styles.banner}>
+      <Text style={styles.bannerText}>
+        Feed is {Math.floor(ageHours)}h old — check Source Health or GitHub Actions.
+      </Text>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   skContainer: {
     flex: 1,

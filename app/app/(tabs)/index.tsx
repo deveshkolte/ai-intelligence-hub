@@ -11,6 +11,7 @@ import {
   ErrorView,
   LoadingView,
   OfflineBanner,
+  StaleFeedBanner,
 } from '@/components/StateBanner';
 
 function pickDiverseBrief(items: FeedItem[], hideRead: boolean, readIds: Set<string>): FeedItem[] {
@@ -64,7 +65,11 @@ export default function BriefScreen() {
 
   return (
     <View style={styles.container}>
-      {offline ? <OfflineBanner lastUpdated={lastUpdated} error={error} /> : null}
+      {offline ? (
+        <OfflineBanner lastUpdated={lastUpdated} error={error} />
+      ) : (
+        <StaleFeedBanner generatedAt={feed?.generated_at ?? null} />
+      )}
       <View style={styles.topStrip}>
         <View style={styles.activeTab}>
           <Text style={styles.activeTabText}>Daily Brief · {topItems.length}</Text>
