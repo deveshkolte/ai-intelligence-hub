@@ -479,7 +479,7 @@ sources:
   # Optional X (Twitter) collector via Altimis/Scweet (MIT, v5.9.0+).
   # Requires burner account auth_token in secret X_AUTH_TOKEN or X_COOKIES ("auth_token=...").
   # Skips cleanly when unset so the rest of the feed never fails.
-  # 52 curated AI researchers, lab leaders, open-source builders, and educators.
+  # 100 curated AI founders, labs, researchers, builders, infra, safety, and educators.
   - id: x-ai-voices
     name: X (AI Voices)
     type: x_scweet
@@ -488,10 +488,10 @@ sources:
     cookie_env: X_COOKIES
     token_env: X_AUTH_TOKEN
     max_per_handle: 2
-    max_items: 60
+    max_items: 100
     delay_sec: 2.0
     handles:
-      # Founders & lab leaders
+      # Founders, lab leaders & official accounts (25)
       - sama
       - gdb
       - DarioAmodei
@@ -504,10 +504,20 @@ sources:
       - arthurmensch
       - AravSrinivas
       - OfficialLoganK
+      - OpenAI
       - OpenAIDevs
       - AnthropicAI
       - GoogleDeepMind
-      # Researchers & scientists
+      - GoogleAI
+      - AIatMeta
+      - MistralAI
+      - huggingface
+      - deepseek_ai
+      - Alibaba_Qwen
+      - Cohere
+      - Perplexity_ai
+      - NVIDIA_AI
+      # Core researchers & scientists (25)
       - ilyasut
       - drfeifei
       - fchollet
@@ -523,7 +533,17 @@ sources:
       - natolambert
       - lilianweng
       - _akhaliq
-      # Educators & technical explainers
+      - geoffreyhinton
+      - yoshuabengio
+      - OriolVinyalsML
+      - hardmaru
+      - garymarcus
+      - eladgil
+      - jackclarkSF
+      - janleike
+      - paulchristiano
+      - chrisolah
+      # Educators, analysts & technical explainers (25)
       - simonw
       - swyx
       - emollick
@@ -535,16 +555,44 @@ sources:
       - AlexAlbert__
       - AmandaAskell
       - mmitchell_ai
-      # Open-source & agent/infra builders
+      - timnitGebru
+      - dwarkesh_sp
+      - lexfridman
+      - ykilcher
+      - TwoMinutePapers
+      - 3blue1brown
+      - srush_nlp
+      - petergyang
+      - NandoDF
+      - bindureddy
+      - RowanCheung
+      - RichardSocher
+      - matthewberman
+      - kylecorbitt
+      # Open-source, agents, inference & infra builders (25)
       - hwchase17
       - jerryjliu0
       - tri_dao
-      - geoffreyhinton
       - lmsysorg
       - vllm_project
       - ggerganov
       - EricHartford
       - Teknium1
       - reach_vb
-      - timnitGebru
+      - thsottiaux
+      - rauchg
+      - amjadmasad
+      - levelsio
+      - woj_zaremba
+      - yoheinakajima
+      - jaredpalmer
+      - nutlope
+      - danielhanchen
+      - unslothai
+      - modal_labs
+      - togethercompute
+      - GroqInc
+      - ollama
+      - langchainai
+      - crewAIInc
     enabled: true
