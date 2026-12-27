@@ -14,7 +14,7 @@ import * as Haptics from 'expo-haptics';
 import { useLocalSearchParams } from 'expo-router';
 import { useFeed } from '@/lib/FeedContext';
 import { extractDomain, formatFullDate, isSafeHttpUrl } from '@/lib/schema';
-import { sourceColor, sourceInitials, X } from '@/lib/theme';
+import { DS, sourceInitials, sourceMarkStyle } from '@/lib/theme';
 import { EmptyView } from '@/components/StateBanner';
 
 async function openSafeUrl(url: string) {
@@ -49,7 +49,7 @@ export default function DetailScreen() {
   if (!item) {
     return (
       <EmptyView
-        title="Post not found"
+        title="Not found."
         subtitle="It may have rotated out of the 30-day feed cache."
       />
     );
@@ -58,6 +58,7 @@ export default function DetailScreen() {
   const isBookmarked = bookmarks.has(item.id);
   const isRead = readIds.has(item.id);
   const domain = extractDomain(item.url);
+  const mark = sourceMarkStyle(item.source);
   const provenance = item.summary
     ? item.summary.toLowerCase().includes('headline only')
       ? 'AI summary (headline only)'
@@ -76,63 +77,40 @@ export default function DetailScreen() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <View style={styles.authorRow}>
-        <View style={[styles.avatar, { backgroundColor: sourceColor(item.source) }]}>
-          <Text style={styles.avatarText}>{sourceInitials(item.source)}</Text>
-        </View>
-        <View style={styles.authorMeta}>
-          <Text style={styles.source}>{item.source}</Text>
-          <Text style={styles.handle}>
-            @{item.category} · {domain}
+      {/* Black specimen stage */}
+      <View style={styles.stage}>
+        <View style={styles.captionRow}>
+          <View style={[styles.squareMark, { backgroundColor: mark.bg }]}>
+            <Text style={[styles.squareMarkText, { color: mark.fg }]}>
+              {sourceInitials(item.source)}
+            </Text>
+          </View>
+          <Text style={styles.caption}>
+            {item.source} / {item.category.toUpperCase()}
           </Text>
         </View>
-        {item.ai_score !== null ? (
-          <View style={styles.scorePill}>
-            <Text style={styles.scorePillText}>AI {item.ai_score.toFixed(1)}</Text>
-          </View>
-        ) : null}
+
+        <Text style={styles.heroHeadline}>{item.title}</Text>
+
+        <Text style={styles.domainLine}>
+          {domain} · {formatFullDate(item.published_at)}
+        </Text>
       </View>
 
-      <Text style={styles.title}>{item.title}</Text>
-
-      {item.summary ? (
-        <View style={styles.threadCard}>
-          <Text style={styles.threadLabel}>SUMMARY</Text>
-          <Text style={styles.body}>{item.summary}</Text>
-        </View>
-      ) : null}
-
-      {item.snippet && item.snippet !== item.summary ? (
-        <View style={styles.threadCard}>
-          <Text style={styles.threadLabel}>FROM SOURCE ({domain})</Text>
-          <Text style={styles.muted}>{item.snippet}</Text>
-        </View>
-      ) : null}
-
-      {item.why_it_matters ? (
-        <View style={styles.threadCard}>
-          <Text style={styles.threadLabel}>WHY IT MATTERS</Text>
-          <Text style={styles.threadText}>{item.why_it_matters}</Text>
-        </View>
-      ) : null}
-
-      {item.term ? (
-        <View style={styles.threadCard}>
-          <Text style={styles.threadLabel}>KEY TERM</Text>
-          <Text style={styles.threadText}>{item.term}</Text>
-        </View>
-      ) : null}
-
+      {/* Primary flat fuchsia slab CTA */}
       <Pressable
         onPress={() => openSafeUrl(item.url)}
-        style={styles.primaryCta}
+        style={styles.primarySlab}
         accessibilityRole="button"
       >
-        <Ionicons name="open-outline" size={18} color="#FFFFFF" />
-        <Text style={styles.primaryCtaText}>Read full article on {domain}</Text>
+        <Text style={styles.primarySlabText}>
+          READ FULL ARTICLE ON {domain.toUpperCase()}
+        </Text>
+        <Ionicons name="open-outline" size={16} color={DS.ink} />
       </Pressable>
 
-      <View style={styles.actionBar}>
+      {/* Utility action rail */}
+      <View style={styles.actionRail}>
         <Pressable
           onPress={() => {
             void Haptics.selectionAsync();
@@ -141,12 +119,12 @@ export default function DetailScreen() {
           style={styles.actionBtn}
         >
           <Ionicons
-            name={isRead ? 'checkmark-circle' : 'ellipse-outline'}
-            size={18}
-            color={isRead ? X.blue : X.textMuted}
+            name={isRead ? 'checkmark' : 'ellipse-outline'}
+            size={15}
+            color={isRead ? DS.fuchsia : DS.quietChrome}
           />
-          <Text style={[styles.actionText, isRead && styles.blue]}>
-            {isRead ? 'Read' : 'Unread'}
+          <Text style={[styles.actionLabel, isRead && { color: DS.fuchsia }]}>
+            {isRead ? 'READ' : 'UNREAD'}
           </Text>
         </Pressable>
         <Pressable
@@ -158,28 +136,60 @@ export default function DetailScreen() {
         >
           <Ionicons
             name={isBookmarked ? 'bookmark' : 'bookmark-outline'}
-            size={18}
-            color={isBookmarked ? X.blue : X.textMuted}
+            size={15}
+            color={isBookmarked ? DS.violet : DS.quietChrome}
           />
-          <Text style={[styles.actionText, isBookmarked && styles.blue]}>
-            {isBookmarked ? 'Saved' : 'Save'}
+          <Text style={[styles.actionLabel, isBookmarked && { color: DS.lilac }]}>
+            {isBookmarked ? 'SAVED' : 'SAVE'}
           </Text>
         </Pressable>
         <Pressable onPress={handleShare} style={styles.actionBtn}>
-          <Ionicons name="share-outline" size={18} color={X.textMuted} />
-          <Text style={styles.actionText}>Share</Text>
+          <Ionicons name="share-outline" size={15} color={DS.quietChrome} />
+          <Text style={styles.actionLabel}>SHARE</Text>
         </Pressable>
       </View>
 
-      <View style={styles.threadCard}>
-        <Text style={styles.threadLabel}>SPECIFICATIONS & PROVENANCE</Text>
-        <SpecRow label="Source" value={item.source} />
-        <SpecRow label="Domain" value={domain} />
-        <SpecRow label="Category" value={item.category} />
-        <SpecRow label="Published" value={formatFullDate(item.published_at)} />
-        <SpecRow label="Data Basis" value={provenance} />
+      {item.summary ? (
+        <View style={styles.section}>
+          <Text style={styles.sectionLabel}>SUMMARY</Text>
+          <Text style={styles.body}>{item.summary}</Text>
+        </View>
+      ) : null}
+
+      {item.snippet && item.snippet !== item.summary ? (
+        <View style={styles.section}>
+          <Text style={styles.sectionLabel}>EXCERPT / {domain.toUpperCase()}</Text>
+          <Text style={styles.mutedBody}>{item.snippet}</Text>
+        </View>
+      ) : null}
+
+      {item.why_it_matters ? (
+        <View style={[styles.section, styles.lilacAccent]}>
+          <Text style={[styles.sectionLabel, { color: DS.lilac }]}>
+            WHY IT MATTERS
+          </Text>
+          <Text style={styles.body}>{item.why_it_matters}</Text>
+        </View>
+      ) : null}
+
+      {item.term ? (
+        <View style={styles.section}>
+          <Text style={[styles.sectionLabel, { color: DS.fuchsia }]}>
+            KEY TERM
+          </Text>
+          <Text style={styles.body}>{item.term}</Text>
+        </View>
+      ) : null}
+
+      <View style={styles.section}>
+        <Text style={styles.sectionLabel}>SPECIFICATIONS & PROVENANCE</Text>
+        <SpecRow label="SOURCE" value={item.source} />
+        <SpecRow label="DOMAIN" value={domain} />
+        <SpecRow label="CATEGORY" value={item.category} />
+        <SpecRow label="PUBLISHED" value={formatFullDate(item.published_at)} />
+        <SpecRow label="BASIS" value={provenance} />
         <SpecRow
-          label="Scores"
+          label="SCORES"
           value={
             item.ai_score !== null
               ? `AI ${item.ai_score.toFixed(1)}/10 · Prefilter ${item.score}`
@@ -194,9 +204,9 @@ export default function DetailScreen() {
       </View>
 
       {item.other_links.length > 0 ? (
-        <View style={styles.threadCard}>
-          <Text style={styles.threadLabel}>
-            RELATED / CROSS-SOURCE LINKS ({item.other_links.length})
+        <View style={styles.section}>
+          <Text style={styles.sectionLabel}>
+            RELATED LINKS ({item.other_links.length})
           </Text>
           {item.other_links.map((link) => (
             <Pressable
@@ -204,7 +214,6 @@ export default function DetailScreen() {
               onPress={() => openSafeUrl(link)}
               style={styles.relatedRow}
             >
-              <Ionicons name="link-outline" size={14} color={X.blue} />
               <Text style={styles.linkText} numberOfLines={2}>
                 {extractDomain(link)} — {link}
               </Text>
@@ -217,137 +226,135 @@ export default function DetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: X.bg },
-  content: { padding: 16, gap: 12, paddingBottom: 44 },
-  authorRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  avatar: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarText: { color: '#FFFFFF', fontSize: 15, fontWeight: '800' },
-  authorMeta: { flex: 1 },
-  source: { color: X.text, fontSize: 16, fontWeight: '700' },
-  handle: { color: X.textMuted, fontSize: 13 },
-  scorePill: {
-    backgroundColor: 'rgba(0, 186, 124, 0.14)',
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 999,
-  },
-  scorePillText: { color: X.green, fontSize: 12, fontWeight: '700' },
-  title: {
-    color: X.text,
-    fontSize: 21,
-    fontWeight: '700',
-    lineHeight: 28,
-  },
-  body: {
-    color: '#D9DBDC',
-    fontSize: 15,
-    lineHeight: 23,
-  },
-  muted: {
-    color: '#C7CCD1',
-    fontSize: 14,
-    lineHeight: 21,
-  },
-  primaryCta: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    backgroundColor: X.blue,
-    borderRadius: 999,
-    paddingVertical: 13,
-    paddingHorizontal: 18,
-  },
-  primaryCtaText: {
-    color: '#FFFFFF',
-    fontSize: 15,
-    fontWeight: '700',
-  },
-  actionBar: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    paddingVertical: 10,
-    borderTopWidth: StyleSheet.hairlineWidth,
+  container: { flex: 1, backgroundColor: DS.canvas },
+  content: { paddingBottom: 48 },
+  stage: {
+    paddingHorizontal: 22,
+    paddingTop: 28,
+    paddingBottom: 24,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderColor: X.border,
+    borderBottomColor: DS.chrome,
+  },
+  captionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 16,
+  },
+  squareMark: {
+    width: 22,
+    height: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  squareMarkText: { fontSize: 10, fontWeight: '700' },
+  caption: {
+    color: DS.quietChrome,
+    fontSize: 11,
+    fontWeight: '400',
+    letterSpacing: 1.0,
+    flexShrink: 1,
+  },
+  heroHeadline: {
+    color: DS.ink,
+    fontSize: 32,
+    fontWeight: '400',
+    lineHeight: 35,
+    letterSpacing: -0.9,
+    marginBottom: 16,
+  },
+  domainLine: {
+    color: DS.mutedChrome,
+    fontSize: 12,
+    fontWeight: '400',
+  },
+  primarySlab: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: DS.fuchsia,
+    paddingHorizontal: 22,
+    paddingVertical: 16,
+  },
+  primarySlabText: {
+    color: DS.ink,
+    fontSize: 12,
+    fontWeight: '500',
+    letterSpacing: 1.0,
+    flex: 1,
+  },
+  actionRail: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 22,
+    paddingVertical: 14,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: DS.chrome,
   },
   actionBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
+    gap: 6,
   },
-  actionText: {
-    color: X.textMuted,
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  blue: {
-    color: X.blue,
-  },
-  threadCard: {
-    backgroundColor: X.surface,
-    borderRadius: 14,
-    padding: 14,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: X.border,
-    gap: 7,
-  },
-  threadLabel: {
-    color: X.blue,
+  actionLabel: {
+    color: DS.quietChrome,
     fontSize: 11,
-    fontWeight: '800',
-    letterSpacing: 0.6,
+    fontWeight: '400',
+    letterSpacing: 0.8,
   },
-  threadText: {
-    color: X.text,
+  section: {
+    paddingHorizontal: 22,
+    paddingVertical: 20,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: DS.chrome,
+    gap: 10,
+  },
+  lilacAccent: {
+    borderLeftWidth: 3,
+    borderLeftColor: DS.violet,
+  },
+  sectionLabel: {
+    color: DS.mutedChrome,
+    fontSize: 10,
+    fontWeight: '500',
+    letterSpacing: 1.2,
+  },
+  body: {
+    color: DS.ink,
+    fontSize: 16,
+    fontWeight: '400',
+    lineHeight: 24,
+  },
+  mutedBody: {
+    color: DS.quietChrome,
     fontSize: 15,
+    fontWeight: '400',
     lineHeight: 22,
   },
   specRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     gap: 12,
+    paddingBottom: 8,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: X.border,
-    paddingBottom: 6,
+    borderBottomColor: '#1E1E1E',
   },
   specLabel: {
-    color: X.textMuted,
-    fontSize: 12,
-    fontWeight: '600',
+    color: DS.mutedChrome,
+    fontSize: 11,
+    letterSpacing: 0.7,
   },
   specValue: {
-    color: X.text,
+    color: DS.ink,
     fontSize: 12,
-    fontWeight: '600',
     textAlign: 'right',
     flex: 1,
   },
-  rawUrlBtn: {
-    paddingTop: 2,
-  },
-  relatedRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingVertical: 2,
-  },
+  rawUrlBtn: { paddingTop: 2 },
+  relatedRow: { paddingVertical: 4 },
   linkText: {
-    color: X.blue,
+    color: DS.lilac,
     fontSize: 12,
     textDecorationLine: 'underline',
-    flexShrink: 1,
   },
 });

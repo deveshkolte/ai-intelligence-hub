@@ -1,34 +1,40 @@
-export const X = {
-  bg: '#000000',
-  surface: '#16181C',
-  input: '#202327',
-  border: '#2F3336',
-  text: '#E7E9EA',
-  textMuted: '#71767B',
-  blue: '#1D9BF0',
-  green: '#00BA7C',
-  amber: '#FFD400',
-  red: '#F4212E',
-  pink: '#F91880',
+/**
+ * Design tokens adapted from the about.instagram.com editorial type-specimen spec:
+ * spare black stage, crisp white ink, quiet gray chrome, flat fuchsia/violet/lilac
+ * poster fields, square geometry, zero shadows or glows.
+ *
+ * Uses system sans-serif to keep a single clean family without unlicensed fonts.
+ */
+export const DS = {
+  canvas: '#000000',
+  ink: '#FCFCFC',
+  chrome: '#303030',
+  mutedChrome: '#626262',
+  quietChrome: '#949494',
+  line: '#BBBBBB',
+  fuchsia: '#D304C7',
+  violet: '#7638FB',
+  lilac: '#B588FE',
+  blush: '#F4BAF1',
+  // Kept strictly minimal for semantic status only
+  surface: '#0A0A0A',
 } as const;
 
-const AVATAR_COLORS = [
-  '#1D9BF0',
-  '#7856FF',
-  '#00BA7C',
-  '#FF7A00',
-  '#F91880',
-  '#00B8D9',
-  '#6366F1',
-  '#10B981',
-];
+const MARK_FIELDS = [
+  { bg: DS.fuchsia, fg: DS.ink },
+  { bg: DS.violet, fg: DS.ink },
+  { bg: DS.lilac, fg: DS.canvas },
+  { bg: DS.ink, fg: DS.canvas },
+  { bg: DS.blush, fg: DS.canvas },
+  { bg: DS.chrome, fg: DS.ink },
+] as const;
 
-export function sourceColor(name: string): string {
+export function sourceMarkStyle(name: string): { bg: string; fg: string } {
   let hash = 0;
   for (let i = 0; i < name.length; i++) {
     hash = (hash * 31 + name.charCodeAt(i)) | 0;
   }
-  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+  return MARK_FIELDS[Math.abs(hash) % MARK_FIELDS.length];
 }
 
 export function sourceInitials(name: string): string {

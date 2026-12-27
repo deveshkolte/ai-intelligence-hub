@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react';
-import { RefreshControl, StyleSheet, View } from 'react-native';
+import { RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { useFeed } from '@/lib/FeedContext';
 import { formatRelativeTime } from '@/lib/schema';
-import { X } from '@/lib/theme';
+import { DS } from '@/lib/theme';
 import { ItemCard } from '@/components/ItemCard';
 import {
   EmptyView,
@@ -28,6 +28,10 @@ export default function AlertsScreen() {
   return (
     <View style={styles.container}>
       {offline ? <OfflineBanner lastUpdated={lastUpdated} error={error} /> : null}
+      <View style={styles.posterBand}>
+        <Text style={styles.bandLabel}>OFFICIAL STATUS & DEPRECATIONS</Text>
+        <Text style={styles.bandCount}>{alerts.length} active</Text>
+      </View>
       <FlashList
         data={alerts}
         keyExtractor={(item) => item.id}
@@ -36,13 +40,13 @@ export default function AlertsScreen() {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={refresh}
-            tintColor={X.blue}
+            tintColor={DS.fuchsia}
           />
         }
         ListEmptyComponent={
           <EmptyView
-            title="All clear"
-            subtitle="Deprecations, API shutdowns, and pricing changes appear here."
+            title="All clear."
+            subtitle="Official deprecations, shutdowns, and API outages land here."
           />
         }
         contentContainerStyle={styles.listContent}
@@ -52,6 +56,25 @@ export default function AlertsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: X.bg },
-  listContent: { paddingBottom: 24 },
+  container: { flex: 1, backgroundColor: DS.canvas },
+  posterBand: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: DS.fuchsia,
+    paddingHorizontal: 20,
+    paddingVertical: 14,
+  },
+  bandLabel: {
+    color: DS.ink,
+    fontSize: 10,
+    fontWeight: '500',
+    letterSpacing: 1.1,
+  },
+  bandCount: {
+    color: DS.canvas,
+    fontSize: 13,
+    fontWeight: '500',
+  },
+  listContent: { paddingBottom: 32 },
 });

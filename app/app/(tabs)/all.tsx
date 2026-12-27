@@ -12,7 +12,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { FlashList } from '@shopify/flash-list';
 import { useFeed } from '@/lib/FeedContext';
 import { ALLOWED_CATEGORIES, Category, formatRelativeTime } from '@/lib/schema';
-import { X } from '@/lib/theme';
+import { DS } from '@/lib/theme';
 import { ItemCard } from '@/components/ItemCard';
 import {
   EmptyView,
@@ -64,14 +64,15 @@ export default function AllScreen() {
       ) : (
         <StaleFeedBanner generatedAt={feed?.generated_at ?? null} />
       )}
+
       <View style={styles.searchRow}>
         <View style={styles.searchBox}>
-          <Ionicons name="search-outline" size={16} color={X.textMuted} />
+          <Ionicons name="search-outline" size={16} color={DS.quietChrome} />
           <TextInput
             value={query}
             onChangeText={setQuery}
-            placeholder="Search AI Hub"
-            placeholderTextColor={X.textMuted}
+            placeholder="Search titles, sources, snippets"
+            placeholderTextColor={DS.mutedChrome}
             style={styles.search}
             clearButtonMode="while-editing"
             autoCapitalize="none"
@@ -89,7 +90,7 @@ export default function AllScreen() {
           <Ionicons
             name="funnel-outline"
             size={16}
-            color={showSources || selectedSource !== 'all' ? '#FFFFFF' : X.text}
+            color={DS.ink}
           />
         </Pressable>
       </View>
@@ -98,7 +99,7 @@ export default function AllScreen() {
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.sourceChips}
+          contentContainerStyle={styles.sourceStrip}
         >
           {sources.map((src) => {
             const active = selectedSource === src;
@@ -106,16 +107,16 @@ export default function AllScreen() {
               <Pressable
                 key={src}
                 onPress={() => setSelectedSource(src)}
-                style={[styles.sourceChip, active && styles.sourceChipActive]}
+                style={[styles.sourceItem, active && styles.sourceItemActive]}
               >
                 <Text
                   style={[
-                    styles.sourceChipText,
-                    active && styles.sourceChipTextActive,
+                    styles.sourceText,
+                    active && styles.sourceTextActive,
                   ]}
                   numberOfLines={1}
                 >
-                  {src === 'all' ? 'All sources' : src}
+                  {src === 'all' ? 'ALL SOURCES' : src}
                 </Text>
               </Pressable>
             );
@@ -138,7 +139,7 @@ export default function AllScreen() {
                 style={styles.tab}
               >
                 <Text style={[styles.tabText, active && styles.tabTextActive]}>
-                  {cat}
+                  {cat.toUpperCase()}
                 </Text>
                 {active ? <View style={styles.tabLine} /> : null}
               </Pressable>
@@ -155,13 +156,13 @@ export default function AllScreen() {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={refresh}
-            tintColor={X.blue}
+            tintColor={DS.fuchsia}
           />
         }
         ListEmptyComponent={
           <EmptyView
-            title="No results"
-            subtitle="Try another keyword, source, or category."
+            title="No matches."
+            subtitle="Clear your search or choose another category."
           />
         }
         contentContainerStyle={styles.listContent}
@@ -171,100 +172,95 @@ export default function AllScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: X.bg },
+  container: { flex: 1, backgroundColor: DS.canvas },
   searchRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 14,
-    paddingTop: 10,
-    paddingBottom: 6,
-    backgroundColor: X.bg,
+    gap: 10,
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    paddingBottom: 10,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: DS.chrome,
   },
   searchBox: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: X.input,
-    borderRadius: 999,
-    paddingHorizontal: 14,
   },
   search: {
     flex: 1,
-    color: X.text,
-    paddingVertical: 10,
+    color: DS.ink,
+    paddingVertical: 6,
     fontSize: 15,
+    fontWeight: '400',
   },
   filterBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
+    width: 34,
+    height: 34,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: X.surface,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: X.border,
+    borderColor: DS.chrome,
   },
   filterBtnActive: {
-    backgroundColor: X.blue,
-    borderColor: X.blue,
+    backgroundColor: DS.fuchsia,
+    borderColor: DS.fuchsia,
   },
-  sourceChips: {
-    paddingHorizontal: 14,
-    paddingVertical: 6,
+  sourceStrip: {
+    paddingHorizontal: 20,
+    paddingVertical: 10,
     gap: 8,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: DS.chrome,
   },
-  sourceChip: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 999,
-    backgroundColor: X.surface,
+  sourceItem: {
+    paddingHorizontal: 10,
+    paddingVertical: 5,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: X.border,
+    borderColor: DS.chrome,
   },
-  sourceChipActive: {
-    backgroundColor: X.blue,
-    borderColor: X.blue,
+  sourceItemActive: {
+    backgroundColor: DS.violet,
+    borderColor: DS.violet,
   },
-  sourceChipText: {
-    color: X.textMuted,
-    fontSize: 12,
-    fontWeight: '600',
+  sourceText: {
+    color: DS.quietChrome,
+    fontSize: 11,
+    fontWeight: '400',
   },
-  sourceChipTextActive: {
-    color: '#FFFFFF',
+  sourceTextActive: {
+    color: DS.ink,
   },
   tabBar: {
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: X.border,
+    borderBottomColor: DS.chrome,
   },
   tabs: {
-    paddingHorizontal: 10,
-    gap: 18,
+    paddingHorizontal: 20,
+    gap: 20,
   },
   tab: {
-    paddingVertical: 11,
+    paddingVertical: 12,
     position: 'relative',
   },
   tabText: {
-    color: X.textMuted,
-    fontSize: 14,
-    fontWeight: '600',
-    textTransform: 'capitalize',
+    color: DS.mutedChrome,
+    fontSize: 11,
+    fontWeight: '400',
+    letterSpacing: 0.9,
   },
   tabTextActive: {
-    color: X.text,
-    fontWeight: '700',
+    color: DS.ink,
   },
   tabLine: {
     position: 'absolute',
     bottom: 0,
     left: 0,
     right: 0,
-    height: 3,
-    borderRadius: 2,
-    backgroundColor: X.blue,
+    height: 2,
+    backgroundColor: DS.fuchsia,
   },
-  listContent: { paddingBottom: 24 },
+  listContent: { paddingBottom: 32 },
 });

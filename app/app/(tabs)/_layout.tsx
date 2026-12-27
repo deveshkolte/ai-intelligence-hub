@@ -3,14 +3,14 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs, useRouter } from 'expo-router';
 import { useFeed } from '@/lib/FeedContext';
-import { X } from '@/lib/theme';
+import { DS } from '@/lib/theme';
 
-function HealthDotButton() {
+function HealthChromeButton() {
   const router = useRouter();
   const { feed } = useFeed();
   const total = feed?.health.length ?? 0;
-  const ok = feed ? feed.health.filter((h) => h.ok).length : 0;
-  const healthy = total > 0 && ok === total;
+  const ok = feed ? feed.health.filter((h) => (h.status ?? (h.ok ? 'OK' : 'FAIL')) === 'OK').length : 0;
+  const allOk = total > 0 && ok === total;
 
   return (
     <Pressable
@@ -21,11 +21,11 @@ function HealthDotButton() {
     >
       <View
         style={[
-          styles.healthDot,
-          { backgroundColor: total === 0 ? X.textMuted : healthy ? X.green : X.amber },
+          styles.healthNode,
+          { backgroundColor: total === 0 ? DS.mutedChrome : allOk ? DS.lilac : DS.fuchsia },
         ]}
       />
-      <Text style={styles.healthText}>{total > 0 ? `${ok}/${total}` : 'Health'}</Text>
+      <Text style={styles.healthText}>{total > 0 ? `${ok}/${total}` : 'HEALTH'}</Text>
     </Pressable>
   );
 }
@@ -43,44 +43,45 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerStyle: {
-          backgroundColor: X.bg,
+          backgroundColor: DS.canvas,
           borderBottomWidth: StyleSheet.hairlineWidth,
-          borderBottomColor: X.border,
+          borderBottomColor: DS.chrome,
         },
         headerTitleStyle: {
-          color: X.text,
-          fontSize: 18,
-          fontWeight: '800',
-          letterSpacing: -0.3,
+          color: DS.ink,
+          fontSize: 13,
+          fontWeight: '400',
+          letterSpacing: 1.4,
         },
-        headerTintColor: X.text,
-        headerRight: () => <HealthDotButton />,
+        headerTintColor: DS.ink,
+        headerRight: () => <HealthChromeButton />,
         tabBarStyle: {
-          backgroundColor: X.bg,
+          backgroundColor: DS.canvas,
           borderTopWidth: StyleSheet.hairlineWidth,
-          borderTopColor: X.border,
+          borderTopColor: DS.chrome,
           height: 60,
           paddingTop: 6,
           paddingBottom: 6,
         },
-        tabBarActiveTintColor: X.text,
-        tabBarInactiveTintColor: X.textMuted,
+        tabBarActiveTintColor: DS.ink,
+        tabBarInactiveTintColor: DS.mutedChrome,
         tabBarLabelStyle: {
           fontSize: 10,
-          fontWeight: '600',
+          fontWeight: '400',
+          letterSpacing: 0.6,
         },
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'AI Hub',
-          tabBarLabel: 'For you',
+          title: 'AI HUB',
+          tabBarLabel: 'FEED',
           tabBarIcon: ({ color, focused }) => (
             <Ionicons
-              name={focused ? 'home' : 'home-outline'}
-              size={22}
-              color={typeof color === 'string' ? color : X.textMuted}
+              name={focused ? 'square' : 'square-outline'}
+              size={18}
+              color={typeof color === 'string' ? color : DS.mutedChrome}
             />
           ),
         }}
@@ -88,13 +89,13 @@ export default function TabLayout() {
       <Tabs.Screen
         name="all"
         options={{
-          title: 'Explore',
-          tabBarLabel: 'Explore',
-          tabBarIcon: ({ color, focused }) => (
+          title: 'EXPLORE',
+          tabBarLabel: 'EXPLORE',
+          tabBarIcon: ({ color }) => (
             <Ionicons
-              name={focused ? 'search' : 'search-outline'}
-              size={22}
-              color={typeof color === 'string' ? color : X.textMuted}
+              name="search-outline"
+              size={20}
+              color={typeof color === 'string' ? color : DS.mutedChrome}
             />
           ),
         }}
@@ -102,20 +103,20 @@ export default function TabLayout() {
       <Tabs.Screen
         name="alerts"
         options={{
-          title: 'Alerts',
-          tabBarLabel: 'Alerts',
+          title: 'ALERTS',
+          tabBarLabel: 'ALERTS',
           tabBarBadge: unreadAlerts > 0 ? unreadAlerts : undefined,
           tabBarBadgeStyle: {
-            backgroundColor: X.red,
-            color: '#FFFFFF',
+            backgroundColor: DS.fuchsia,
+            color: DS.ink,
             fontSize: 10,
-            fontWeight: '700',
+            fontWeight: '600',
           },
           tabBarIcon: ({ color, focused }) => (
             <Ionicons
               name={focused ? 'warning' : 'warning-outline'}
-              size={22}
-              color={typeof color === 'string' ? color : X.textMuted}
+              size={20}
+              color={typeof color === 'string' ? color : DS.mutedChrome}
             />
           ),
         }}
@@ -123,20 +124,20 @@ export default function TabLayout() {
       <Tabs.Screen
         name="saved"
         options={{
-          title: 'Bookmarks',
-          tabBarLabel: 'Saved',
+          title: 'SAVED',
+          tabBarLabel: 'SAVED',
           tabBarBadge: savedCount > 0 ? savedCount : undefined,
           tabBarBadgeStyle: {
-            backgroundColor: X.blue,
-            color: '#FFFFFF',
+            backgroundColor: DS.violet,
+            color: DS.ink,
             fontSize: 10,
-            fontWeight: '700',
+            fontWeight: '600',
           },
           tabBarIcon: ({ color, focused }) => (
             <Ionicons
               name={focused ? 'bookmark' : 'bookmark-outline'}
-              size={21}
-              color={typeof color === 'string' ? color : X.textMuted}
+              size={19}
+              color={typeof color === 'string' ? color : DS.mutedChrome}
             />
           ),
         }}
@@ -150,22 +151,21 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    marginRight: 14,
+    marginRight: 16,
     paddingHorizontal: 10,
     paddingVertical: 5,
-    borderRadius: 999,
-    backgroundColor: X.surface,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: X.border,
+    borderColor: DS.chrome,
   },
-  healthDot: {
-    width: 7,
-    height: 7,
-    borderRadius: 3.5,
+  healthNode: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
   },
   healthText: {
-    color: X.text,
-    fontSize: 12,
-    fontWeight: '700',
+    color: DS.ink,
+    fontSize: 11,
+    fontWeight: '400',
+    letterSpacing: 0.7,
   },
 });
