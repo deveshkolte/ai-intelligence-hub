@@ -74,6 +74,12 @@ export function formatRelativeTime(iso: string): string {
   return `${diffDays}d ago`;
 }
 
+export function extractDomain(raw: string): string {
+  const match = /^https?:\/\/([^/:?#]+)/i.exec(raw.trim());
+  if (!match) return raw;
+  return match[1].replace(/^www\./i, '').toLowerCase();
+}
+
 export function formatFullDate(iso: string): string {
   const ts = Date.parse(iso);
   if (Number.isNaN(ts)) return iso;

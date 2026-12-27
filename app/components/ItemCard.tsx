@@ -11,7 +11,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
-import { FeedItem, formatRelativeTime, isSafeHttpUrl } from '@/lib/schema';
+import { extractDomain, FeedItem, formatRelativeTime, isSafeHttpUrl } from '@/lib/schema';
 import { useFeed } from '@/lib/FeedContext';
 import { sourceColor, sourceInitials, X } from '@/lib/theme';
 
@@ -51,6 +51,8 @@ export function ItemCard({ item }: { item: FeedItem }) {
   const avatarBg = sourceColor(item.source);
   const catAccent = CATEGORY_ACCENT[item.category] ?? X.textMuted;
   const preview = item.summary ?? item.snippet ?? null;
+  const domain = extractDomain(item.url);
+  const hasAiSummary = Boolean(item.summary);
 
   const handleOpen = () => {
     markRead(item.id);
@@ -113,12 +115,30 @@ export function ItemCard({ item }: { item: FeedItem }) {
 
         {preview ? (
           <Text
-            style={[styles.summary, !item.summary && styles.snippetText]}
+            style={[styles.summary, !hasAiSummary && styles.snippetText]}
             numberOfLines={3}
           >
             {preview}
           </Text>
         ) : null}
+
+        <Pressable
+          onPress={(e) => {
+            e.stopPropagation();
+            void openExternal(item.url);
+          }}
+          style={styles.linkCard}
+          accessibilityLabel={`Open ${domain}`}
+        >
+          <Ionicons name="link-outline" size={14} color={X.blue} />
+          <Text style={styles.linkDomain} numberOfLines={1}>
+            {domain}
+          </Text>
+          <Text style={styles.linkProvenance}>
+            {hasAiSummary ? 'AI summary' : preview ? 'RSS snippet' : 'Headline'}
+          </Text>
+          <Ionicons name="chevron-forward" size={14} color={X.textMuted} />
+        </Pressable>
 
         <View style={styles.metaStrip}>
           {item.ai_score !== null ? (
@@ -306,6 +326,29 @@ const styles = StyleSheet.create({
   },
   snippetText: {
     color: X.textMuted,
+  },
+  linkCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: X.surface,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: X.border,
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    marginBottom: 8,
+  },
+  linkDomain: {
+    color: X.blue,
+    fontSize: 12,
+    fontWeight: '600',
+    flex: 1,
+  },
+  linkProvenance: {
+    color: X.textMuted,
+    fontSize: 11,
+    fontWeight: '600',
   },
   metaStrip: {
     flexDirection: 'row',

@@ -36,9 +36,14 @@ async function fetchValidatedFeed(): Promise<FeedPayload> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
-    const res = await fetch(FEED_URL, {
+    const sep = FEED_URL.includes('?') ? '&' : '?';
+    const bustedUrl = `${FEED_URL}${sep}t=${Date.now()}`;
+    const res = await fetch(bustedUrl, {
       signal: controller.signal,
-      headers: { Accept: 'application/json' },
+      headers: {
+        Accept: 'application/json',
+        'Cache-Control': 'no-cache',
+      },
     });
     if (!res.ok) {
       throw new Error(`Feed returned HTTP ${res.status}`);

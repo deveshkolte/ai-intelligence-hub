@@ -25,7 +25,7 @@ def sanitize_item(item: dict[str, Any]) -> dict[str, Any] | None:
         category = "tools"
     other_links = [u for u in item.get("other_links", []) if is_safe_http_url(u)]
     raw_snippet = item.get("snippet") or item.get("_snippet")
-    snippet = str(raw_snippet).strip()[:280] if raw_snippet else None
+    snippet = str(raw_snippet).strip()[:600] if raw_snippet else None
     return {
         "id": str(item["id"]),
         "title": str(item["title"]),
