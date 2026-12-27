@@ -502,7 +502,8 @@ sources:
     type: rss
     url: "https://discuss.huggingface.co/latest.rss"
     category: open-source
-    weight: 3
+    weight: 2
+    keywords: ["release", "model", "bug", "error", "outage", "quantization", "transformers", "vllm", "diffusers", "inference", "deprecated"]
     max_items: 8
     max_age_days: 7
     enabled: true
@@ -512,7 +513,8 @@ sources:
     type: rss
     url: "https://community.openai.com/latest.rss"
     category: tools
-    weight: 3
+    weight: 2
+    keywords: ["api", "sdk", "deprecation", "deprecated", "rate limit", "latency", "outage", "breaking", "pricing", "responses api", "realtime", "codex", "webhook"]
     max_items: 8
     max_age_days: 7
     enabled: true
@@ -522,7 +524,8 @@ sources:
     type: rss
     url: "https://forum.langchain.com/latest.rss"
     category: agents
-    weight: 3
+    weight: 2
+    keywords: ["release", "langgraph", "bug", "regression", "breaking", "mcp", "agent", "memory", "latency", "deprecated"]
     max_items: 8
     max_age_days: 7
     enabled: true
@@ -565,6 +568,57 @@ sources:
     weight: 4
     max_items: 6
     max_age_days: 7
+    enabled: true
+
+  # Active primary-source GitHub Releases (verified HTTP 200 & updated Dec 2026)
+  - id: gh-openai-python
+    name: OpenAI Python SDK Releases
+    type: rss
+    url: "https://github.com/openai/openai-python/releases.atom"
+    category: tools
+    weight: 4
+    max_items: 5
+    max_age_days: 30
+    enabled: true
+
+  - id: gh-hf-transformers
+    name: HF Transformers Releases
+    type: rss
+    url: "https://github.com/huggingface/transformers/releases.atom"
+    category: open-source
+    weight: 5
+    max_items: 5
+    max_age_days: 30
+    enabled: true
+
+  - id: gh-vllm
+    name: vLLM Releases
+    type: rss
+    url: "https://github.com/vllm-project/vllm/releases.atom"
+    category: open-source
+    weight: 5
+    max_items: 5
+    max_age_days: 30
+    enabled: true
+
+  - id: gh-llama-cpp
+    name: llama.cpp Releases
+    type: rss
+    url: "https://github.com/ggml-org/llama.cpp/releases.atom"
+    category: open-source
+    weight: 5
+    max_items: 5
+    max_age_days: 14
+    enabled: true
+
+  - id: gh-langchain
+    name: LangChain Releases
+    type: rss
+    url: "https://github.com/langchain-ai/langchain/releases.atom"
+    category: agents
+    weight: 4
+    max_items: 5
+    max_age_days: 14
     enabled: true
 
   # Optional X (Twitter) collector via Altimis/Scweet (MIT, v5.9.0+).

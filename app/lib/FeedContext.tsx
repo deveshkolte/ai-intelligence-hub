@@ -4,6 +4,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import { AppState } from 'react-native';
@@ -70,8 +71,11 @@ export function FeedProvider({ children }: { children: React.ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const [bookmarks, setBookmarks] = useState<Set<string>>(new Set());
   const [readIds, setReadIds] = useState<Set<string>>(new Set());
+  const inFlightRef = useRef(false);
 
   const loadRemote = useCallback(async (isRefresh: boolean) => {
+    if (inFlightRef.current) return;
+    inFlightRef.current = true;
     if (isRefresh) {
       setRefreshing(true);
     }
@@ -86,6 +90,7 @@ export function FeedProvider({ children }: { children: React.ReactNode }) {
       setOffline(true);
       setError(msg);
     } finally {
+      inFlightRef.current = false;
       setLoading(false);
       setRefreshing(false);
     }

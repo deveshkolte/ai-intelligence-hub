@@ -12,8 +12,10 @@ import yaml
 
 from .collect import collect_all
 from .export import export_feed, write_json_atomic
-from .process import dedupe_and_score, merge_with_cache, select_diverse_candidates
+from .process import dedupe_and_score, merge_with_cache, select_diverse_candidates, sort_items_ranked
 from .summarize import PROMPT_VERSION, score_and_enrich
+
+DEPRECATION_PARSER_VERSION = 2
 
 
 def _load_yaml(path: Path) -> dict[str, Any]:
@@ -38,6 +40,29 @@ def _is_legacy_hash_alert(item: dict[str, Any]) -> bool:
         "changed — check for model shutdowns" in title
         or "page content hash changed" in snippet
     )
+
+
+_OFFICIAL_ALERT_SOURCES = frozenset(
+    {
+        "Groq Deprecations",
+        "OpenAI Deprecations",
+        "Anthropic Deprecations",
+        "Gemini Deprecations",
+        "OpenAI Status",
+    }
+)
+
+
+def _sanitize_cached_alerts(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Drop legacy hash alerts and fix items mis-tagged as 'alerts' by old LLM prompts."""
+    cleaned: list[dict[str, Any]] = []
+    for it in items:
+        if _is_legacy_hash_alert(it):
+            continue
+        if it.get("category") == "alerts" and it.get("source") not in _OFFICIAL_ALERT_SOURCES:
+            it["category"] = "tools"
+        cleaned.append(it)
+    return cleaned
 
 
 def _load_daily_budget(state: dict[str, Any], today_utc: str) -> int:
@@ -67,8 +92,12 @@ def main() -> int:
         # Prompt changed: re-triage fresh items under the updated rubric.
         cached_items = []
     else:
-        cached_items = [it for it in state.get("items", []) if not _is_legacy_hash_alert(it)]
-    prev_hashes = state.get("page_hashes", {})
+        cached_items = _sanitize_cached_alerts(state.get("items", []))
+    # Reset deprecation baseline cleanly once when parser format changes.
+    if state.get("deprecation_parser_version") != DEPRECATION_PARSER_VERSION:
+        prev_hashes = {}
+    else:
+        prev_hashes = state.get("page_hashes", {})
     budget_used_today = _load_daily_budget(state, today_utc)
 
     raw_items, health, new_hashes = collect_all(
@@ -97,14 +126,7 @@ def main() -> int:
             budget_cfg,
             already_used=budget_used_today,
         )
-        all_items.sort(
-            key=lambda x: (
-                x["ai_score"] if x.get("ai_score") is not None else -1,
-                x.get("score", 0),
-                x.get("published_at", ""),
-            ),
-            reverse=True,
-        )
+        all_items = sort_items_ranked(all_items)
 
     wrote, payload = export_feed(
         args.output,
@@ -116,6 +138,7 @@ def main() -> int:
         state_file,
         {
             "prompt_version": PROMPT_VERSION,
+            "deprecation_parser_version": DEPRECATION_PARSER_VERSION,
             "llm_budget": {"date": today_utc, "used": int(llm_stats["requests_used"])},
             "items": payload["items"],
             "page_hashes": new_hashes,

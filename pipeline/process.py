@@ -206,6 +206,34 @@ def dedupe_and_score(
     return items
 
 
+def final_rank_score(item: dict[str, Any], *, now: datetime | None = None) -> float:
+    """Compute Phase 4 ranking score: final = AI score + source weight - age penalty.
+
+    Unscored items return -1.0 so they always sort below AI-scored items by prefilter score.
+    """
+    ai_score = item.get("ai_score")
+    if ai_score is None:
+        return -1.0
+    ref_now = now or datetime.now(timezone.utc)
+    weight = int(item.get("_weight", item.get("weight", 3)))
+    age_hours = max(0.0, (ref_now - _parse_dt(item.get("published_at", ""))).total_seconds() / 3600.0)
+    age_penalty = min(math.floor(age_hours / 6.0), 8)
+    return float(ai_score) + weight - age_penalty
+
+
+def sort_items_ranked(items: list[dict[str, Any]], *, now: datetime | None = None) -> list[dict[str, Any]]:
+    ref_now = now or datetime.now(timezone.utc)
+    return sorted(
+        items,
+        key=lambda x: (
+            final_rank_score(x, now=ref_now),
+            x.get("score", 0),
+            x.get("published_at", ""),
+        ),
+        reverse=True,
+    )
+
+
 def merge_with_cache(
     fresh_items: list[dict[str, Any]],
     cached_items: list[dict[str, Any]],
@@ -248,14 +276,6 @@ def merge_with_cache(
             retained[item_id] = item
             new_for_llm.append(item)
 
-    all_items = sorted(
-        retained.values(),
-        key=lambda x: (
-            x["ai_score"] if x.get("ai_score") is not None else -1,
-            x.get("score", 0),
-            x.get("published_at", ""),
-        ),
-        reverse=True,
-    )
+    all_items = sort_items_ranked(list(retained.values()), now=ref_now)
     new_for_llm.sort(key=lambda x: (x["score"], x["published_at"]), reverse=True)
     return all_items, new_for_llm

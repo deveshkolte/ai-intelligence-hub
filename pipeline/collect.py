@@ -67,18 +67,22 @@ def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
+def _clamp_future(dt: datetime) -> datetime:
+    """Prevent future-dated feeds (e.g. 2026-12-31 typos) from hijacking Latest sorting."""
+    now = datetime.now(timezone.utc)
+    return now if dt > now else dt
+
+
 def parse_timestamp(value: Any) -> str:
-    """Parse common RSS/ISO/epoch timestamps into ISO-8601 UTC string."""
+    """Parse common RSS/ISO/epoch timestamps into ISO-8601 UTC string, clamped to now."""
     if value is None or value == "":
         return _now_iso()
     if isinstance(value, (int, float)):
-        return datetime.fromtimestamp(value, tz=timezone.utc).isoformat().replace("+00:00", "Z")
+        dt = datetime.fromtimestamp(value, tz=timezone.utc)
+        return _clamp_future(dt).isoformat().replace("+00:00", "Z")
     if isinstance(value, time.struct_time):
-        return (
-            datetime(*value[:6], tzinfo=timezone.utc)
-            .isoformat()
-            .replace("+00:00", "Z")
-        )
+        dt = datetime(*value[:6], tzinfo=timezone.utc)
+        return _clamp_future(dt).isoformat().replace("+00:00", "Z")
     raw = str(value).strip()
     if not raw:
         return _now_iso()
@@ -86,14 +90,14 @@ def parse_timestamp(value: Any) -> str:
         dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
-        return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+        return _clamp_future(dt.astimezone(timezone.utc)).isoformat().replace("+00:00", "Z")
     except ValueError:
         pass
     try:
         dt = parsedate_to_datetime(raw)
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
-        return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+        return _clamp_future(dt.astimezone(timezone.utc)).isoformat().replace("+00:00", "Z")
     except (ValueError, TypeError):
         return _now_iso()
 
@@ -134,17 +138,31 @@ def _collect_rss(
     )
     parsed = feedparser.parse(resp.content)
     max_items = int(src.get("max_items", 20))
+    keywords = [str(k).lower() for k in (src.get("keywords") or [])]
+    skip_shorts = bool(src.get("skip_shorts", "youtube.com/feeds" in src.get("url", "")))
     items: list[RawItem] = []
     for entry in parsed.entries:
         link = entry.get("link", "")
         if not is_safe_http_url(link):
             continue
-        title = strip_html(entry.get("title", ""))
-        if not title:
+        if skip_shorts and "/shorts/" in link.lower():
             continue
         snippet = strip_html(
             entry.get("summary") or entry.get("description") or ""
         )[:500]
+        title = strip_html(entry.get("title", ""))
+        # Bluesky native RSS omits <title>; derive a clean headline from summary text.
+        if not title and snippet:
+            head = snippet[:110]
+            if len(snippet) > 110 and " " in head:
+                head = head.rsplit(" ", 1)[0]
+            title = f"{head}…" if len(snippet) > 110 else head
+        if not title:
+            continue
+        if keywords:
+            hay = f"{title} {snippet}".lower()
+            if not any(kw in hay for kw in keywords):
+                continue
         ts = parse_timestamp(
             entry.get("published_parsed")
             or entry.get("updated_parsed")
@@ -369,53 +387,112 @@ def _collect_hackernews(
 _HTML_ROW_RE = re.compile(r"<tr[^>]*>(.*?)</tr>", re.IGNORECASE | re.DOTALL)
 _HTML_CELL_RE = re.compile(r"<t[dh][^>]*>(.*?)</t[dh]>", re.IGNORECASE | re.DOTALL)
 _DATE_TOKEN_RE = re.compile(
-    r"\b(?:20\d{2}-\d{2}-\d{2}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2},?\s+20\d{2}|\d{1,2}/\d{1,2}/20\d{2})\b",
+    r"\b(?:\d{4}-\d{2}-\d{2}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2},?\s+20\d{2}|\d{1,2}/\d{1,2}/\d{2,4})\b",
     re.IGNORECASE,
 )
 
 
+def _map_deprecation_headers(headers: list[str]) -> dict[str, int] | None:
+    lowered = [h.lower() for h in headers]
+    model_idx = next(
+        (i for i, h in enumerate(lowered) if any(k in h for k in ("model", "affected"))),
+        None,
+    )
+    if model_idx is None:
+        return None
+    date_idx = next(
+        (i for i, h in enumerate(lowered) if any(k in h for k in ("shutdown", "retirement", "deprecat")) and i != model_idx),
+        None,
+    )
+    if date_idx is None:
+        date_idx = next((i for i, h in enumerate(lowered) if "date" in h), None)
+    repl_idx = next(
+        (i for i, h in enumerate(lowered) if any(k in h for k in ("replacement", "recommended"))),
+        None,
+    )
+    status_idx = next(
+        (i for i, h in enumerate(lowered) if any(k in h for k in ("status", "state"))),
+        None,
+    )
+    return {
+        "model": model_idx,
+        "date": date_idx if date_idx is not None else -1,
+        "replacement": repl_idx if repl_idx is not None else -1,
+        "status": status_idx if status_idx is not None else -1,
+    }
+
+
 def parse_deprecation_entries(raw_text: str) -> dict[str, dict[str, str]]:
-    """Extract structured deprecation entries (model, date, replacement) from HTML or markdown tables."""
+    """Extract structured deprecation entries (model, date, replacement) using table headers.
+
+    Supports Groq (Deprecated Model | Shutdown Date | Recommended Replacement),
+    OpenAI (Shutdown date | Affected model | Status | Recommended replacement | Notice date),
+    and Anthropic (API model name | Current state | Deprecated | Tentative retirement date).
+    """
     entries: dict[str, dict[str, str]] = {}
+    col_map: dict[str, int] | None = None
 
-    def _record(cells: list[str]) -> None:
-        cleaned = [strip_html(c).strip() for c in cells if strip_html(c).strip()]
-        if len(cleaned) < 2:
+    def _process_row(cells: list[str], *, is_header: bool = False) -> None:
+        nonlocal col_map
+        cleaned = [strip_html(c).strip() for c in cells]
+        if not any(cleaned):
             return
-        header_probe = " ".join(cleaned[:2]).lower()
-        if any(tok in header_probe for tok in ("model id", "deprecated model", "shutdown date", "deprecation date")) and not _DATE_TOKEN_RE.search(" ".join(cleaned)):
+        maybe_map = _map_deprecation_headers(cleaned)
+        if maybe_map is not None and (is_header or not _DATE_TOKEN_RE.search(" ".join(cleaned))):
+            col_map = maybe_map
             return
-        joined = " | ".join(cleaned)
-        date_match = _DATE_TOKEN_RE.search(joined)
-        if not date_match:
+        if col_map is None:
             return
-        model = cleaned[0][:100]
-        if len(model) < 3 or model.lower() in {"model", "date", "status"}:
+        if col_map["model"] >= len(cleaned):
             return
-        date_str = date_match.group(0)
-        replacement = ""
-        for cell in cleaned[1:]:
-            if cell != date_str and len(cell) <= 120:
-                replacement = cell
-        entries[model.lower()] = {
+        model = cleaned[col_map["model"]][:120].strip()
+        if not model or len(model) < 3 or model.lower() in {"model", "n/a", "—", "-"}:
+            return
+        # Guard against accidentally treating a bare date as a model name.
+        if _DATE_TOKEN_RE.fullmatch(model):
+            return
+
+        date_val = ""
+        if 0 <= col_map["date"] < len(cleaned):
+            date_val = cleaned[col_map["date"]]
+        if not date_val or date_val.lower() in {"n/a", "—", "-"}:
+            m = _DATE_TOKEN_RE.search(" ".join(cleaned))
+            date_val = m.group(0) if m else "unspecified"
+        else:
+            m = _DATE_TOKEN_RE.search(date_val)
+            if m:
+                date_val = m.group(0)
+
+        replacement = "unspecified"
+        if 0 <= col_map["replacement"] < len(cleaned):
+            cand = cleaned[col_map["replacement"]].strip()
+            if cand and cand not in {"—", "-", "N/A", "n/a"}:
+                replacement = cand[:120]
+
+        status = ""
+        if 0 <= col_map["status"] < len(cleaned):
+            status = cleaned[col_map["status"]].strip()[:40]
+
+        rec = {
             "model": model,
-            "date": date_str,
-            "replacement": replacement or "unspecified",
+            "date": date_val,
+            "replacement": replacement,
         }
+        if status:
+            rec["status"] = status
+        entries[model.lower()] = rec
 
-    # Parse HTML table rows first
     for row_html in _HTML_ROW_RE.findall(raw_text):
         cells = _HTML_CELL_RE.findall(row_html)
         if cells:
-            _record(cells)
+            _process_row(cells, is_header=("<th" in row_html.lower() and "<td" not in row_html.lower()))
 
-    # Also parse markdown table rows (e.g., ai.google.dev/gemini-api/docs/deprecations)
     if not entries:
+        col_map = None
         for line in raw_text.splitlines():
             s = line.strip()
             if s.startswith("|") and s.endswith("|") and "---" not in s:
-                parts = [p.strip() for p in s.strip("|").split("|")]
-                _record(parts)
+                _process_row([p.strip() for p in s.strip("|").split("|")])
 
     return entries
 
@@ -711,11 +788,23 @@ def _evaluate_source_health(
     name: str,
     collected: list[RawItem],
     src: dict[str, Any],
+    *,
+    parsed_entry_count: int | None = None,
 ) -> SourceHealth:
     count = len(collected)
+    if src.get("type") == "deprecation_page":
+        entry_n = int(parsed_entry_count or 0)
+        if entry_n == 0:
+            return SourceHealth(
+                name,
+                True,
+                "Parser extracted 0 structured entries (likely JS-rendered page)",
+                status="STALE",
+                item_count=0,
+                newest_at=None,
+            )
+        return SourceHealth(name, True, None, status="OK", item_count=entry_n, newest_at=None)
     if count == 0:
-        if src.get("type") == "deprecation_page":
-            return SourceHealth(name, True, None, status="OK", item_count=0, newest_at=None)
         return SourceHealth(name, True, "No recent items returned", status="STALE", item_count=0, newest_at=None)
     newest = max(it.published_at for it in collected)
     max_age_days = float(src.get("max_age_days", 14.0))
@@ -760,6 +849,7 @@ def collect_all(
             health.append(SourceHealth(name, False, f"Invalid category: {category}", status="FAIL"))
             continue
         source_items: list[RawItem] = []
+        parsed_entry_count: int | None = None
         try:
             if src_type == "rss":
                 source_items = _collect_rss(session, src, http_cfg)
@@ -777,6 +867,7 @@ def collect_all(
                 if isinstance(existing_entries, dict):
                     typed_prev[src["id"]] = existing_entries
                 source_items, entries = _collect_deprecation_page(session, src, http_cfg, typed_prev)
+                parsed_entry_count = len(entries)
                 new_hashes[src["id"]] = entries
             elif src_type == "follow_builders_x":
                 source_items = _collect_follow_builders_x(session, src, http_cfg)
@@ -789,7 +880,7 @@ def collect_all(
             else:
                 raise ValueError(f"Unsupported source type: {src_type}")
             all_items.extend(source_items)
-            health.append(_evaluate_source_health(name, source_items, src))
+            health.append(_evaluate_source_health(name, source_items, src, parsed_entry_count=parsed_entry_count))
         except Exception as exc:
             health.append(SourceHealth(name, False, str(exc)[:200], status="FAIL"))
 

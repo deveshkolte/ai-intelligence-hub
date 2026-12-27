@@ -15,16 +15,19 @@ import {
 } from '@/components/StateBanner';
 
 function buildLatestFeed(items: FeedItem[], hideRead: boolean, readIds: Set<string>): FeedItem[] {
+  const nowMs = Date.now();
   return items
     .filter((item) => {
       if (hideRead && readIds.has(item.id)) return false;
       if (item.ai_score !== null && item.ai_score < 5) return false;
+      // Keep raw unscored forum troubleshooting threads in Explore, not Latest.
+      if (item.ai_score === null && item.source.toLowerCase().includes('forum')) return false;
       return true;
     })
     .slice()
     .sort((a, b) => {
-      const ta = Date.parse(a.published_at) || 0;
-      const tb = Date.parse(b.published_at) || 0;
+      const ta = Math.min(Date.parse(a.published_at) || 0, nowMs);
+      const tb = Math.min(Date.parse(b.published_at) || 0, nowMs);
       return tb - ta;
     });
 }
