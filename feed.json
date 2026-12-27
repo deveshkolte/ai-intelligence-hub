@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-27T09:16:21.502907Z",
+  "generated_at": "2026-12-27T09:21:22.356496Z",
   "health": [
     {
       "source": "OpenAI News",
@@ -275,14 +275,6 @@
       "newest_at": "2026-12-23T00:00:00Z"
     },
     {
-      "source": "Claude Blog (ATI RSS)",
-      "ok": true,
-      "error": "Newest item is 102d old (limit 45d)",
-      "status": "STALE",
-      "item_count": 8,
-      "newest_at": "2026-09-16T00:00:00Z"
-    },
-    {
       "source": "Cohere Blog (ATI RSS)",
       "ok": true,
       "error": null,
@@ -296,15 +288,7 @@
       "error": null,
       "status": "OK",
       "item_count": 6,
-      "newest_at": "2026-12-27T09:15:21.875691Z"
-    },
-    {
-      "source": "The Batch — Andrew Ng (ATI RSS)",
-      "ok": true,
-      "error": "Newest item is 176d old (limit 30d)",
-      "status": "STALE",
-      "item_count": 6,
-      "newest_at": "2026-07-03T14:00:06Z"
+      "newest_at": "2026-12-27T09:18:48.411145Z"
     },
     {
       "source": "UK AI Security Institute (ATI RSS)",
@@ -321,14 +305,6 @@
       "status": "OK",
       "item_count": 6,
       "newest_at": "2026-12-21T00:00:00Z"
-    },
-    {
-      "source": "xAI / SpaceX AI News (ATI RSS)",
-      "ok": true,
-      "error": "Newest item is 66d old (limit 60d)",
-      "status": "STALE",
-      "item_count": 6,
-      "newest_at": "2026-10-22T00:00:00Z"
     },
     {
       "source": "Follow Builders (Podcasts)",
@@ -465,6 +441,38 @@
       "status": "OK",
       "item_count": 5,
       "newest_at": "2026-12-23T08:12:12Z"
+    },
+    {
+      "source": "Claude Code Releases",
+      "ok": true,
+      "error": null,
+      "status": "OK",
+      "item_count": 5,
+      "newest_at": "2026-12-24T03:55:01Z"
+    },
+    {
+      "source": "Claude Agent SDK Releases",
+      "ok": true,
+      "error": null,
+      "status": "OK",
+      "item_count": 5,
+      "newest_at": "2026-12-24T04:39:47Z"
+    },
+    {
+      "source": "LangGraph Releases",
+      "ok": true,
+      "error": null,
+      "status": "OK",
+      "item_count": 5,
+      "newest_at": "2026-12-22T18:54:43Z"
+    },
+    {
+      "source": "xAI Python SDK Releases",
+      "ok": true,
+      "error": null,
+      "status": "OK",
+      "item_count": 5,
+      "newest_at": "2026-10-23T19:47:17Z"
     },
     {
       "source": "OpenAI Python SDK Releases",
@@ -890,6 +898,21 @@
       "snippet": "HN points: 207, comments: 212"
     },
     {
+      "id": "337746ef97c24561fa567b287c2ba2b987363c88f6f490f156265dddc8f73044",
+      "title": "langgraph==1.3.5",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.5",
+      "source": "LangGraph Releases",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-18T16:12:26Z",
+      "score": -4,
+      "ai_score": 9.0,
+      "summary": "[AI summary] LangGraph version 1.3.5 is the next release after 1.3.4, marked by changes listed under issue #10228. It includes updates such as prebuilt build 1.2.0 alongside the new 1.3.5 release.",
+      "why_it_matters": "Releasing 1.3.5 provides updated features and stability for developers integrating LangGraph into their projects.",
+      "term": "LangGraph is a Python-based framework for constructing large language model agents.",
+      "snippet": "Changes since 1.3.4 release(prebuilt): 1.2.0, langgraph 1.3.5 ( #10228 )"
+    },
+    {
       "id": "f1dfb750a7b5ba9b99a93504145e53138c7b6e9120d94042beafa942dd141a73",
       "title": "Learning Loop Lab — AI with moving diagrams",
       "url": "https://www.producthunt.com/products/learning-loop-lab",
@@ -935,21 +958,6 @@
       "snippet": "elon confirms https://t.co/4ZlOswNLxD"
     },
     {
-      "id": "af991c3353ba07671d3f2f716ef9ea3ebd2b22b6847fe9734e3ef046b5ea13ed",
-      "title": "This is what AI should be doing",
-      "url": "https://www.youtube.com/shorts/i7cGwjQCk64",
-      "source": "YouTube — Two Minute Papers",
-      "other_links": [],
-      "category": "research",
-      "published_at": "2026-12-26T09:19:22Z",
-      "score": 1,
-      "ai_score": 4.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": null
-    },
-    {
       "id": "754fe029e22b6ea7c29e9be0aee163ed850a883aa28b056261cfb0b5d1be712e",
       "title": "Google Stitch Skills — Give AI coding agents the power of Google Stitch",
       "url": "https://www.producthunt.com/products/stitch-by-google",
@@ -963,6 +971,26 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Give AI coding agents the power of Google Stitch"
+    },
+    {
+      "id": "cf480c31f40ebb2847beaf1b285ce3882c60f49ae3e3921ed78708ca00fb1a71",
+      "title": "Claude Code Releases v2.1.358",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
+      "source": "Claude Code Releases",
+      "other_links": [
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.355",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
+      ],
+      "category": "models",
+      "published_at": "2026-12-21T19:35:06Z",
+      "score": -2,
+      "ai_score": 7.0,
+      "summary": "[AI summary] Claude Code v2.1.358 releases new features including default Claude Opus 5.6 and Sonnet 5.6 models, enhanced Windows auto‑mode for Git Bash rm commands, and bug fixes for reliability.",
+      "why_it_matters": "These changes provide access to higher‑capacity, updated language models and prevent accidental deletions when running rm in non‑standard shells.",
+      "term": "Git Bash",
+      "snippet": "What's changed Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out &amp;&amp; rm -rf * , instead of asking or refusing What's changed Bug fixes and reliability improvements What's changed Added Claude Opus 5.6 ( claude-opus-5-6 ),"
     },
     {
       "id": "56c29243b52ee02b7ba7192be33ae9d07954dc434d448b83538ecfefb6091c02",
@@ -1025,6 +1053,21 @@
       "why_it_matters": "It informs how quickly AI systems can autonomously enhance their capabilities, impacting progress and safety.",
       "term": "Recursive self‑improvement (RSI): an AI repeatedly refines itself to become better.",
       "snippet": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term w"
+    },
+    {
+      "id": "af991c3353ba07671d3f2f716ef9ea3ebd2b22b6847fe9734e3ef046b5ea13ed",
+      "title": "This is what AI should be doing",
+      "url": "https://www.youtube.com/shorts/i7cGwjQCk64",
+      "source": "YouTube — Two Minute Papers",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-26T09:19:22Z",
+      "score": 1,
+      "ai_score": 4.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": null
     },
     {
       "id": "6cd86eead6df60771d0defcc05598824ee79cf7dd90ae192afde206b7cf80555",
@@ -1100,23 +1143,6 @@
       "why_it_matters": "It enhances AI continuity and user experience by providing persistent memory across interactions.",
       "term": "persistent memory – AI’s ability to retain context across interactions",
       "snippet": "One open-source memory for Claude, ChatGPT and Cursor"
-    },
-    {
-      "id": "665b56285c189c49c6ff899e6f1485d6b159e65c4b56a5618a1db8e8da86b86f",
-      "title": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
-      "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
-      "source": "Hacker News (AI)",
-      "other_links": [
-        "https://news.ycombinator.com/item?id=51062008"
-      ],
-      "category": "tools",
-      "published_at": "2026-12-26T15:20:23Z",
-      "score": 4,
-      "ai_score": 1.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "HN points: 254, comments: 144"
     },
     {
       "id": "ec39d35d4a22599ba69671617e87ba9d155d5a12f19c3da29313fd88c7c4f22b",
@@ -1239,6 +1265,58 @@
       "snippet": "Evaluate agent trajectories with answers tied to evidence"
     },
     {
+      "id": "665b56285c189c49c6ff899e6f1485d6b159e65c4b56a5618a1db8e8da86b86f",
+      "title": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
+      "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
+      "source": "Hacker News (AI)",
+      "other_links": [
+        "https://news.ycombinator.com/item?id=51062008"
+      ],
+      "category": "tools",
+      "published_at": "2026-12-26T15:20:23Z",
+      "score": 4,
+      "ai_score": 1.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "HN points: 254, comments: 144"
+    },
+    {
+      "id": "8d7da3ce98b308cdbc4ee992aa4246d016c9f51137549887a6efca35c2e7c9cb",
+      "title": "Claude Agent SDK Releases v0.2.205",
+      "url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.205",
+      "source": "Claude Agent SDK Releases",
+      "other_links": [
+        "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.204",
+        "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.203",
+        "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.202",
+        "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.201"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-21T20:19:31Z",
+      "score": -1,
+      "ai_score": 4.0,
+      "summary": "[AI summary] Claude Agent SDK v0.2.205 has been released on PyPI, following earlier versions such as 0.2.204 and 0.2.201. Users can install it via pip using the appropriate package link.",
+      "why_it_matters": "The new release adds updates and improvements for integrating Claude agents into applications.",
+      "term": "Claude Agent SDK",
+      "snippet": "PyPI: https://pypi.org/project/claude-agent-sdk/0.2.205/ pip install claude-agent-sdk==0.2.205 PyPI: https://pypi.org/project/claude-agent-sdk/0.2.204/ pip install claude-agent-sdk==0.2.204 PyPI: https://pypi.org/project/claude-agent-sdk/0.2.203/ pip install claude-agent-sdk==0.2"
+    },
+    {
+      "id": "72705164306d01ac62d74b41c3e43517b7fedce28a1da56b70efb796ebbd62eb",
+      "title": "langgraph-checkpoint==4.4.2",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.2",
+      "source": "LangGraph Releases",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-22T18:40:04Z",
+      "score": -4,
+      "ai_score": 5.0,
+      "summary": "[AI summary] langgraph-checkpoint version 4.4.2 upgrades to langgraph 1.3.6 and adds a feature where TranscriptChannel gives each entry its search text. This change improves transcript indexing and retrieval.",
+      "why_it_matters": "The update lets TranscriptChannel automatically attach search queries to entries, making transcript searches more effective.",
+      "term": "TranscriptChannel",
+      "snippet": "Changes since checkpoint==4.4.1 release(checkpoint): 4.4.2, langgraph 1.3.6 ( #10290 ) feat(langgraph): let TranscriptChannel give each entry its search text ( #10282 )"
+    },
+    {
       "id": "7e757af485340b5175ace169173007b99243ad58761064047a658359450f8d35",
       "title": "Canva Dream Lab — Canva's rebuilt AI studio for image, video and audio",
       "url": "https://www.producthunt.com/products/canva",
@@ -1252,6 +1330,21 @@
       "why_it_matters": "By adding AI-powered creation features across these media formats, Canva aims to streamline content production for its users.",
       "term": "AI studio",
       "snippet": "Canva's rebuilt AI studio for image, video and audio"
+    },
+    {
+      "id": "41f69273b0f052fc3017e551b4cf4407a6bb0c4222a50f7ecb33459ef901c0a2",
+      "title": "langgraph==1.3.6",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.6",
+      "source": "LangGraph Releases",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-22T18:54:43Z",
+      "score": -4,
+      "ai_score": 4.0,
+      "summary": "[AI summary] LangGraph version 1.3.6 adds features and fixes for the TranscriptChannel, allowing each entry to have its own searchable text and keeping messages when a thread’s channel changes. These changes improve retrieval and context preservation in transcript‑based sessions.",
+      "why_it_matters": "By surfacing searchable text per entry and preserving chat history across channel switches, the update makes transcript analysis and interaction easier.",
+      "term": "TranscriptChannel: a channel mode that provides searchable transcript entries.",
+      "snippet": "Changes since 1.3.5 release(checkpoint): 4.4.2, langgraph 1.3.6 ( #10290 ) feat(langgraph): let TranscriptChannel give each entry its search text ( #10282 ) fix(langgraph): keep a thread's messages when its channel changes to or from TranscriptChannel ( #10221 )"
     },
     {
       "id": "7d0dad569e978e7225cf55235330d507efc52afc7ed8b04795ccabaaf62265c3",
@@ -5570,6 +5663,21 @@
       "snippet": "Machine Intelligence"
     },
     {
+      "id": "d98d371cc7927751d12004fbf98299ac048b85e4e071bdaa3e12b67a827a826f",
+      "title": "langgraph-prebuilt==1.2.0",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/prebuilt%3D%3D1.2.0",
+      "source": "LangGraph Releases",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-18T16:06:58Z",
+      "score": -4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Changes since prebuilt==1.1.3 release(prebuilt): 1.2.0, langgraph 1.3.5 ( #10228 ) feat(prebuilt): name the tool call in the config ToolNode runs a tool with ( #10192 ) release(langgraph): 1.3.4 ( #10208 ) release(checkpoint): 4.4.1 ( #10207 ) release(checkpoint): 4.4.0, checkpoi"
+    },
+    {
       "id": "ee706ac258555a120e8475b68f23cdcadeb1b7a9212ccbb7fa0c6f2ab183c2f1",
       "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
       "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
@@ -5643,6 +5751,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": null
+    },
+    {
+      "id": "016842e75eab45212147c536854e815dca9894022d20984fb57762965550d7ec",
+      "title": "langgraph==1.3.4",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.4",
+      "source": "LangGraph Releases",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-16T17:53:02Z",
+      "score": -4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Changes since 1.3.3 release(langgraph): 1.3.4 ( #10208 ) release(checkpoint): 4.4.1 ( #10207 ) feat(langgraph): deprecate step_timeout on invoke() and stream() ( #10205 ) release(checkpoint): 4.4.0, checkpoint-conformance 0.0.3 ( #10136 )"
     },
     {
       "id": "1cfba329b887f350fe53ad97c9de38e43dc2b1ca07f9f65f81f7d02251d5e133",
@@ -6149,8 +6272,8 @@
       "published_at": "2026-12-24T09:23:34Z",
       "score": -3,
       "ai_score": 4.0,
-      "summary": "[AI summary] A researcher seeks expert input on the hardest unsolved engineering challenges for production AI agent systems built with LangChain and LangGraph, focusing on tool execution, runtime control, and reliability. They want to know how to guarantee correct behavior and security in real‑world deployments.",
-      "why_it_matters": "Addressing these issues is crucial for creating safe, dependable AI agents that can run reliably in live production settings without unexpected failures or attacks.",
+      "summary": "[AI summary] A researcher is investigating the most difficult unsolved engineering problems in production AI agent systems, especially tool execution and runtime control for agents built with LangChain and LangGraph, seeking expert input on real‑world implementation challenges.",
+      "why_it_matters": "Addressing these issues improves the reliability, security, and scalability of deployed AI agents in production settings.",
       "term": "LangGraph",
       "snippet": "Hello everyone, I’m conducting independent technical research into the reliability, execution architecture, and security of production AI agent systems. I’m particularly interested in understanding the deeper engineering challenges that emerge when building and operating agents w"
     }
