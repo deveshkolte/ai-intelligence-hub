@@ -43,6 +43,37 @@ def test_follow_builders_x_includes_preview_dedupes_and_filters_stale():
     assert "coding agents" in items[0].snippet
 
 
+def test_merge_with_cache_upgrades_link_only_placeholder():
+    from pipeline.process import merge_with_cache
+    now_iso = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    cached = [
+        {
+            "id": "x1",
+            "title": "X post by Guillermo Rauch (@rauchg)",
+            "url": "https://x.com/rauchg/status/1",
+            "score": 4,
+            "published_at": now_iso,
+            "other_links": [],
+            "snippet": "Link-only reference from follow-builders (raw post text omitted).",
+        }
+    ]
+    fresh = [
+        {
+            "id": "x1",
+            "title": "@rauchg: Shipping faster agents today",
+            "url": "https://x.com/rauchg/status/1",
+            "score": 4,
+            "published_at": now_iso,
+            "other_links": [],
+            "snippet": "Shipping faster agents today with better evals.",
+            "_snippet": "Shipping faster agents today with better evals.",
+        }
+    ]
+    all_items, _ = merge_with_cache(fresh, cached)
+    assert all_items[0]["title"] == "@rauchg: Shipping faster agents today"
+    assert "raw post text omitted" not in all_items[0]["snippet"]
+
+
 def test_evaluate_source_health_marks_stale():
     old_ts = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat().replace("+00:00", "Z")
     h_empty = _evaluate_source_health("Slow Blog", [], {"type": "rss", "max_age_days": 7})

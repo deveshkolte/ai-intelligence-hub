@@ -217,6 +217,12 @@ def merge_with_cache(
             )
             existing["other_links"] = merged_links
             existing["score"] = max(int(existing.get("score", 0)), int(item["score"]))
+            # Upgrade legacy link-only follow-builders placeholders when real preview arrives.
+            old_snip = (existing.get("snippet") or "").lower()
+            if "raw post text omitted" in old_snip and item.get("snippet"):
+                existing["title"] = item["title"]
+                existing["snippet"] = item["snippet"]
+                existing["_snippet"] = item.get("_snippet", item["snippet"])
         else:
             retained[item_id] = item
             new_for_llm.append(item)
