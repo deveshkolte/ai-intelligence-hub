@@ -4,7 +4,7 @@ from unittest.mock import MagicMock
 from pipeline.collect import RawItem, _collect_follow_builders_x, _evaluate_source_health
 
 
-def test_follow_builders_x_omits_raw_text_dedupes_and_filters_stale():
+def test_follow_builders_x_includes_preview_dedupes_and_filters_stale():
     now = datetime.now(timezone.utc)
     fresh_ts = now.isoformat().replace("+00:00", "Z")
     stale_ts = (now - timedelta(hours=72)).isoformat().replace("+00:00", "Z")
@@ -16,7 +16,7 @@ def test_follow_builders_x_omits_raw_text_dedupes_and_filters_stale():
                 "name": "Swyx",
                 "handle": "swyx",
                 "tweets": [
-                    {"id": "111", "text": "SECRET RAW TWEET TEXT", "createdAt": fresh_ts},
+                    {"id": "111", "text": "<b>New eval insight</b> on coding agents", "createdAt": fresh_ts},
                     {"id": "111", "text": "DUPLICATE", "createdAt": fresh_ts},
                     {"id": "222", "text": "OLD TWEET", "createdAt": stale_ts},
                 ],
@@ -38,8 +38,9 @@ def test_follow_builders_x_omits_raw_text_dedupes_and_filters_stale():
     )
     assert len(items) == 1
     assert items[0].url == "https://x.com/swyx/status/111"
-    assert "SECRET RAW TWEET TEXT" not in items[0].title
-    assert "SECRET RAW TWEET TEXT" not in items[0].snippet
+    assert items[0].title.startswith("@swyx: New eval insight")
+    assert "<b>" not in items[0].snippet
+    assert "coding agents" in items[0].snippet
 
 
 def test_evaluate_source_health_marks_stale():

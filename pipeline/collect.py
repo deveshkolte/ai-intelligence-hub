@@ -593,16 +593,24 @@ def _collect_follow_builders_x(
                 pass
             seen_post_ids.add(tid)
             url = f"https://x.com/{handle}/status/{tid}"
+            raw_text = strip_html(str(tw.get("text") or "")).strip()
+            if raw_text:
+                headline = raw_text[:110] + ("…" if len(raw_text) > 110 else "")
+                title = f"@{handle}: {headline}"
+                snippet = raw_text[:500]
+            else:
+                title = f"X post by {display_name} (@{handle})"
+                snippet = f"View original post by @{handle} on x.com."
             items.append(
                 RawItem(
-                    title=f"X post by {display_name} (@{handle})",
+                    title=title,
                     url=url,
                     source=src["name"],
                     source_id=src["id"],
                     category=src["category"],
                     weight=int(src.get("weight", 4)),
                     published_at=created,
-                    snippet="Link-only reference from follow-builders (raw post text omitted).",
+                    snippet=snippet,
                 )
             )
             if len(items) >= max_items:
