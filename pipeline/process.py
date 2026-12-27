@@ -27,14 +27,35 @@ def normalize_release_title(title: str, source: str) -> str:
     return clean
 
 
-def titles_are_similar(a: str, b: str, threshold: float = 0.85) -> bool:
+_STOP_WORDS = frozenset(
+    {
+        "the", "and", "for", "with", "that", "this", "from", "are", "was", "were",
+        "how", "why", "what", "when", "into", "over", "about", "your", "new", "our",
+        "has", "have", "had", "not", "but", "can", "will", "its", "all", "out",
+    }
+)
+
+
+def _title_tokens(text: str) -> set[str]:
+    words = re.findall(r"[a-z0-9]+", text.lower())
+    return {w for w in words if len(w) >= 3 and w not in _STOP_WORDS}
+
+
+def titles_are_similar(a: str, b: str, threshold: float = 0.82) -> bool:
     na = re.sub(r"[^a-z0-9]+", " ", a.lower()).strip()
     nb = re.sub(r"[^a-z0-9]+", " ", b.lower()).strip()
     if not na or not nb:
         return False
     if len(na) < 18 or len(nb) < 18:
         return na == nb
-    return SequenceMatcher(None, na, nb).ratio() >= threshold
+    if SequenceMatcher(None, na, nb).ratio() >= threshold:
+        return True
+    ta, tb = _title_tokens(a), _title_tokens(b)
+    if len(ta) >= 4 and len(tb) >= 4:
+        jaccard = len(ta & tb) / len(ta | tb)
+        if jaccard >= 0.72:
+            return True
+    return False
 
 
 def _parse_dt(iso_str: str) -> datetime:

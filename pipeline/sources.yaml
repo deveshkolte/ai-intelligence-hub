@@ -385,6 +385,97 @@ sources:
     max_age_days: 2
     enabled: true
 
+  # Additional verified feeds from alan-turing-institute/ai-rss-feeds & follow-builders
+  - id: ati-anthropic-research
+    name: Anthropic Research (ATI RSS)
+    type: rss
+    url: "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/anthropic-research.xml"
+    category: research
+    weight: 5
+    max_items: 8
+    max_age_days: 45
+    enabled: true
+
+  - id: ati-claude-blog
+    name: Claude Blog (ATI RSS)
+    type: rss
+    url: "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/claude-blog.xml"
+    category: agents
+    weight: 4
+    max_items: 8
+    max_age_days: 45
+    enabled: true
+
+  - id: ati-cohere-blog
+    name: Cohere Blog (ATI RSS)
+    type: rss
+    url: "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/cohere-blog.xml"
+    category: models
+    weight: 4
+    max_items: 6
+    max_age_days: 60
+    enabled: true
+
+  - id: ati-allenai-news
+    name: AllenAI News (ATI RSS)
+    type: rss
+    url: "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/allenai-news.xml"
+    category: open-source
+    weight: 4
+    max_items: 6
+    max_age_days: 60
+    enabled: true
+
+  - id: ati-the-batch
+    name: The Batch — Andrew Ng (ATI RSS)
+    type: rss
+    url: "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/the-batch.xml"
+    category: people
+    weight: 5
+    max_items: 6
+    max_age_days: 30
+    enabled: true
+
+  - id: ati-aisi-blog
+    name: UK AI Security Institute (ATI RSS)
+    type: rss
+    url: "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/aisi-blog.xml"
+    category: research
+    weight: 4
+    max_items: 6
+    max_age_days: 60
+    enabled: true
+
+  - id: ati-mila-news
+    name: Mila News (ATI RSS)
+    type: rss
+    url: "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/mila-news.xml"
+    category: research
+    weight: 4
+    max_items: 6
+    max_age_days: 60
+    enabled: true
+
+  - id: ati-spacex-ai-news
+    name: xAI / SpaceX AI News (ATI RSS)
+    type: rss
+    url: "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/spacex-ai-news.xml"
+    category: models
+    weight: 4
+    max_items: 6
+    max_age_days: 60
+    enabled: true
+
+  - id: follow-builders-podcasts
+    name: Follow Builders (Podcasts)
+    type: follow_builders_podcasts
+    url: "https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-podcasts.json"
+    category: people
+    weight: 4
+    max_items: 10
+    max_age_days: 14
+    enabled: true
+
   # Optional X (Twitter) collector via Altimis/Scweet (MIT, v5.9.0+).
   # Requires burner account auth_token in secret X_AUTH_TOKEN or X_COOKIES ("auth_token=...").
   # Skips cleanly when unset so the rest of the feed never fails.

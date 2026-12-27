@@ -135,7 +135,7 @@ def _collect_rss(
     parsed = feedparser.parse(resp.content)
     max_items = int(src.get("max_items", 20))
     items: list[RawItem] = []
-    for entry in parsed.entries[:max_items]:
+    for entry in parsed.entries:
         link = entry.get("link", "")
         if not is_safe_http_url(link):
             continue
@@ -163,7 +163,9 @@ def _collect_rss(
                 snippet=snippet,
             )
         )
-    return items
+    # Sort newest-first before slicing so oldest-first feeds still surface latest posts.
+    items.sort(key=lambda it: it.published_at, reverse=True)
+    return items[:max_items]
 
 
 def _collect_hf_daily_papers(
@@ -611,6 +613,56 @@ def _collect_follow_builders_x(
     return items
 
 
+def _collect_follow_builders_podcasts(
+    session: requests.Session,
+    src: dict[str, Any],
+    http_cfg: dict[str, Any],
+) -> list[RawItem]:
+    resp = _http_get(
+        session,
+        src["url"],
+        timeout_sec=http_cfg["timeout_sec"],
+        max_retries=http_cfg["max_retries"],
+        backoff_sec=http_cfg["backoff_sec"],
+    )
+    data = resp.json()
+    max_items = int(src.get("max_items", 10))
+    items: list[RawItem] = []
+    seen: set[str] = set()
+    for row in data.get("podcasts", []):
+        if not isinstance(row, dict):
+            continue
+        title = strip_html(row.get("title") or "")
+        pod_name = strip_html(row.get("name") or "Podcast")
+        url = str(row.get("url") or "")
+        if not title or not is_safe_http_url(url):
+            continue
+        guid = str(row.get("guid") or f"{pod_name}:{title}")
+        if guid in seen:
+            continue
+        seen.add(guid)
+        # Ensure unique canonical URL per episode when podcast points to channel homepage.
+        if "#" not in url and guid:
+            url = f"{url}#{hashlib.sha256(guid.encode('utf-8')).hexdigest()[:10]}"
+        ts = parse_timestamp(row.get("publishedAt") or data.get("generatedAt"))
+        summary = strip_html(row.get("transcript") or row.get("summary") or row.get("description") or "")[:500]
+        items.append(
+            RawItem(
+                title=f"{pod_name}: {title}" if pod_name.lower() not in title.lower() else title,
+                url=url,
+                source=src["name"],
+                source_id=src["id"],
+                category=src["category"],
+                weight=int(src.get("weight", 4)),
+                published_at=ts,
+                snippet=summary or f"Podcast episode from {pod_name}.",
+            )
+        )
+        if len(items) >= max_items:
+            break
+    return items
+
+
 def _collect_ai_news_radar(
     session: requests.Session,
     src: dict[str, Any],
@@ -728,6 +780,8 @@ def collect_all(
                 new_hashes[src["id"]] = entries
             elif src_type == "follow_builders_x":
                 source_items = _collect_follow_builders_x(session, src, http_cfg)
+            elif src_type == "follow_builders_podcasts":
+                source_items = _collect_follow_builders_podcasts(session, src, http_cfg)
             elif src_type == "ai_news_radar":
                 source_items = _collect_ai_news_radar(session, src, http_cfg)
             elif src_type == "x_scweet":
