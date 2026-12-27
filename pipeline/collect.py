@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import os
+import re
 import tempfile
 import time
 from dataclasses import dataclass, field
@@ -355,12 +356,66 @@ def _collect_hackernews(
     return items[:max_items]
 
 
+_HTML_ROW_RE = re.compile(r"<tr[^>]*>(.*?)</tr>", re.IGNORECASE | re.DOTALL)
+_HTML_CELL_RE = re.compile(r"<t[dh][^>]*>(.*?)</t[dh]>", re.IGNORECASE | re.DOTALL)
+_DATE_TOKEN_RE = re.compile(
+    r"\b(?:20\d{2}-\d{2}-\d{2}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2},?\s+20\d{2}|\d{1,2}/\d{1,2}/20\d{2})\b",
+    re.IGNORECASE,
+)
+
+
+def parse_deprecation_entries(raw_text: str) -> dict[str, dict[str, str]]:
+    """Extract structured deprecation entries (model, date, replacement) from HTML or markdown tables."""
+    entries: dict[str, dict[str, str]] = {}
+
+    def _record(cells: list[str]) -> None:
+        cleaned = [strip_html(c).strip() for c in cells if strip_html(c).strip()]
+        if len(cleaned) < 2:
+            return
+        header_probe = " ".join(cleaned[:2]).lower()
+        if any(tok in header_probe for tok in ("model id", "deprecated model", "shutdown date", "deprecation date")) and not _DATE_TOKEN_RE.search(" ".join(cleaned)):
+            return
+        joined = " | ".join(cleaned)
+        date_match = _DATE_TOKEN_RE.search(joined)
+        if not date_match:
+            return
+        model = cleaned[0][:100]
+        if len(model) < 3 or model.lower() in {"model", "date", "status"}:
+            return
+        date_str = date_match.group(0)
+        replacement = ""
+        for cell in cleaned[1:]:
+            if cell != date_str and len(cell) <= 120:
+                replacement = cell
+        entries[model.lower()] = {
+            "model": model,
+            "date": date_str,
+            "replacement": replacement or "unspecified",
+        }
+
+    # Parse HTML table rows first
+    for row_html in _HTML_ROW_RE.findall(raw_text):
+        cells = _HTML_CELL_RE.findall(row_html)
+        if cells:
+            _record(cells)
+
+    # Also parse markdown table rows (e.g., ai.google.dev/gemini-api/docs/deprecations)
+    if not entries:
+        for line in raw_text.splitlines():
+            s = line.strip()
+            if s.startswith("|") and s.endswith("|") and "---" not in s:
+                parts = [p.strip() for p in s.strip("|").split("|")]
+                _record(parts)
+
+    return entries
+
+
 def _collect_deprecation_page(
     session: requests.Session,
     src: dict[str, Any],
     http_cfg: dict[str, Any],
-    prev_hashes: dict[str, str],
-) -> tuple[list[RawItem], str]:
+    prev_entries_by_src: dict[str, dict[str, dict[str, str]]],
+) -> tuple[list[RawItem], dict[str, dict[str, str]]]:
     resp = _http_get(
         session,
         src["url"],
@@ -368,24 +423,34 @@ def _collect_deprecation_page(
         max_retries=http_cfg["max_retries"],
         backoff_sec=http_cfg["backoff_sec"],
     )
-    plain = strip_html(resp.text)
-    digest = hashlib.sha256(plain.encode("utf-8")).hexdigest()[:16]
-    prev = prev_hashes.get(src["id"])
+    current = parse_deprecation_entries(resp.text)
+    previous = prev_entries_by_src.get(src["id"]) or {}
     items: list[RawItem] = []
-    if prev and prev != digest:
-        items.append(
-            RawItem(
-                title=f"{src['name']} changed — check for model shutdowns or pricing updates",
-                url=src["url"],
-                source=src["name"],
-                source_id=src["id"],
-                category="alerts",
-                weight=int(src.get("weight", 5)),
-                published_at=_now_iso(),
-                snippet=f"Page content hash changed ({prev[:8]} -> {digest[:8]}).",
+
+    # Only alert on specific new or changed structured entries after baseline capture.
+    if previous:
+        for key, entry in current.items():
+            old = previous.get(key)
+            if old == entry:
+                continue
+            status = "new" if old is None else "updated"
+            title = f"{src['name']}: {entry['model']} ({status}, {entry['date']})"
+            snippet = f"Model: {entry['model']}. Date: {entry['date']}. Replacement: {entry['replacement']}."
+            entry_url = f"{src['url']}#{hashlib.sha256(key.encode('utf-8')).hexdigest()[:10]}"
+            items.append(
+                RawItem(
+                    title=title,
+                    url=entry_url,
+                    source=src["name"],
+                    source_id=src["id"],
+                    category="alerts",
+                    weight=int(src.get("weight", 5)),
+                    published_at=_now_iso(),
+                    snippet=snippet[:280],
+                )
             )
-        )
-    return items, digest
+    merged_state = current if current else previous
+    return items, merged_state
 
 
 def _collect_x_twscrape(src: dict[str, Any]) -> list[RawItem]:
@@ -472,14 +537,14 @@ def _collect_x_twscrape(src: dict[str, Any]) -> list[RawItem]:
 def collect_all(
     sources: list[dict[str, Any]],
     http_cfg: dict[str, Any],
-    page_hashes: dict[str, str] | None = None,
-) -> tuple[list[RawItem], list[SourceHealth], dict[str, str]]:
+    page_hashes: dict[str, Any] | None = None,
+) -> tuple[list[RawItem], list[SourceHealth], dict[str, Any]]:
     """Fetch all enabled sources safely; one failure never stops the run."""
     session = requests.Session()
     session.headers.update({"User-Agent": http_cfg.get("user_agent", "AIIntelligenceHub/0.1")})
     all_items: list[RawItem] = []
     health: list[SourceHealth] = []
-    new_hashes: dict[str, str] = dict(page_hashes or {})
+    new_hashes: dict[str, Any] = dict(page_hashes or {})
 
     for src in sources:
         if not src.get("enabled", True):
@@ -502,8 +567,12 @@ def collect_all(
             elif src_type == "hackernews":
                 all_items.extend(_collect_hackernews(session, src, http_cfg))
             elif src_type == "deprecation_page":
-                items, digest = _collect_deprecation_page(session, src, http_cfg, new_hashes)
-                new_hashes[src["id"]] = digest
+                existing_entries = new_hashes.get(src["id"])
+                typed_prev: dict[str, dict[str, dict[str, str]]] = {}
+                if isinstance(existing_entries, dict):
+                    typed_prev[src["id"]] = existing_entries
+                items, entries = _collect_deprecation_page(session, src, http_cfg, typed_prev)
+                new_hashes[src["id"]] = entries
                 all_items.extend(items)
             elif src_type == "x_twscrape":
                 all_items.extend(_collect_x_twscrape(src))

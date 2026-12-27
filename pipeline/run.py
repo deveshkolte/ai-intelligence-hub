@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -30,6 +31,22 @@ def _load_json(path: Path, default: Any) -> Any:
         return default
 
 
+def _is_legacy_hash_alert(item: dict[str, Any]) -> bool:
+    title = (item.get("title") or "").lower()
+    snippet = (item.get("snippet") or item.get("_snippet") or "").lower()
+    return (
+        "changed — check for model shutdowns" in title
+        or "page content hash changed" in snippet
+    )
+
+
+def _load_daily_budget(state: dict[str, Any], today_utc: str) -> int:
+    rec = state.get("llm_budget") or {}
+    if isinstance(rec, dict) and rec.get("date") == today_utc:
+        return max(0, int(rec.get("used", 0)))
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run AI Intelligence Hub pipeline")
     parser.add_argument("--config", type=Path, default=Path("pipeline/config.yaml"))
@@ -44,13 +61,15 @@ def main() -> int:
     sources = sources_cfg.get("sources", [])
 
     state_file = args.state_dir / "state.json"
+    today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     state = _load_json(state_file, {"items": [], "page_hashes": {}, "prompt_version": PROMPT_VERSION})
     if state.get("prompt_version") != PROMPT_VERSION:
         # Prompt changed: re-triage fresh items under the updated rubric.
         cached_items = []
     else:
-        cached_items = state.get("items", [])
+        cached_items = [it for it in state.get("items", []) if not _is_legacy_hash_alert(it)]
     prev_hashes = state.get("page_hashes", {})
+    budget_used_today = _load_daily_budget(state, today_utc)
 
     raw_items, health, new_hashes = collect_all(
         sources, cfg.get("http", {}), page_hashes=prev_hashes
@@ -63,8 +82,9 @@ def main() -> int:
         retention_days=int(retention_cfg.get("days", 30)),
     )
 
-    llm_stats = {"requests_used": 0, "requests_cap": cfg.get("budget", {}).get("max_requests", 80), "scored": 0, "enriched": 0}
-    if not args.dry_run and new_for_llm:
+    max_reqs = int(cfg.get("budget", {}).get("max_requests", 80))
+    llm_stats = {"requests_used": budget_used_today, "requests_cap": max_reqs, "scored": 0, "enriched": 0}
+    if not args.dry_run and new_for_llm and budget_used_today < max_reqs:
         budget_cfg = cfg.get("budget", {})
         llm_candidates = select_diverse_candidates(
             new_for_llm,
@@ -75,6 +95,7 @@ def main() -> int:
             llm_candidates,
             cfg.get("ai", {}),
             budget_cfg,
+            already_used=budget_used_today,
         )
         all_items.sort(
             key=lambda x: (
@@ -95,6 +116,7 @@ def main() -> int:
         state_file,
         {
             "prompt_version": PROMPT_VERSION,
+            "llm_budget": {"date": today_utc, "used": int(llm_stats["requests_used"])},
             "items": payload["items"],
             "page_hashes": new_hashes,
         },

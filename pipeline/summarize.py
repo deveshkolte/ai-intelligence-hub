@@ -203,10 +203,12 @@ def score_and_enrich(
     ai_cfg: dict[str, Any],
     budget_cfg: dict[str, Any],
     *,
+    already_used: int = 0,
     post_fn: Callable[..., Any] = requests.post,
 ) -> dict[str, int]:
-    """Score top N candidates, then enrich top M scored items within hard request cap."""
-    budget = RequestBudget(max_requests=int(budget_cfg.get("max_requests", 80)))
+    """Score top N candidates, then enrich top M scored items within daily hard request cap."""
+    max_requests = int(budget_cfg.get("max_requests", 80))
+    budget = RequestBudget(max_requests=max_requests, used=max(0, int(already_used)))
     top_score_limit = int(budget_cfg.get("top_score_limit", 30))
     top_enrich_limit = int(budget_cfg.get("top_enrich_limit", 10))
     last_call_ts = [0.0]
@@ -215,6 +217,11 @@ def score_and_enrich(
     for item in candidates[:top_score_limit]:
         if not budget.can_spend():
             break
+        # Never send hash-change alerts to the LLM.
+        snippet_lower = (item.get("_snippet") or item.get("snippet") or "").lower()
+        title_lower = (item.get("title") or "").lower()
+        if "hash changed" in snippet_lower or "changed — check for model shutdowns" in title_lower:
+            continue
         user_content, _ = _format_user_input(item)
         raw = _call_with_fallback(
             system_prompt=_SYSTEM_SCORE,
