@@ -14,20 +14,35 @@ import {
 } from '@/components/StateBanner';
 
 function pickDiverseBrief(items: FeedItem[], hideRead: boolean, readIds: Set<string>): FeedItem[] {
+  const cutoffMs = Date.now() - 72 * 3600 * 1000;
   const qualified = items.filter((item) => {
     if (hideRead && readIds.has(item.id)) return false;
     if (item.ai_score !== null && item.ai_score < 5) return false;
+    const ts = Date.parse(item.published_at);
+    if (!Number.isNaN(ts) && ts < cutoffMs) return false;
     return true;
   });
 
   const picked: FeedItem[] = [];
   const counts: Record<string, number> = {};
+  let arxivCount = 0;
+  let trendingCount = 0;
+
   for (const item of qualified) {
     if (picked.length >= 10) break;
+    const isArxiv =
+      item.source.toLowerCase().includes('arxiv') ||
+      item.url.toLowerCase().includes('arxiv.org');
+    const isTrending = item.source.toLowerCase().includes('trending models');
+    if (isArxiv && arxivCount >= 2) continue;
+    if (isTrending && trendingCount >= 1) continue;
+
     const c = counts[item.source] ?? 0;
     if (c < 2) {
       picked.push(item);
       counts[item.source] = c + 1;
+      if (isArxiv) arxivCount += 1;
+      if (isTrending) trendingCount += 1;
     }
   }
   return picked;

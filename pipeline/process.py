@@ -3,11 +3,38 @@
 from __future__ import annotations
 
 import math
+import re
 from datetime import datetime, timedelta, timezone
+from difflib import SequenceMatcher
 from typing import Any
 
 from .collect import RawItem
 from .url_utils import canonicalize_url, is_safe_http_url, item_id_from_url
+
+_ARXIV_ID_RE = re.compile(r"\b(\d{4}\.\d{4,5})(?:v\d+)?\b")
+_VERSION_ONLY_RE = re.compile(r"^v?\d+(?:\.\d+){1,3}(?:[-+][A-Za-z0-9.]+)?$", re.IGNORECASE)
+
+
+def extract_arxiv_id(url: str) -> str | None:
+    match = _ARXIV_ID_RE.search(url or "")
+    return match.group(1) if match else None
+
+
+def normalize_release_title(title: str, source: str) -> str:
+    clean = title.strip()
+    if _VERSION_ONLY_RE.fullmatch(clean):
+        return f"{source} {clean}"
+    return clean
+
+
+def titles_are_similar(a: str, b: str, threshold: float = 0.85) -> bool:
+    na = re.sub(r"[^a-z0-9]+", " ", a.lower()).strip()
+    nb = re.sub(r"[^a-z0-9]+", " ", b.lower()).strip()
+    if not na or not nb:
+        return False
+    if len(na) < 18 or len(nb) < 18:
+        return na == nb
+    return SequenceMatcher(None, na, nb).ratio() >= threshold
 
 
 def _parse_dt(iso_str: str) -> datetime:
@@ -79,20 +106,38 @@ def dedupe_and_score(
     """Normalize URLs, merge duplicates across sources, and compute prefilter scores."""
     ref_now = now or datetime.now(timezone.utc)
     by_id: dict[str, dict[str, Any]] = {}
+    arxiv_to_id: dict[str, str] = {}
     sources_seen: dict[str, set[str]] = {}
 
     for raw in raw_items:
         if not is_safe_http_url(raw.url):
             continue
         canonical = canonicalize_url(raw.url)
-        item_id = item_id_from_url(canonical)
+        clean_title = normalize_release_title(raw.title, raw.source)
+        arxiv_id = extract_arxiv_id(canonical)
+        item_id = arxiv_to_id.get(arxiv_id) if arxiv_id else None
+
+        if item_id is None:
+            candidate_id = item_id_from_url(canonical)
+            if candidate_id in by_id:
+                item_id = candidate_id
+            else:
+                for existing_id, existing_item in by_id.items():
+                    if titles_are_similar(clean_title, existing_item["title"]):
+                        item_id = existing_id
+                        break
+                if item_id is None:
+                    item_id = candidate_id
+
+        if arxiv_id:
+            arxiv_to_id[arxiv_id] = item_id
         safe_other = [u for u in raw.other_links if is_safe_http_url(u)]
 
         if item_id not in by_id:
             sources_seen[item_id] = {raw.source}
             by_id[item_id] = {
                 "id": item_id,
-                "title": raw.title.strip(),
+                "title": clean_title,
                 "url": canonical,
                 "source": raw.source,
                 "other_links": list(dict.fromkeys(safe_other)),
