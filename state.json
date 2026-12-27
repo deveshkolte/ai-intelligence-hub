@@ -699,6 +699,21 @@
       "snippet": "The invoice number is R503 . One model read it as RS03 and still got the total of 58.00 exactly right. If I’d checked only the amount, I’d have missed the error. I maintain vlm-eval . I used it to compare two runs on ten synthetic invoices from Field Cards . I asked for the invoi"
     },
     {
+      "id": "7252d5d1931bd6c3c9181002df32c84a8c08077b47cd0b3679e44aa234a49745",
+      "title": "Release v0.32.0-nightly.20261226.5f94f7f4",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0-nightly.20261226.5f94f7f4",
+      "source": "Qwen Code Releases",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-26T22:01:31Z",
+      "score": 7,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "What's Changed test(serve): pin conflict recovery classification for member send_message funnel by @yiliang114 in #22549 test(managed-agent): gate FG12d inherited-stdout drain past 5 s timeout by @yiliang114 in #22536 feat(qwen): Write providers and model routing back under the 0"
+    },
+    {
       "id": "2065b5da96ec01cdb3872aee3170f821dcb77b2f593abfdcc85d1b5c077881d2",
       "title": "ChatGPT Pro – Persistent Performance Degradation Across ChatGPT and Codex – Request for Human Technical Review",
       "url": "https://community.openai.com/t/chatgpt-pro-persistent-performance-degradation-across-chatgpt-and-codex-request-for-human-technical-review/1449223",
@@ -1199,6 +1214,21 @@
       "snippet": "Hi everyone, I’m working on a technical comparison of tools that help teams coordinate AI agents alongside developers and existing project-management systems. One of the tools I’d like to include is Sharkly.ai , a shared workspace where people, individual AI agents, and agent cre"
     },
     {
+      "id": "35a75cd4d3158323c0fd726588c7c8ef3cbc363c13ca85f302c9ced3b7dce75c",
+      "title": "Release v0.32.0",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
+      "source": "Qwen Code Releases",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-26T07:14:03Z",
+      "score": 3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Highlights See the complete change list below. Breaking Changes Breaking: Serve no longer copies Skills per turn and runs them from installed paths, preserving relative imports and normal discovery, permissions, and hooks. ( #22323 ) by @chiga0 Complete Change List Features feat("
+    },
+    {
       "id": "b819a18b1419f75e862c257ec2fb80855822921af40c30fe4b0cd9ce9fd6f21c",
       "title": "*From individual AI interactions to structured collaboration between multiple intelligent systems.*",
       "url": "https://discuss.huggingface.co/t/from-individual-ai-interactions-to-structured-collaboration-between-multiple-intelligent-systems/194683",
@@ -1227,6 +1257,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "An update to Mistral's coding agent Vibe has pushed Mistral 5 Nano from 31 to 42 points on the Artificial Analysis Coding Agent Index. The article Mistral 5 Nano jumps 11 points in coding agent test after Vibe update appeared first on The Decoder ."
+    },
+    {
+      "id": "f807ea11919ebf4adb753565d74ad33eb6089f213cd815d15b3724964579a8a4",
+      "title": "Qwen Code Desktop v0.32.0",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.32.0",
+      "source": "Qwen Code Releases",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-26T07:48:04Z",
+      "score": 2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "What's Changed ci(sdk): gate releases on credential-free integration tests by @wufei-png in #18909 perf(serve): bound session archive and delete batch concurrency by @wenshao in #22152 fix(web-shell): keep subscription drafts aligned with the selected workspace by @liuxuely0626 i"
     },
     {
       "id": "004ddbda82224e9391b67e09aa5cdde5dafb20374069f16e3fcd676b00034cd4",
@@ -1306,6 +1351,21 @@
       "snippet": "Alibaba has released HappyShrimp 2.0, an AI music model that mimics singing voices from reference recordings and generates songs up to ten minutes long. The article Alibaba says its new AI music model HappyShrimp 2.0 can copy a singer&#039;s voice, accent and all appeared first o"
     },
     {
+      "id": "22226514472565d9d6f5d93a413bfce9b0bf0864eccfbe0a47a3a3e61cfb313e",
+      "title": "SDK TypeScript Release v0.1.62",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.62",
+      "source": "Qwen Code Releases",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-26T07:46:39Z",
+      "score": 1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Bundled CLI Version This SDK release bundles CLI version: 0.32.0 Source: CLI built from source (same branch/ref as SDK) Bundled CLI Version This SDK release bundles CLI version: 0.31.1 Source: latest stable CLI from npm Bundled CLI Version This SDK release bundles CLI version: 0."
+    },
+    {
       "id": "f62709b77ef29ff4689a92ff8a1a8b6f42f9e22b24365460cc4a0ede81097b8f",
       "title": "Thoughts from economist Josh Gans on writing many papers using AI, including the incompatibility between how…",
       "url": "https://bsky.app/profile/emollick.bsky.social/post/3n5kgr2xnt226",
@@ -1336,6 +1396,21 @@
       "snippet": "v0.36.0 Highlights This release features 1,055 commits from 427 contributors (107 new)! New models &amp; multimodal support : Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes ( #71659 , #71866 , #60650 , #74366 ); Amazon-FMR Ergo on NVIDIA"
     },
     {
+      "id": "4800d28e6945b389a81a482e869222d80281607214c465fab905006bf0289657",
+      "title": "v2.0.0rc1: 1st candidate for 2.0.0 release.",
+      "url": "https://github.com/mistralai/mistral-common/releases/tag/v2.0.0rc1",
+      "source": "Mistral Common Releases",
+      "other_links": [],
+      "category": "open-source",
+      "published_at": "2026-12-17T13:33:07Z",
+      "score": 1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "What's Changed Document local check commands in AGENTS.md by @juliendenize in #439 Add TokenizerVersion.has_tools and uses_pre_v11_tool_format for external tool dispatch by @juliendenize in #434 test: migrate Tekken backend coverage by @juliendenize in #301 Migrate protocol conve"
+    },
+    {
       "id": "aebbfcc22f9e39429d85af5908934ffd97580d747bc815489850a100adeca17b",
       "title": "GLM-5.4 is now available on Mistral Cloud, on day zero.",
       "url": "https://mistral.ai/news/glm-5-4",
@@ -1364,6 +1439,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Comments"
+    },
+    {
+      "id": "21b6b4dba74417d32677a88eaa092a22c808328c2a9900a0faa4b7fe777d3ad5",
+      "title": "Qwen Code Bun AOT Preview bun-aot-preview-v0.31.1",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.31.1",
+      "source": "Qwen Code Releases",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-25T16:06:42Z",
+      "score": 0,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Opt-in Bun AOT preview archives for Linux x64 (glibc) , Linux arm64 (glibc) , and macOS arm64 (Apple Developer ID Hardened Runtime signed and notarized) , built from 283d97156aa18ffaaf4cd0ee9ac01cd4ac1c1acc (CLI version 0.31.1 , Bun 1.5.0 ). This prerelease uses an isolated bun-a"
     },
     {
       "id": "414d06010e291d0430e7f8a7be5f09597a9e9b36750a517009b8534793c7f04b",
@@ -1471,6 +1561,25 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "We’re publishing two technical reports on our process for alignment. One provides an overview of our alignment training methods, and the other describes our alignment evaluations."
+    },
+    {
+      "id": "ef6d24433fd1899acf5632c9c8996cb426fbcfda45b23271dd0368b7202531d6",
+      "title": "Ollama Releases v0.40.26",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+      "source": "Ollama Releases",
+      "other_links": [
+        "https://github.com/ollama/ollama/releases/tag/v0.40.26-rc1",
+        "https://github.com/ollama/ollama/releases/tag/v0.40.26-rc0",
+        "https://github.com/ollama/ollama/releases/tag/v0.40.25"
+      ],
+      "category": "open-source",
+      "published_at": "2026-12-19T21:04:12Z",
+      "score": 0,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "What's Changed More reliable tool calling with Muse Glimmer 1.0 and 1.5 ( #20728 , #20855 ) Faster responses in Claude Code on the MLX runner: the prompt cache is now kept when a client edits a reply before sending it back ( #20855 ) Faster streaming of long responses through the"
     },
     {
       "id": "09d3ebbba61fcb1493b5261aae41bb310f31bbe913343d1e8d4692e79b40b606",
@@ -1931,6 +2040,21 @@
       "snippet": "Hi, I&#8217;m Sebastian Raschka. December 2026 LLM Research Roundup"
     },
     {
+      "id": "3db5a452fa2a1039bf9808a09efcf8b3dae86bc34b391f47042a5c6747a53baf",
+      "title": "v0.40.25-rc0: Add muse-glimmer-1.5 (#20680)",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25-rc0",
+      "source": "Ollama Releases",
+      "other_links": [],
+      "category": "open-source",
+      "published_at": "2026-12-19T07:55:59Z",
+      "score": -1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "mlxrunner: support Muse Glimmer 1.5 Normalize Hugging Face embeddings after lookup and use split-half RoPE for text and vision. Respect the vision position indexing flag while retaining the original flat checkpoint layout. Select the Glimmer 1.5 renderer for numeric reasoning bud"
+    },
+    {
       "id": "01e93580bc305207fd6e8c10d619ff052af14c2cd609e1d7d4559323e2e9918f",
       "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
       "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo",
@@ -1989,6 +2113,36 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "FlashProve is our open-source research prototype for proving that an AI provider's replies are consistent with the model it committed to. This release adds a faster prover, longer contexts, architecture hiding, and steps toward floating-point proofs."
+    },
+    {
+      "id": "1bb506b92f2602d8b925af30f0c57297d1043a0a830b8eafb6f4ab2aa0630f2c",
+      "title": "python - v3.12.0 - 2026-12-14 15:09:59",
+      "url": "https://github.com/mistralai/client-python/releases/tag/v3.12.0",
+      "source": "Mistral Python SDK Releases",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-16T08:54:24Z",
+      "score": -1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Generated by Speakeasy CLI 2026-12-14 14:31:14 Generated SDK baseline differences The published SDK or generator baseline differs from the baseline used by the OpenAPI changelog. Generated surface details Stable type changes Changed types or signatures on the stable surface (5):"
+    },
+    {
+      "id": "b9fb04fb88d6accb54f39461a2ad950202fc2ebb96c79269c5d5f0900c61d6d7",
+      "title": "python - v3.11.0 - 2026-12-01 21:51:14",
+      "url": "https://github.com/mistralai/client-python/releases/tag/v3.11.0",
+      "source": "Mistral Python SDK Releases",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-16T08:54:22Z",
+      "score": -1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Generated by Speakeasy CLI 2026-12-01 21:19:13 Generated SDK baseline differences The published SDK or generator baseline differs from the baseline used by the OpenAPI changelog. Generated surface details Stable compatibility changes Now required on an existing stable model (1):"
     },
     {
       "id": "a373acac624b945f3de5b31eecc98096805071fd79554992bb2eca1b76f1660d",
@@ -2302,6 +2456,21 @@
       "snippet": "The problem Shop owners ask us for an AI agent that does the dull work: add a hundred products, fix prices, write descriptions, move stock between warehouses. Agents like Claude Code and Codex can do that now. They read instructions, call an API and check the result. The hard par"
     },
     {
+      "id": "3b941386373cc6b5a536c21b1093dc7b9175579dc01f2fe41daf48e7aafec34d",
+      "title": "Testing a free remote MCP server for Elo maths with langchain-mcp-adapters",
+      "url": "https://forum.langchain.com/t/testing-a-free-remote-mcp-server-for-elo-maths-with-langchain-mcp-adapters/5923",
+      "source": "LangChain Forum",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-23T18:54:56Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "I maintain ChessMoveCalc, a free chess site, and I recently exposed its rating maths as a small read-only remote MCP server. I wanted to check how well it plugs into a LangChain agent, so I tested it with langchain-mcp-adapters and I am sharing the result in case it saves someone"
+    },
+    {
       "id": "e48b6909a7963bfd6c4df4980deaaa3eba6125dc46175059e0b0105665149cc8",
       "title": "GLM 5.4 (their looped model) was sort of seen as a dud, but hey, the weights just dropped! Great to have more…",
       "url": "https://bsky.app/profile/natolambert.bsky.social/post/3n5dq4tsfrc2b",
@@ -2392,6 +2561,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Release: llm-anthropic 0.32 Added models claude-opus-5.6 and claude-sonnet-5.6 #110 Tags: llm , anthropic , claude"
+    },
+    {
+      "id": "1cfbc374f2633408aa6b943342ab24dfd0270353ba758916ad8d6af8d50b8c8a",
+      "title": "sdk-v1.25.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.25.0",
+      "source": "Anthropic TS SDK Releases",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-22T18:33:12Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Features api: add schema_enforcement_failed to the beta stop_details types api: add support for Claude Tag Bundle credentials and domains api: add support for creating and renaming Claude Tag Bundles api: add support for resumption and server timeouts Send the resumption-2026-10-"
     },
     {
       "id": "bcb138e2775990be6991134609da10ff5fd28a9a6e2fe1ffd80cf02ee21f8f94",
@@ -2934,6 +3118,26 @@
       "snippet": "We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI research and development."
     },
     {
+      "id": "b3339c7ce7d5546f03974984f01cda1200e157340ab0b107466d3e117894f5bd",
+      "title": "Google GenAI SDK Releases v3.12.0",
+      "url": "https://github.com/googleapis/python-genai/releases/tag/v3.12.0",
+      "source": "Google GenAI SDK Releases",
+      "other_links": [
+        "https://github.com/googleapis/python-genai/releases/tag/v3.11.1",
+        "https://github.com/googleapis/python-genai/releases/tag/v3.11.0",
+        "https://github.com/googleapis/python-genai/releases/tag/v3.10.0",
+        "https://github.com/googleapis/python-genai/releases/tag/v3.9.0"
+      ],
+      "category": "models",
+      "published_at": "2026-12-09T23:51:27Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "3.12.0 (2026-12-18) Features interactions: Update sdk model enum ( 63b31ea ) interactions: Update sdk model enum ( a2c9ff2 ) Bug Fixes Authenticate file downloads that use Google Cloud credentials ( feb5afa ) 3.11.1 (2026-12-16) Bug Fixes Remove unused Live Interactions fields fr"
+    },
+    {
       "id": "7d3073f1ab1a33d9ec2d8a38f7fb1739acd21dfbb2f7fd167a8c0fe51937ce6a",
       "title": "Gemini growth 📈, Anthropic OpenAI cryptography 🔒, harness bitter lesson 👨‍💻",
       "url": "https://tldr.tech/ai/2026-12-07",
@@ -3296,6 +3500,21 @@
       "snippet": "Knowledge distillation (KD) typically transfers knowledge by matching paired teacher and student representations or predictions, overlooking potential variations in the predictability of teacher knowledge from student representations. In this paper, we reformulate KD as a conditi"
     },
     {
+      "id": "958690f55a329718736379ac70931bd57e1feca5b21b442a90bb4ceb8fd86365",
+      "title": "MCP adapters: support MCP Events (SEP-3415) now that @modelcontextprotocol/client 2.6.0 ships it",
+      "url": "https://forum.langchain.com/t/mcp-adapters-support-mcp-events-sep-3415-now-that-modelcontextprotocol-client-2-6-0-ships-it/5915",
+      "source": "LangChain Forum",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-23T18:54:34Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "@langchain/mcp-adapters can call an MCP server’s tools, but it can’t receive the server’s events. MCP Events (SEP-3415) lets a server tell a client that something happened: a new email, a PR review, a failed deploy. The client can poll, hold a push stream, or take webhook deliver"
+    },
+    {
       "id": "50c071a9339e789542ade70114bbe1a2a4db2f4372ba2fe214687107a0a43f72",
       "title": "I showed OpenAI’s SkyDive my Steam library & asked it to pick a game & it chose a random arena auto battler…",
       "url": "https://bsky.app/profile/emollick.bsky.social/post/3n5dxmc2egs2x",
@@ -3399,6 +3618,68 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Determining the optimal convergence rate of adaptive gradient descent is a fundamental problem in first-order optimization. For smooth convex minimization, the Silver Stepsize Schedule attains the optimal worst-case rate Θ(T^{-s}) among deterministic schedules fixed in advance, w"
+    },
+    {
+      "id": "d9a21b04e716bf21afd9796fd39ea3102d329cf9e9df05fc415f4c4d98825182",
+      "title": "foundry-sdk-v1.2.3",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/foundry-sdk-v1.2.3",
+      "source": "Anthropic TS SDK Releases",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-22T18:33:13Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Bug Fixes client: hide the methods that a cloud platform lacks from its client Documentation use Claude Sonnet 5.6 in examples"
+    },
+    {
+      "id": "a98ed0331b82d03470668392f3862cd89d204c19cb6b4e61914ed8dc15856c66",
+      "title": "bedrock-sdk-v1.4.2",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/bedrock-sdk-v1.4.2",
+      "source": "Anthropic TS SDK Releases",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-22T18:33:13Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Documentation use Claude Sonnet 5.6 in examples"
+    },
+    {
+      "id": "31f5039f27ee809e86f062a7904af5356cfedee1465868b29e73d9183b9c280c",
+      "title": "vertex-sdk-v1.2.3",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/vertex-sdk-v1.2.3",
+      "source": "Anthropic TS SDK Releases",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-22T18:33:12Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Bug Fixes vertex: don't repeat the version in the URL of a raw request Chores internal: only remove a repeated version from the URL of raw requests on Vertex Documentation use Claude Sonnet 5.6 in examples"
+    },
+    {
+      "id": "8c5cdd962aa40cff00a6dc3cb6529ec8620ee8485c63a4b9cf924da6c1b51c0a",
+      "title": "python - v3.14.0 - 2026-12-22 12:16:08",
+      "url": "https://github.com/mistralai/client-python/releases/tag/v3.14.0",
+      "source": "Mistral Python SDK Releases",
+      "other_links": [
+        "https://github.com/mistralai/client-python/releases/tag/v3.13.0"
+      ],
+      "category": "models",
+      "published_at": "2026-12-22T16:26:07Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "API changes Beta API changes Removed beta operations: sdk.beta.observability.evaluations.runs.compare() . Changed field request in sdk.beta.observability.evaluations.runs.compute_statistics() and sdk.beta.observability.evaluations.records.search() . Changed field error in sdk.bet"
     },
     {
       "id": "0c89e27ef4b0a8f79835fc9ec343253c938b4d73f834022269ef163d5e0f2805",
@@ -3856,6 +4137,21 @@
       "snippet": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 DeepSeek V4.1 Flash 1214: https://api-docs.deepseek.com/news/news261214/ Sources: https://x.com/stevibe/status/2132463675219091664 https://x.com/Dav338876/status/2132498350578581585 https://x.co"
     },
     {
+      "id": "21277dc7adfb838ec8b3934067681a73a90f63f18dac00a09b9014d314439a2c",
+      "title": "python - v3.10.0 - 2026-11-30 14:46:20",
+      "url": "https://github.com/mistralai/client-python/releases/tag/v3.10.0",
+      "source": "Mistral Python SDK Releases",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-16T08:54:21Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Generated by Speakeasy CLI 2026-11-30 14:42:00 API changes Schema changes Added enum values destination_already_exists and destination_not_found across beta observability datasets, beta observability datasets records, beta observability evaluations, beta observability evaluations"
+    },
+    {
       "id": "351681e7d4a706c0051b8cd7d1be79b93ca8acd9a13aa38c6528fb4c8ae517d4",
       "title": "Gemini Decision 2 🧠, Lyria 4 🎵, Beal proof 🧮",
       "url": "https://tldr.tech/ai/2026-12-16",
@@ -4171,6 +4467,21 @@
       "snippet": "Our first version of technical best practices cover monitoring, transparency on AI R&amp;D acceleration and risk documentation for high-stakes activities."
     },
     {
+      "id": "87e1e6c25fca28f47e6109722d9e80bcc36248e2c3cbe32287100a77196abf5b",
+      "title": "fa4-v4.0.0.beta43",
+      "url": "https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta43",
+      "source": "FlashAttention Releases",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-09T08:15:55Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "What's Changed [FA2] Guard zero seqlen_q/seqlen_k before CUDA kernel launches by @doubl3surprise in #3282 [CuTe, SM100] Add an FP32-normalizer option for native MXFP8 PV by @drisspg in #3023 [CuTe, SM100] Compute the rounded-P PV normalizer with a ones MMA by @drisspg in #3024 [C"
+    },
+    {
       "id": "4eaa57ad94781641073fec2ab0f56ecaf7ee590fd98d0e11ae885f757c0f6c6c",
       "title": "Nano Banana 3 🍌, Muse Ember 1.1 🔥, State of AI 📊",
       "url": "https://tldr.tech/ai/2026-12-09",
@@ -4334,6 +4645,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "We used AI to take a sharper measure of the safety margin of AEGIS-128L, a fast industry-standard cipher. We beat the best published cryptanalysis results on two distinct fronts: Our attacks went further into the cipher than earlier published work, and they needed only a tiny fra"
+    },
+    {
+      "id": "e40ea5715001cbff767b8ad00b5f7f7f7b1349a85e213df6a9e18cba8f9bba53",
+      "title": "fa4-v4.0.0.beta42",
+      "url": "https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta42",
+      "source": "FlashAttention Releases",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-02T08:16:30Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "What's Changed [CuTe, SM120] Tune BF16/FP16 forward default tiles by @joeyearsley in #2998 [CuTe, SM80] Skip KV blocks left of the local window in forward by @xm-gui in #2954 [FA4][Bugfix] Base ragged TMA stores one extent before the tensor, not 2**30 rows by @drisspg in #3218 [C"
     },
     {
       "id": "efd22f243bbc44b89f7bad858ce0c0354d2afa0758ae22e2d325f268d8bd35bb",
@@ -4734,6 +5060,21 @@
       "snippet": "General Science"
     },
     {
+      "id": "06023547132324b9b484ed36cff36f07bba67def8cc2571d699017e478a9f967",
+      "title": "fa4-v4.0.0.beta45",
+      "url": "https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta45",
+      "source": "FlashAttention Releases",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-23T08:12:12Z",
+      "score": -4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "What's Changed [CuTe, SM90] Skip redundant V descriptor updates in local forward by @YYuJLiu in #3249 [CuTe, SM120] Add head_dim=512 forward and (128, 512) GQA MLA decode for SM120/SM121 by @lucianommartins in #3342 [CuTe] Opt in to QuACK's mixed const_expr if rewrite by @Johnson"
+    },
+    {
       "id": "97093d65c0122c62d59ee4a4c882acee46ac7e5be36515989e0f43dcff4c3d2c",
       "title": "There exists a type of scientific diagram called a \"horrendogram\" whose point is not to clarify something,…",
       "url": "https://bsky.app/profile/emollick.bsky.social/post/3n5ct2pafqs2x",
@@ -4822,6 +5163,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Led by Opus 5.6, things are changing fast"
+    },
+    {
+      "id": "6521c00289309ecf559345dd81b245027f3856c122fc0914dfc71355d4373b9e",
+      "title": "aws-sdk-v1.2.3",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/aws-sdk-v1.2.3",
+      "source": "Anthropic TS SDK Releases",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-21T19:31:54Z",
+      "score": -4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Chores internal: share the AWS sign-in code between the AWS and Bedrock clients"
     },
     {
       "id": "3accf315796b4b7a7557cd85bec5a56bd4956ac906a2e9fa55139595a7b32242",
@@ -5047,6 +5403,21 @@
       "why_it_matters": null,
       "term": null,
       "snippet": null
+    },
+    {
+      "id": "27bb32b6f212b5cea24c72f92ffb63e7fe58568f763238e1ce98e759aa5c2246",
+      "title": "fa4-v4.0.0.beta44",
+      "url": "https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta44",
+      "source": "FlashAttention Releases",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-16T08:14:20Z",
+      "score": -4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "What's Changed [CuTe][Bwd,Sm100] Skip the causal mask off the diagonal and use constant cluster destinations in the 2CTA pipelines by @Johnsonms in #3200 [CuTe][Bwd,Sm100] Materialize the LSE / dPsum smem addresses before the compute loop (causal 2CTA hdim 128) by @Johnsonms in #"
     },
     {
       "id": "21f8014500f758da61894386a45ede2866c5940745477e65c8f85b3c87fc53e6",
@@ -5377,6 +5748,36 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "I’ve been testing tool retries with LangGraph and a local Gitea server. One case caught my attention: the tool call fails, recovery checks for the write and finds nothing, then the original request commits afterward. Retrying at that point creates a duplicate. My current approach"
+    },
+    {
+      "id": "c49f59522d82e60c0514ed9626a0e109e88faecd994b80932503bd42b9c707c0",
+      "title": "Designing LangGraph workflows for long-running async video-to-video jobs",
+      "url": "https://forum.langchain.com/t/designing-langgraph-workflows-for-long-running-async-video-to-video-jobs/5920",
+      "source": "LangChain Forum",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-23T18:54:45Z",
+      "score": -5,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "When orchestrating multi-step media pipelines with LangGraph (prompt enhancement → asset validation → 10-20 minute GPU render → credit settlement/refund), what patterns do you prefer for durable state transitions and idempotent retries? In our browser video-to-video editor workfl"
+    },
+    {
+      "id": "d9a522b65fe1380aedf6a737b6f2e2019b2b0605d2c6601137aaaa51ec014feb",
+      "title": "Crash checks for checkpoint savers, a fuzzer and a TLA+ model of one superstep (6 bugs filed so far)",
+      "url": "https://forum.langchain.com/t/crash-checks-for-checkpoint-savers-a-fuzzer-and-a-tla-model-of-one-superstep-6-bugs-filed-so-far/5911",
+      "source": "LangChain Forum",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-23T18:54:16Z",
+      "score": -5,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "I spent the last weeks on what LangGraph persists when a write fails or the process dies mid-step, and put the tools in one repo (MIT): GitHub - SpiliosDimakopoulos/langgraph-tla: TLA+ model of LangGraph checkpoint, put_writes and resume, with pytest repros on real langgraph · Gi"
     },
     {
       "id": "d40e14f8f813f467088c50f65735a4658916effda7ce85d0f636ca4d75935b16",
