@@ -6,7 +6,10 @@ import React, {
   useMemo,
   useState,
 } from 'react';
+import { AppState } from 'react-native';
 import { FEED_URL, FETCH_TIMEOUT_MS } from './config';
+
+const AUTO_REFRESH_MS = 3 * 60 * 1000;
 import { FeedItem, FeedPayload, FeedSchema } from './schema';
 import {
   loadCachedFeed,
@@ -105,8 +108,18 @@ export function FeedProvider({ children }: { children: React.ReactNode }) {
       setReadIds(savedRead);
       await loadRemote(false);
     })();
+    const interval = setInterval(() => {
+      void loadRemote(false);
+    }, AUTO_REFRESH_MS);
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') {
+        void loadRemote(false);
+      }
+    });
     return () => {
       active = false;
+      clearInterval(interval);
+      sub.remove();
     };
   }, [loadRemote]);
 
