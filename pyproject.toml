@@ -14,7 +14,7 @@ dev = [
     "pytest>=8.0.0",
 ]
 x = [
-    "twscrape>=0.17.0",
+    "Scweet>=5.9.0",
 ]
 
 [tool.setuptools.packages.find]

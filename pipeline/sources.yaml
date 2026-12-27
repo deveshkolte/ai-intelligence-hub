@@ -385,17 +385,19 @@ sources:
     max_age_days: 2
     enabled: true
 
-  # Optional X (Twitter) collector via vladkens/twscrape.
-  # Requires burner account cookie in env/secret X_COOKIES ("auth_token=...; ct0=...").
-  # Skips cleanly when X_COOKIES is not set so the rest of the feed never fails.
+  # Optional X (Twitter) collector via Altimis/Scweet (MIT, v5.9.0+).
+  # Requires burner account auth_token in secret X_AUTH_TOKEN or X_COOKIES ("auth_token=...").
+  # Skips cleanly when unset so the rest of the feed never fails.
   # 52 curated AI researchers, lab leaders, open-source builders, and educators.
   - id: x-ai-voices
     name: X (AI Voices)
-    type: x_twscrape
+    type: x_scweet
     category: people
     weight: 5
     cookie_env: X_COOKIES
+    token_env: X_AUTH_TOKEN
     max_per_handle: 2
+    max_items: 60
     delay_sec: 2.0
     handles:
       # Founders & lab leaders

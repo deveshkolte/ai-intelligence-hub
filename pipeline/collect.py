@@ -2,11 +2,9 @@
 
 from __future__ import annotations
 
-import asyncio
 import hashlib
 import os
 import re
-import tempfile
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -463,85 +461,80 @@ def _collect_deprecation_page(
     return items, merged_state
 
 
-def _collect_x_twscrape(src: dict[str, Any]) -> list[RawItem]:
-    """Fetch recent posts from curated AI accounts via vladkens/twscrape.
-
-    Requires a burner X account cookie string ("auth_token=...; ct0=...") in the
-    env var named by `cookie_env` (default: X_COOKIES). Never stores cookies on disk
-    outside a temporary SQLite file deleted right after the fetch.
-    """
+def _extract_auth_token(src: dict[str, Any]) -> str:
+    token_env = src.get("token_env", "X_AUTH_TOKEN")
+    direct = os.getenv(token_env, "").strip()
+    if direct:
+        return direct
     cookie_env = src.get("cookie_env", "X_COOKIES")
     cookies = os.getenv(cookie_env, "").strip()
     if not cookies:
+        return ""
+    match = re.search(r"auth_token=([^;\s]+)", cookies)
+    return match.group(1) if match else cookies
+
+
+def _collect_x_scweet(src: dict[str, Any]) -> list[RawItem]:
+    """Fetch recent posts from curated AI accounts via Altimis/Scweet (v5.9.0+).
+
+    Requires a burner X account auth_token in X_AUTH_TOKEN (or X_COOKIES containing
+    "auth_token=..."). Never stores credentials in repo or state.
+    """
+    auth_token = _extract_auth_token(src)
+    if not auth_token:
         raise RuntimeError(
-            f"{cookie_env} secret not set — add burner X cookie (auth_token=...; ct0=...) to enable"
+            "X_AUTH_TOKEN / X_COOKIES secret not set — add burner X auth_token to enable Scweet"
         )
 
     try:
-        from twscrape import API  # type: ignore[import-not-found]
+        from Scweet import Scweet  # type: ignore[import-not-found]
     except ImportError as exc:
         raise RuntimeError(
-            "twscrape not installed — install optional extra with `pip install -e '.[x]'`"
+            "Scweet not installed — install optional extra with `pip install -e '.[x]'`"
         ) from exc
 
     handles: list[str] = [str(h).lstrip("@").strip() for h in (src.get("handles") or []) if str(h).strip()]
-    max_per_handle = int(src.get("max_per_handle", 2))
-    delay_sec = float(src.get("delay_sec", 2.0))
+    max_items = int(src.get("max_items", 60))
     category = src.get("category", "people")
     weight = int(src.get("weight", 5))
     name = src.get("name", "X (AI Voices)")
     source_id = src.get("id", "x-ai-voices")
 
-    async def _fetch_async() -> list[RawItem]:
-        collected: list[RawItem] = []
-        with tempfile.TemporaryDirectory(prefix="twscrape_") as tmpdir:
-            db_path = os.path.join(tmpdir, "accounts.db")
-            api = API(db_path)
-            await api.pool.add_account(
-                username="aih_burner",
-                password="unused_cookie_mode",
-                email="burner@example.invalid",
-                email_password="unused_cookie_mode",
-                cookies=cookies,
-            )
-            await api.pool.login_all()
-            for idx, handle in enumerate(handles):
-                if idx > 0 and delay_sec > 0:
-                    await asyncio.sleep(delay_sec)
-                user = await api.user_by_login(handle)
-                if not user:
-                    continue
-                fetched = 0
-                async for tweet in api.user_tweets(user.id, limit=max(5, max_per_handle * 2)):
-                    if getattr(tweet, "retweetedTweet", None) is not None:
-                        continue
-                    text = strip_html(getattr(tweet, "rawContent", "") or "")
-                    if not text:
-                        continue
-                    tweet_id = str(getattr(tweet, "id", ""))
-                    if not tweet_id:
-                        continue
-                    url = f"https://x.com/{handle}/status/{tweet_id}"
-                    title = f"@{handle}: {text[:110]}{'…' if len(text) > 110 else ''}"
-                    ts = parse_timestamp(getattr(tweet, "date", None))
-                    collected.append(
-                        RawItem(
-                            title=title,
-                            url=url,
-                            source=name,
-                            source_id=source_id,
-                            category=category,
-                            weight=weight,
-                            published_at=ts,
-                            snippet=text[:500],
-                        )
-                    )
-                    fetched += 1
-                    if fetched >= max_per_handle:
-                        break
-        return collected
+    scweet = Scweet(auth_token=auth_token)
+    rows = scweet.get_profile_tweets(handles, limit=max_items, max_empty_pages=1) or []
+    collected: list[RawItem] = []
+    seen_ids: set[str] = set()
 
-    return asyncio.run(_fetch_async())
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        tid = str(row.get("tweet_id") or "").strip()
+        if not tid or tid in seen_ids:
+            continue
+        seen_ids.add(tid)
+        user = row.get("user") or {}
+        handle = str(user.get("screen_name") or "").lstrip("@").strip() or "x"
+        text = strip_html(str(row.get("text") or "")).strip()
+        if not text:
+            continue
+        url = str(row.get("tweet_url") or f"https://x.com/{handle}/status/{tid}")
+        if not is_safe_http_url(url):
+            continue
+        title = f"@{handle}: {text[:110]}{'…' if len(text) > 110 else ''}"
+        ts = parse_timestamp(row.get("timestamp"))
+        collected.append(
+            RawItem(
+                title=title,
+                url=url,
+                source=name,
+                source_id=source_id,
+                category=category,
+                weight=weight,
+                published_at=ts,
+                snippet=text[:500],
+            )
+        )
+    return collected
 
 
 def _collect_follow_builders_x(
@@ -737,8 +730,8 @@ def collect_all(
                 source_items = _collect_follow_builders_x(session, src, http_cfg)
             elif src_type == "ai_news_radar":
                 source_items = _collect_ai_news_radar(session, src, http_cfg)
-            elif src_type == "x_twscrape":
-                source_items = _collect_x_twscrape(src)
+            elif src_type == "x_scweet":
+                source_items = _collect_x_scweet(src)
             else:
                 raise ValueError(f"Unsupported source type: {src_type}")
             all_items.extend(source_items)
