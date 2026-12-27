@@ -67,14 +67,22 @@ def test_response_format_400_retries_without_json_mode(monkeypatch):
 
 
 def test_prune_stale_forum_noise():
-    sources = [{"name": "OpenAI Developer Forum", "exclude_keywords": ["request for free", "mfa lockout"]}]
+    sources = [
+        {
+            "name": "OpenAI Developer Forum",
+            "keywords": ["breaking", "deprecation", "api"],
+            "exclude_keywords": ["request for free", "mfa lockout"],
+        }
+    ]
     items = [
-        {"source": "OpenAI Developer Forum", "title": "Request for Free access", "snippet": ""},
-        {"source": "OpenAI Developer Forum", "title": "MFA lockout 2 weeks", "snippet": ""},
-        {"source": "OpenAI Developer Forum", "title": "Responses API breaking regression", "snippet": ""},
-        {"source": "OpenAI News", "title": "Request for Free tier details", "snippet": ""},
+        {"source": "OpenAI Developer Forum", "title": "Request for Free access", "snippet": "api", "published_at": "2026-12-27T01:00:00Z"},
+        {"source": "OpenAI Developer Forum", "title": "MFA lockout 2 weeks", "snippet": "api", "published_at": "2026-12-27T01:00:00Z"},
+        {"source": "OpenAI Developer Forum", "title": "Who Moderates the Moderators?", "snippet": "random drama", "published_at": "2026-12-27T01:00:00Z"},
+        {"source": "OpenAI Developer Forum", "title": "Responses API breaking regression", "snippet": "", "published_at": "2026-12-27T01:00:00Z"},
+        {"source": "OpenAI News", "title": "Future post", "snippet": "", "published_at": "2099-01-01T00:00:00Z"},
     ]
     kept = _prune_stale_forum_noise(items, sources)
     assert len(kept) == 2
     assert kept[0]["title"] == "Responses API breaking regression"
     assert kept[1]["source"] == "OpenAI News"
+    assert kept[1]["published_at"] < "2099-01-01T00:00:00Z"

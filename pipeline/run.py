@@ -81,20 +81,36 @@ def _load_daily_budget(state: dict[str, Any], today_utc: str) -> tuple[int, dict
 
 
 def _prune_stale_forum_noise(items: list[dict[str, Any]], sources: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Apply current source exclude_keywords to cached forum items so old spam purges immediately."""
-    excludes_by_name: dict[str, list[str]] = {}
+    """Apply current source keywords, exclude_keywords, and future-date clamp to cached items."""
+    rules_by_name: dict[str, tuple[list[str], list[str]]] = {}
     for src in sources:
+        kw = [str(k).lower() for k in (src.get("keywords") or [])]
         ex = [str(k).lower() for k in (src.get("exclude_keywords") or [])]
-        if ex:
-            excludes_by_name[src.get("name", "")] = ex
-    if not excludes_by_name:
-        return items
+        if (kw or ex) and "forum" in src.get("name", "").lower():
+            rules_by_name[src.get("name", "")] = (kw, ex)
+
+    now_dt = datetime.now(timezone.utc)
+    now_iso = now_dt.isoformat().replace("+00:00", "Z")
     kept: list[dict[str, Any]] = []
     for it in items:
-        ex = excludes_by_name.get(it.get("source", ""))
-        if ex:
+        # Clamp legacy future-dated cached items (e.g. AllenAI 2026-12-31).
+        pub = str(it.get("published_at") or "")
+        if pub:
+            try:
+                dt = datetime.fromisoformat(pub.replace("Z", "+00:00"))
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                if dt > now_dt:
+                    it["published_at"] = now_iso
+            except ValueError:
+                pass
+        rules = rules_by_name.get(it.get("source", ""))
+        if rules:
+            kw, ex = rules
             hay = f"{it.get('title', '')} {it.get('snippet', '')}".lower()
-            if any(bad in hay for bad in ex):
+            if ex and any(bad in hay for bad in ex):
+                continue
+            if kw and not any(good in hay for good in kw):
                 continue
         kept.append(it)
     return kept

@@ -1,46 +1,91 @@
 # AI Intelligence Hub
 
-Personal AI news aggregation pipeline and Android reader app. Collects wide from 21 verified sources, deduplicates and ranks deterministically without burning LLM tokens, scores/enriches only the top items under a hard request cap, and serves a static Schema v1 `feed.json` to an Expo + TypeScript app.
+A free, zero-server **AI news aggregator, LLM triage pipeline, and Expo Android reader app**. Collects from **64 active sources** (official AI labs, GitHub Releases, arXiv, Hugging Face, Hacker News, Lobsters, Bluesky, curated builder digests, and model deprecation pages), deduplicates across 4 layers, batch-scores under per-provider free-tier daily budgets (**Groq `80/day` + OpenRouter `40/day`**), and publishes a static Schema v1 `feed.json` on GitHub Pages.
 
-> **No backend server. No database. No login. Free tools only.**
+> **No server. No database. No login. No paid APIs.**
+
+## Live Feed
+
+- **JSON Feed (Schema v1):** `https://deveshkolte.github.io/ai-intelligence-hub/feed.json`
+- **Schedule:** Twice daily via GitHub Actions (`37 21 * * *` and `17 1 * * *` UTC, second run skipped if feed `< 12h` old) + manual dispatch.
 
 ## Architecture
 
 ```text
-21 Verified Sources (RSS/Atom, GitHub Releases, HF APIs, arXiv, HN, Deprecation Page)
+64 Active Sources (Labs, GitHub Releases, arXiv, HF APIs, HN, Lobsters, Bluesky, Forums, Deprecations)
         │
         ▼
-  pipeline/collect.py     (timeouts, retries/backoff, per-source health isolation)
+  pipeline/collect.py     (timeouts, retries, Bluesky title synthesis, YouTube Shorts filter,
+        │                  header-aware deprecation parser, keyword/exclude filters, STALE tracking)
+        ▼
+  pipeline/process.py     (4-layer dedupe: canonical URL SHA-256, arXiv ID, SequenceMatcher,
+        │                  token-Jaccard similarity; 30-day state cache; final rank score)
+        ▼
+  pipeline/summarize.py   (batch scoring 5 items/req, JSON mode, Groq -> OpenRouter fallback,
+        │                  per-provider daily caps 80+40, prompt-injection defense, headline cap 6.0)
+        ▼
+  pipeline/export.py      (atomic Schema v1 feed.json, mass-failure guard keeps previous feed)
         │
         ▼
-  pipeline/process.py     (canonical URL dedupe, sha256 ID, capped age decay, 30-day cache)
+  GitHub Actions ──► data branch (state.json + feed.json) ──► GitHub Pages
         │
         ▼
-  pipeline/summarize.py   (Groq primary → OpenRouter fallback → plain snippet; hard cap 80 req/run)
-        │
-        ▼
-  pipeline/export.py      (atomic Schema v1 write, preserves previous feed on mass failure)
-        │
-        ▼
-  GitHub Actions (daily 01:17 UTC) ──► data branch (state.json + feed.json)
-        │
-        ▼
-  GitHub Pages (feed.json) ──► Expo Android App (zod validation, FlashList, offline cache)
+  Expo SDK 58 Android App (TypeScript, Expo Router, Zod v4, FlashList, AsyncStorage offline cache)
 ```
 
-## Features
+## Key Features
 
 ### Pipeline (`pipeline/`)
-- **21 live sources** verified HTTP 200: OpenAI News, Google DeepMind, Google Research, NVIDIA Dev Blog, Meta Engineering ML, Anthropic/Mistral/DeepSeek/Qwen GitHub releases, Simon Willison, Hugging Face Blog, Lilian Weng, Interconnects, Ahead of AI, 2 YouTube feeds, HF Daily Papers, HF Trending Models, arXiv (`cs.AI`/`cs.CL`/`cs.LG` with `3s` delay), Hacker News (`min_points: 30`), and Groq deprecation-page hash watch.
-- **Strict LLM budget:** Concurrency `1`, `7s` throttle, top `30` scored with per-source diversity cap (`5`), top `10` enriched, hard stop at `80` requests/run (counting retries and fallback calls).
-- **Security:** Prompt-injection instructions treating article text as untrusted data, strict JSON output validation, `http/https`-only URL enforcement, HTML stripped before storage, and `[AI summary]` / `[AI summary — headline only]` labeling.
-- **Minimal footprint:** Only 3 runtime dependencies (`feedparser`, `requests`, `pyyaml`).
+- **Minimal core dependencies:** Only `feedparser`, `requests`, and `pyyaml` (pinned in `requirements.txt`). Optional extras: `.[x]` (`Altimis/Scweet` for direct X scraping with a burner `X_AUTH_TOKEN`), `.[scrape]` (`crawl4ai`, `crawlee` for JS-rendered article excerpts).
+- **Primary-source coverage:** OpenAI, Google DeepMind, Google Research, NVIDIA, Meta Engineering ML, Anthropic, Mistral, Cohere, AllenAI, Mila, UK AISI, plus active GitHub Releases (`openai-python`, `anthropic-sdk-python`/`typescript`, `google-genai`, `mistralai/client-python`, `transformers`, `vllm`, `sglang`, `ollama`, `llama.cpp`, `flash-attention`, `langchain`, `qwen-code`).
+- **Research & community:** arXiv (`cs.AI`, `cs.CL`, `cs.LG` with `3s` delay), Hugging Face Daily Papers & Trending Models, Hacker News (`min_points: 30`), Lobsters (`ai`, `ml`), Bluesky native RSS, Discourse forums (keyword + exclusion filtered), Latent Space, The Decoder, Ben's Bites, and `follow-builders` X/podcast digests.
+- **Structured deprecation alerts:** Header-aware HTML table parser for **Groq**, **OpenAI**, and **Anthropic** deprecation tables + **OpenAI Status RSS**. Alerts are locked strictly to official sources (zero random news pollution).
+- **Per-provider free-tier LLM budget:** Batch scores `5` items per request (`~16 reqs/run`). Tracks `groq` (`80/day`) and `openrouter` (`40/day`) separately in `state.json` — automatically switching to OpenRouter `liquid/lfm-3-1.7b:free` when Groq hits its cap.
+- **Security & reliability:** Untrusted article text prompt guard, strict JSON validation (`response_format: json_object` with HTTP 400 fallback), `http/https`-only URL enforcement, HTML stripped before export, SHA-pinned GitHub Actions, and `pytest` gate (**46 unit tests**).
 
-### Mobile App (`app/`)
-- Built with **Expo (SDK 58)**, **TypeScript**, **Expo Router**, **Zod**, **FlashList**, and **AsyncStorage**.
-- **6 screens:** `Brief` (top 10), `All` (search + category filters), `Alerts` (deprecations/pricing), `Saved` (bookmarks), `Detail`, and `Source Health`.
-- Offline cache fallback, pull-to-refresh, read/unread state, bookmarks, loading/empty/offline/error states.
-- Safe Hermes-compatible `http/https`-only URL validation before opening external links. Never renders feed HTML.
+### Android App (`app/`)
+- **Poster-editorial OLED dark UI:** High-contrast `#000000` canvas, `#FCFCFC` ink, flat `#D304C7` fuchsia / `#7638FB` violet / `#B588FE` lilac accents, square geometry, crisp `Ionicons`, haptics, skeleton loading.
+- **6 screens:**
+  - **For you:** Hard-edged 50/50 split poster header + unlimited newest-first stream with `HIDE READ` pill toggle.
+  - **Explore:** Full search, **`LATEST` / `TOP`** sort toggle, **`24H` / `7D` / `30D` / `ALL`** freshness filters, category underline tabs, source filter drawer, result count, and one-tap `RESET`.
+  - **Alerts:** Official deprecations, shutdowns, and API outages (live unread badge).
+  - **Saved:** Offline bookmarks (live count badge).
+  - **Detail:** Specimen headline stage, full-width article CTA, AI summary + raw source excerpt, `WHY IT MATTERS`, `KEY TERM`, `SPECIFICATIONS & PROVENANCE` table, and cross-source links.
+  - **Source Health:** Live `OK` / `STALE` / `FAIL` counts, item counts, newest timestamp, and exact error diagnostics.
+- **Offline & safe:** Cache-busted fetch with `3`-minute & foreground auto-refresh (in-flight guarded), `AsyncStorage` offline cache, `36h` stale-feed warning, Hermes-safe `http/https` link gate, strict Zod v4 schema validation.
+
+## Quick Start
+
+### Run the Pipeline Locally
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install --no-deps -e .
+
+pytest                             # 46 passing unit tests
+python -m pipeline.run --dry-run   # fetch + dedupe + rank without LLM calls
+```
+
+Optional `.env` (gitignored):
+```text
+GROQ_API_KEY=...
+OPENROUTER_API_KEY=...
+X_AUTH_TOKEN=...   # optional, burner X account only for Altimis/Scweet
+```
+
+### Run the Android App (Expo Go)
+```bash
+cd app
+npm install
+npx expo start
+```
+
+### Build Standalone Android APK
+```bash
+cd app
+eas build -p android --profile preview
+```
 
 ## Feed Contract (Schema v1)
 
@@ -48,7 +93,16 @@ Personal AI news aggregation pipeline and Android reader app. Collects wide from
 {
   "schema": 1,
   "generated_at": "ISO-8601 UTC",
-  "health": [{ "source": "OpenAI News", "ok": true, "error": null }],
+  "health": [
+    {
+      "source": "OpenAI News",
+      "ok": true,
+      "error": null,
+      "status": "OK",
+      "item_count": 10,
+      "newest_at": "ISO-8601 UTC"
+    }
+  ],
   "items": [
     {
       "id": "sha256-of-canonical-url",
@@ -62,7 +116,8 @@ Personal AI news aggregation pipeline and Android reader app. Collects wide from
       "ai_score": 8.0,
       "summary": "[AI summary] ...",
       "why_it_matters": "...",
-      "term": "..."
+      "term": "...",
+      "snippet": "Plain text excerpt..."
     }
   ]
 }
@@ -70,37 +125,22 @@ Personal AI news aggregation pipeline and Android reader app. Collects wide from
 
 Allowed categories: `models`, `research`, `agents`, `tools`, `open-source`, `business`, `people`, `alerts`.
 
-## Local Development
+## Repository Layout
 
-### Pipeline
-```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
-pip install -e ".[dev]"
-
-pytest                                 # 16 unit tests
-python -m pipeline.run --dry-run       # fetch + rank without spending LLM quota
+```text
+pipeline/     Python aggregation, deduplication, LLM scoring, export, and diagnostics
+tests/        46 pytest unit tests covering parsing, dedupe, budgets, fallback, and schema
+app/          Expo SDK 58 + TypeScript + Expo Router Android reader app
+scripts/      Optional local MacBook runner for Altimis/Scweet
+.github/      SHA-pinned Actions workflow (test -> data branch -> GitHub Pages)
 ```
 
-Copy `.env.example` to `.env` (gitignored) and set `GROQ_API_KEY` / `OPENROUTER_API_KEY` to run with LLM scoring locally.
+## FAQ
 
-### Android App (Expo Go)
-```bash
-cd app
-npm install
-npx expo start
-```
-
-Scan the QR code with Expo Go on Android, or build a standalone APK with `eas build -p android --profile preview`.
-
-## Automation
-
-`.github/workflows/update-feed.yml` runs daily at `17 1 * * *` (~6:47 AM IST) and on manual dispatch:
-1. Runs `pytest`.
-2. Restores `state.json` and `feed.json` from the `data` branch.
-3. Runs the pipeline using `GROQ_API_KEY` and `OPENROUTER_API_KEY` from repository secrets.
-4. Saves updated state to the `data` branch and publishes `feed.json` to GitHub Pages.
+- **Does this require a paid server or database?** No. Everything runs on free GitHub Actions, GitHub Pages, Groq free tier, and OpenRouter free tier.
+- **Does it scrape X/Twitter by default?** No. Default sources are 100% zero-auth (official feeds, APIs, Bluesky, `follow-builders`). Direct X scraping via `Altimis/Scweet` is strictly optional.
+- **How are LLM API keys protected?** Stored exclusively in GitHub Actions secrets or local `.env` (gitignored) — never embedded in the mobile app bundle.
 
 ## License
 
-MIT — personal open-source project by [Devesh Kolte](https://github.com/deveshkolte).
+[MIT](LICENSE) — © 2026 [Devesh Kolte](https://github.com/deveshkolte)
