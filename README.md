@@ -5,7 +5,7 @@
 [![Tests](https://img.shields.io/badge/pytest-56%20passed-brightgreen.svg)](tests/)
 [![Feed](https://img.shields.io/badge/feed.json-Schema%20v1-D304C7.svg)](https://deveshkolte.github.io/ai-intelligence-hub/feed.json)
 
-A free, zero-server **AI news aggregator, LLM triage pipeline, and Expo Android reader app**. Collects from **64 active sources** (official AI labs, GitHub Releases, arXiv, Hugging Face, Hacker News, Lobsters, Bluesky, curated builder digests, and model deprecation pages), deduplicates across 4 layers, batch-scores under per-provider free-tier daily budgets (**Groq `80/day` + OpenRouter `40/day`**), and publishes a static Schema v1 `feed.json` on GitHub Pages.
+A free, zero-server **AI news aggregator, LLM triage pipeline, and Expo Android reader app**. Collects from **63 zero-auth sources** (official AI labs, GitHub Releases, arXiv, Hugging Face, Hacker News, Lobsters, Bluesky, curated builder digests, and model deprecation pages), deduplicates across 4 layers, batch-scores under per-provider free-tier daily budgets (**Groq `80/day` + OpenRouter `40/day`**), and publishes a static Schema v1 `feed.json` on GitHub Pages.
 
 > **No server. No database. No login. No paid APIs.**
 
@@ -27,7 +27,7 @@ A free, zero-server **AI news aggregator, LLM triage pipeline, and Expo Android 
 ## Architecture
 
 ```text
-64 Active Sources (Labs, GitHub Releases, arXiv, HF APIs, HN, Lobsters, Bluesky, Forums, Deprecations)
+63 Zero-Auth Sources (Labs, GitHub Releases, arXiv, HF APIs, HN, Lobsters, Bluesky, Forums, Deprecations)
         │
         ▼
   pipeline/collect.py     (timeouts, retries, Bluesky title synthesis, YouTube Shorts filter,
@@ -131,8 +131,9 @@ eas build -p android --profile preview
       "ai_score": 8.0,
       "summary": "[AI summary] ...",
       "why_it_matters": "...",
-      "term": "...",
-      "snippet": "Plain text excerpt..."
+      "term": "KV cache: stores attention keys/values to speed decoding.",
+      "snippet": "Plain text excerpt...",
+      "source_weight": 5
     }
   ]
 }
@@ -144,11 +145,19 @@ Allowed categories: `models`, `research`, `agents`, `tools`, `open-source`, `bus
 
 ```text
 pipeline/     Python aggregation, deduplication, LLM scoring, export, and diagnostics
-tests/        46 pytest unit tests covering parsing, dedupe, budgets, fallback, and schema
+tests/        56 pytest unit tests covering parsing, dedupe, budgets, fallback, and schema
 app/          Expo SDK 58 + TypeScript + Expo Router Android reader app
 scripts/      Optional local MacBook runner for Altimis/Scweet
 .github/      SHA-pinned Actions workflow (test -> data branch -> GitHub Pages)
+llms.txt      Machine-readable summary for LLM discovery
+CONTRIBUTING.md / SECURITY.md / LICENSE
 ```
+
+## Known Limitations
+- **No Reddit or cookie-free live X/Twitter scraping:** Optional extra `.[x]` supports `Altimis/Scweet` with a burner `X_AUTH_TOKEN` (disabled by default so public CI & `feed.json` stay green).
+- **Single-user personal reader:** No login, multi-user accounts, or cloud sync server.
+- **Public repo required for free Pages:** Flipping a fork private disables free GitHub Pages hosting.
+- **Not a replacement for primary docs:** Always verify breaking API changes at the linked official deprecation page.
 
 ## FAQ
 
