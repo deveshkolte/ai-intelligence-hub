@@ -531,7 +531,8 @@ sources:
     exclude_keywords: ["request for free", "verification fail", "phone verification", "lockout", "banned", "billing", "refund", "cancel subscription", "my account", "please help", "make my game", "free access", "plus user"]
     max_items: 8
     max_age_days: 7
-    enabled: true
+    # Disabled: returned 0 matching items (STALE) after strict quality filters.
+    enabled: false
 
   - id: langchain-forum
     name: LangChain Forum

@@ -12,7 +12,10 @@ from .collect import RawItem
 from .url_utils import canonicalize_url, is_safe_http_url, item_id_from_url
 
 _ARXIV_ID_RE = re.compile(r"\b(\d{4}\.\d{4,5})(?:v\d+)?\b")
-_VERSION_ONLY_RE = re.compile(r"^v?\d+(?:\.\d+){1,3}(?:[-+][A-Za-z0-9.]+)?$", re.IGNORECASE)
+_VERSION_ONLY_RE = re.compile(
+    r"^(?:[vbr]\d+(?:\.\d+){0,3}(?:[-+][A-Za-z0-9.]+)?|\d+(?:\.\d+){1,3}(?:[-+][A-Za-z0-9.]+)?)$",
+    re.IGNORECASE,
+)
 
 
 def extract_arxiv_id(url: str) -> str | None:

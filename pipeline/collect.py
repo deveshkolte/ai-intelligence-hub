@@ -743,6 +743,16 @@ def _collect_follow_builders_podcasts(
     return items
 
 
+def is_mostly_english(text: str) -> bool:
+    """Return False when text contains significant CJK/non-Latin scripts."""
+    if not text:
+        return True
+    non_ascii_letters = sum(1 for ch in text if "\u4e00" <= ch <= "\u9fff" or "\u3040" <= ch <= "\u30ff" or "\uac00" <= ch <= "\ud7af")
+    if non_ascii_letters >= 4:
+        return False
+    return True
+
+
 def _collect_ai_news_radar(
     session: requests.Session,
     src: dict[str, Any],
@@ -759,7 +769,7 @@ def _collect_ai_news_radar(
     rows = data.get("items_ai") or data.get("items") or []
     max_items = int(src.get("max_items", 15))
     items: list[RawItem] = []
-    for row in rows[:max_items]:
+    for row in rows:
         if not isinstance(row, dict):
             continue
         url = str(row.get("url") or row.get("link") or "")
@@ -769,6 +779,8 @@ def _collect_ai_news_radar(
         if not title:
             continue
         summary = strip_html(row.get("summary") or row.get("snippet") or "")[:500]
+        if not is_mostly_english(f"{title} {summary}"):
+            continue
         ts = parse_timestamp(
             row.get("published_at") or row.get("publishedAt") or row.get("date") or data.get("generated_at")
         )
@@ -784,6 +796,8 @@ def _collect_ai_news_radar(
                 snippet=summary,
             )
         )
+        if len(items) >= max_items:
+            break
     return items
 
 

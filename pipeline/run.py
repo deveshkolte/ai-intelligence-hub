@@ -10,9 +10,9 @@ from typing import Any
 
 import yaml
 
-from .collect import collect_all
+from .collect import collect_all, is_mostly_english
 from .export import export_feed, write_json_atomic
-from .process import dedupe_and_score, merge_with_cache, select_diverse_candidates, sort_items_ranked
+from .process import dedupe_and_score, merge_with_cache, normalize_release_title, select_diverse_candidates, sort_items_ranked
 from .summarize import PROMPT_VERSION, score_and_enrich
 
 DEPRECATION_PARSER_VERSION = 2
@@ -104,6 +104,12 @@ def _prune_stale_forum_noise(items: list[dict[str, Any]], sources: list[dict[str
                     it["published_at"] = now_iso
             except ValueError:
                 pass
+        # Drop cached non-English CJK items (e.g. from bilingual ai_news_radar).
+        if not is_mostly_english(f"{it.get('title', '')} {it.get('snippet', '')}"):
+            continue
+        # Prefix legacy bare build tags like "b13734" in cached items.
+        if it.get("title") and it.get("source"):
+            it["title"] = normalize_release_title(str(it["title"]), str(it["source"]))
         rules = rules_by_name.get(it.get("source", ""))
         if rules:
             kw, ex = rules
