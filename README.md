@@ -2,10 +2,10 @@
 
 [![Update AI Intelligence Feed](https://github.com/deveshkolte/ai-intelligence-hub/actions/workflows/update-feed.yml/badge.svg)](https://github.com/deveshkolte/ai-intelligence-hub/actions/workflows/update-feed.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/pytest-46%20passed-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/pytest-56%20passed-brightgreen.svg)](tests/)
 [![Feed](https://img.shields.io/badge/feed.json-Schema%20v1-D304C7.svg)](https://deveshkolte.github.io/ai-intelligence-hub/feed.json)
 
-A free, zero-server **AI news aggregator, LLM triage pipeline, and Expo Android reader app**. Collects from **65 active sources** (official AI labs, GitHub Releases, arXiv, Hugging Face, Hacker News, Lobsters, Bluesky, curated builder digests, and model deprecation pages), deduplicates across 4 layers, batch-scores under per-provider free-tier daily budgets (**Groq `80/day` + OpenRouter `40/day`**), and publishes a static Schema v1 `feed.json` on GitHub Pages.
+A free, zero-server **AI news aggregator, LLM triage pipeline, and Expo Android reader app**. Collects from **64 active sources** (official AI labs, GitHub Releases, arXiv, Hugging Face, Hacker News, Lobsters, Bluesky, curated builder digests, and model deprecation pages), deduplicates across 4 layers, batch-scores under per-provider free-tier daily budgets (**Groq `80/day` + OpenRouter `40/day`**), and publishes a static Schema v1 `feed.json` on GitHub Pages.
 
 > **No server. No database. No login. No paid APIs.**
 
@@ -56,16 +56,16 @@ A free, zero-server **AI news aggregator, LLM triage pipeline, and Expo Android 
 - **Research & community:** arXiv (`cs.AI`, `cs.CL`, `cs.LG` with `3s` delay), Hugging Face Daily Papers & Trending Models, Hacker News (`min_points: 30`), Lobsters (`ai`, `ml`), Bluesky native RSS, Discourse forums (keyword + exclusion filtered), Latent Space, The Decoder, Ben's Bites, and `follow-builders` X/podcast digests.
 - **Structured deprecation alerts:** Header-aware HTML table parser for **Groq**, **OpenAI**, and **Anthropic** deprecation tables + **OpenAI Status RSS**. Alerts are locked strictly to official sources (zero random news pollution).
 - **Per-provider free-tier LLM budget:** Batch scores `5` items per request (`~16 reqs/run`). Tracks `groq` (`80/day`) and `openrouter` (`40/day`) separately in `state.json` — automatically switching to OpenRouter `liquid/lfm-3-1.7b:free` when Groq hits its cap.
-- **Security & reliability:** Untrusted article text prompt guard, strict JSON validation (`response_format: json_object` with HTTP 400 fallback), `http/https`-only URL enforcement, HTML stripped before export, SHA-pinned GitHub Actions, and `pytest` gate (**46 unit tests**).
+- **Security & reliability:** Untrusted article text prompt guard, strict JSON validation (`response_format: json_object` with HTTP 400 fallback), `http/https`-only URL enforcement, HTML stripped before export, SHA-pinned GitHub Actions, and `pytest` gate (**56 unit tests**).
 
 ### Android App (`app/`)
 - **Poster-editorial OLED dark UI:** High-contrast `#000000` canvas, `#FCFCFC` ink, flat `#D304C7` fuchsia / `#7638FB` violet / `#B588FE` lilac accents, square geometry, crisp `Ionicons`, haptics, skeleton loading.
 - **6 screens:**
-  - **For you:** Hard-edged 50/50 split poster header + unlimited newest-first stream with `HIDE READ` pill toggle.
-  - **Explore:** Full search, **`LATEST` / `TOP`** sort toggle, **`24H` / `7D` / `30D` / `ALL`** freshness filters, category underline tabs, source filter drawer, result count, and one-tap `RESET`.
-  - **Alerts:** Official deprecations, shutdowns, and API outages (live unread badge).
-  - **Saved:** Offline bookmarks (live count badge).
-  - **Detail:** Specimen headline stage, full-width article CTA, AI summary + raw source excerpt, `WHY IT MATTERS`, `KEY TERM`, `SPECIFICATIONS & PROVENANCE` table, and cross-source links.
+  - **Today:** Hard-edged 50/50 split poster header + **7-story daily finish line** (source-authority + thumbs-up/down ranking), progress bar & reading streak, swipe right/left to Save/Read, interactive Tap-to-Reveal **Daily Concept** quiz, and footer link to Discover.
+  - **Discover:** Full search, **`LATEST` / `TOP`** sort toggle, **`24H` / `7D` / `30D` / `ALL`** freshness filters, category underline tabs, source filter drawer, result count, and one-tap `RESET`.
+  - **Alerts:** Official deprecations, shutdowns, and API outages (minor support-desk blips filtered out, live unread badge).
+  - **Library:** 4-segment view — **`SAVED`** (offline bookmarks), **`DIGEST`** (top 5 weekly + Share Markdown), **`TERMS`** (learned AI glossary), **`STATS`** (streak, all-time read, learned count, liked/downranked weights, optional `07:00` morning reminder).
+  - **Detail:** Specimen headline stage, in-app browser CTA (`expo-web-browser`), `ASK AI` study prompt share (no API key in app), AI summary + raw source excerpt, `WHY IT MATTERS`, `KEY TERM` (`MARK LEARNED`), `SPECIFICATIONS & PROVENANCE` table, and cross-source links.
   - **Source Health:** Live `OK` / `STALE` / `FAIL` counts, item counts, newest timestamp, and exact error diagnostics.
 - **Offline & safe:** Cache-busted fetch with `3`-minute & foreground auto-refresh (in-flight guarded), `AsyncStorage` offline cache, `36h` stale-feed warning, Hermes-safe `http/https` link gate, strict Zod v4 schema validation.
 
@@ -78,7 +78,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 pip install --no-deps -e .
 
-pytest                             # 46 passing unit tests
+pytest                             # 56 passing unit tests
 python -m pipeline.run --dry-run   # fetch + dedupe + rank without LLM calls
 ```
 

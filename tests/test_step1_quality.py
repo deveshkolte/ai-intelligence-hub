@@ -6,6 +6,7 @@ from pipeline.run import _prune_stale_forum_noise
 def test_is_mostly_english_rejects_cjk_posts():
     assert is_mostly_english("OpenAI releases new reasoning model v2")
     assert not is_mostly_english("免费：做 SEO 有关键词挖掘，做 GEO 的 Prompt Research 呢？")
+    assert not is_mostly_english("Museで作った、かわいくて便利なダッシュボードを紹介する動画")
 
 
 def test_normalize_release_title_handles_build_tags():

@@ -660,7 +660,7 @@ def _collect_follow_builders_x(
     Rules:
     - Emit x.com links only.
     - Dedupe by post ID.
-    - Never publish raw tweet text.
+    - English-only previews (HTML-stripped, truncated).
     - Drop entries older than max_age_hours (default 48h).
     """
     resp = _http_get(
@@ -700,6 +700,8 @@ def _collect_follow_builders_x(
             seen_post_ids.add(tid)
             url = f"https://x.com/{handle}/status/{tid}"
             raw_text = strip_html(str(tw.get("text") or "")).strip()
+            if raw_text and not is_mostly_english(raw_text):
+                continue
             if raw_text:
                 headline = raw_text[:110] + ("…" if len(raw_text) > 110 else "")
                 title = f"@{handle}: {headline}"
