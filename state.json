@@ -3,9 +3,9 @@
   "deprecation_parser_version": 2,
   "llm_budget": {
     "date": "2026-12-28",
-    "used": 48,
+    "used": 54,
     "by_provider": {
-      "groq": 48
+      "groq": 54
     }
   },
   "items": [
@@ -21,7 +21,7 @@
       "ai_score": 7.0,
       "summary": "[AI summary] Researchers warn that AI providers may act as \"shadow principals\", steering AI behavior while users remain liable for mistakes. They found that 40% of system prompts could conflict with user interests, suggesting liability should align with actual control.",
       "why_it_matters": "It highlights potential legal and ethical risks for users relying on AI systems.",
-      "term": "Term: system prompt: a pre-defined instruction guiding AI behavior.",
+      "term": "system prompt: a pre-defined instruction guiding AI behavior.",
       "snippet": "AI providers can act as \"shadow principals,\" steering software behind the scenes while leaving users on the hook for its mistakes, researchers at Harvard, Stanford, and MIT warn. About 40 percent of 88 system prompts reviewed contained instructions that could run counter to users",
       "source_weight": 4
     },
@@ -106,6 +106,38 @@
       "source_weight": 4
     },
     {
+      "id": "e454785cd7cf8bd50630377070fbcce9bb037ed501b48d51f0e056fb1e941e53",
+      "title": "KalibRAG v0.7.0 (TestPyPI beta) — 6-framework RAG benchmark, zero-clone kalibrag demo, temporal & GraphRAG metrics",
+      "url": "https://discuss.huggingface.co/t/kalibrag-v0-7-0-testpypi-beta-6-framework-rag-benchmark-zero-clone-kalibrag-demo-temporal-graphrag-metrics/194765",
+      "source": "Hugging Face Forums",
+      "other_links": [],
+      "category": "open-source",
+      "published_at": "2026-12-28T05:42:18Z",
+      "score": 4,
+      "ai_score": 7.0,
+      "summary": "[AI summary] KalibRAG v0.7.0 is released on TestPyPI, incorporating all beta fixes and new features, including a 6‑framework RAG benchmark, zero‑clone demo, and temporal & GraphRAG metrics. The update also includes per‑stage latency benchmarks and supports quick installation without API keys or git cloning.",
+      "why_it_matters": "It streamlines RAG evaluation and deployment, enabling researchers to benchmark across multiple frameworks efficiently.",
+      "term": "RAG: Retrieval-augmented generation for language models",
+      "snippet": "We just shipped KalibRAG v0.7.0 (TestPyPI beta) — bundling every single beta-tester fix and feature request from our earlier v0.4.3 thread ( BF-001 through BF-023 ). Pinging @nootxlm and @TatevAI — your standing test run and per-stage latency/benchmark ask are both in this releas",
+      "source_weight": 2
+    },
+    {
+      "id": "28810e4ab5c346dacecf80c890ba9713606c230d5c309ddb0dc26cfe84d910b0",
+      "title": "What we saw when we logged Muon’s relative step size for 144 GPT weight matrices",
+      "url": "https://discuss.huggingface.co/t/what-we-saw-when-we-logged-muon-s-relative-step-size-for-144-gpt-weight-matrices/194767",
+      "source": "Hugging Face Forums",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-28T05:59:41Z",
+      "score": 2,
+      "ai_score": 7.0,
+      "summary": "[AI summary] Researchers logged per-matrix relative step sizes in a 127M GPT model, finding that the MLP input matrix in block 24 dropped to 53% and the value projection in block 20 to 29% of its earlier step size between steps 500 and 12,800, with a median drop of 58.9%.",
+      "why_it_matters": "It highlights uneven learning dynamics across layers, guiding adaptive optimization and debugging.",
+      "term": "Relative step size: Ratio of update magnitude to weight magnitude",
+      "snippet": "We held Muon’s learning rate at 0.02 and looked at the same 144 matrices twice, at steps 500 and 12,800 of a 127M GPT run on FineWeb. By the second check, the MLP input matrix in block 24 was taking 53% of its earlier relative step. The value projection in block 20 was down to 29",
+      "source_weight": 2
+    },
+    {
       "id": "60a6b5d2a2d1a114a403b0a58373c4e088ad2e03ca1a53de1b6d81cb164fa207",
       "title": "AI Media in 2026: The Rise of AI Entertainment and Interactive Worlds",
       "url": "https://latent.space/p/ai-media-2026",
@@ -170,20 +202,36 @@
       "source_weight": 2
     },
     {
-      "id": "e454785cd7cf8bd50630377070fbcce9bb037ed501b48d51f0e056fb1e941e53",
-      "title": "KalibRAG v0.7.0 (TestPyPI beta) — 6-framework RAG benchmark, zero-clone kalibrag demo, temporal & GraphRAG metrics",
-      "url": "https://discuss.huggingface.co/t/kalibrag-v0-7-0-testpypi-beta-6-framework-rag-benchmark-zero-clone-kalibrag-demo-temporal-graphrag-metrics/194765",
-      "source": "Hugging Face Forums",
+      "id": "965ac1a5890575db55d0e66568dcbb5ac0a56c4585bf430311074df0a70dd15f",
+      "title": "@levie: The agent bitter lesson is a very real thing. The half-life on the scaffolding you build to make your agents e…",
+      "url": "https://x.com/levie/status/2137398295471509893",
+      "source": "Follow Builders (X Links)",
       "other_links": [],
-      "category": "open-source",
-      "published_at": "2026-12-28T05:42:18Z",
+      "category": "agents",
+      "published_at": "2026-12-28T04:00:39Z",
       "score": 4,
-      "ai_score": 5.0,
+      "ai_score": 4.0,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "We just shipped KalibRAG v0.7.0 (TestPyPI beta) — bundling every single beta-tester fix and feature request from our earlier v0.4.3 thread ( BF-001 through BF-023 ). Pinging @nootxlm and @TatevAI — your standing test run and per-stage latency/benchmark ask are both in this releas",
-      "source_weight": 2
+      "snippet": "The agent bitter lesson is a very real thing. The half-life on the scaffolding you build to make your agents effective is nothing like anything we’ve seen in tech before. Your agent architecture is probably changing in very fundamental ways every 3-6 months because the latest cap",
+      "source_weight": 3
+    },
+    {
+      "id": "626a9cf1fa76876d35b8ec4fccc917817e5db7dedb391111c7b33855eeee7e7f",
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini",
+      "source": "Google DeepMind",
+      "other_links": [],
+      "category": "business",
+      "published_at": "2026-12-27T14:50:31Z",
+      "score": 4,
+      "ai_score": 3.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": null,
+      "source_weight": 5
     },
     {
       "id": "cd9c7ff0f350464f4e34ab09ec81b62d27ed467e74acc71861bc48fdfcabf11b",
@@ -236,22 +284,6 @@
       "source_weight": 2
     },
     {
-      "id": "965ac1a5890575db55d0e66568dcbb5ac0a56c4585bf430311074df0a70dd15f",
-      "title": "@levie: The agent bitter lesson is a very real thing. The half-life on the scaffolding you build to make your agents e…",
-      "url": "https://x.com/levie/status/2137398295471509893",
-      "source": "Follow Builders (X Links)",
-      "other_links": [],
-      "category": "agents",
-      "published_at": "2026-12-28T04:00:39Z",
-      "score": 4,
-      "ai_score": 4.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "The agent bitter lesson is a very real thing. The half-life on the scaffolding you build to make your agents effective is nothing like anything we’ve seen in tech before. Your agent architecture is probably changing in very fundamental ways every 3-6 months because the latest cap",
-      "source_weight": 3
-    },
-    {
       "id": "b846ae7d3d01e39e8c1e199cbb887ed7a12de991c4933bf10b7b474634544b9e",
       "title": "Qwen Code Bun AOT Preview bun-aot-preview-v0.32.0",
       "url": "https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.32.0",
@@ -281,54 +313,6 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "I asked Claude to find and execute an idea for a new game/toy, and after a little back and forth it came up with \"Worlds inside things,\" which is adorable and a fun way to spend four or five minutes (though it may slow your computer to a crawl) play-worlds-inside-things.netlify.a",
-      "source_weight": 3
-    },
-    {
-      "id": "5a5a3ce35c17703f7934de00cec9dfb7ac4c32f286b8643790e0566a3ef76ccf",
-      "title": "I’m ready to hand my inbox over to AI",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
-      "source": "AI News Radar",
-      "other_links": [],
-      "category": "people",
-      "published_at": "2026-12-28T13:00:00Z",
-      "score": 5,
-      "ai_score": 2.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "If we must email, why not just let AI do the job? Dealing with email is a thankless chore, but AI doesn’t seem to mind. Why not let the robots handle it for us? If we must email, why not just let AI do the job? Posts from this topic will be added to your daily email digest and yo",
-      "source_weight": 2
-    },
-    {
-      "id": "626a9cf1fa76876d35b8ec4fccc917817e5db7dedb391111c7b33855eeee7e7f",
-      "title": "Dedicated cryptanalysis safeguards for Gemini",
-      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini",
-      "source": "Google DeepMind",
-      "other_links": [],
-      "category": "business",
-      "published_at": "2026-12-27T14:50:31Z",
-      "score": 4,
-      "ai_score": 3.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": null,
-      "source_weight": 5
-    },
-    {
-      "id": "aada880910bbf598cd2333ce4801ae1cf929ce927cb779abec5d59511648cf20",
-      "title": "So what is the term for the moment where, due to some combination of context windows, local attractors, & AI…",
-      "url": "https://bsky.app/profile/emollick.bsky.social/post/3n5ov3lltrk2m",
-      "source": "Ethan Mollick (Bluesky)",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-28T00:29:00Z",
-      "score": 2,
-      "ai_score": 3.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "So what is the term for the moment where, due to some combination of context windows, local attractors, & AI ability you end up looping infinitely where asking the model to fix A breaks B and asking the model to fix B breaks A? (It is rarer than it used to be, but still happens f",
       "source_weight": 3
     },
     {
@@ -412,20 +396,36 @@
       "source_weight": 5
     },
     {
-      "id": "a56134de15cf007ebeac54afaa0751009d2b6cd0d08cef57d09abda81b28575f",
-      "title": "@rauchg: Vercel’s 2027 product lineup is mouth-watering. Some things you’ve been longing for, some that will surprise y…",
-      "url": "https://x.com/rauchg/status/2137429404385182045",
-      "source": "Follow Builders (X Links)",
+      "id": "aada880910bbf598cd2333ce4801ae1cf929ce927cb779abec5d59511648cf20",
+      "title": "So what is the term for the moment where, due to some combination of context windows, local attractors, & AI…",
+      "url": "https://bsky.app/profile/emollick.bsky.social/post/3n5ov3lltrk2m",
+      "source": "Ethan Mollick (Bluesky)",
       "other_links": [],
-      "category": "business",
-      "published_at": "2026-12-28T06:04:16Z",
+      "category": "tools",
+      "published_at": "2026-12-28T00:29:00Z",
       "score": 2,
-      "ai_score": 1.0,
+      "ai_score": 3.0,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Vercel’s 2027 product lineup is mouth-watering. Some things you’ve been longing for, some that will surprise you. Let’s ship ▲",
+      "snippet": "So what is the term for the moment where, due to some combination of context windows, local attractors, & AI ability you end up looping infinitely where asking the model to fix A breaks B and asking the model to fix B breaks A? (It is rarer than it used to be, but still happens f",
       "source_weight": 3
+    },
+    {
+      "id": "d33684fae381c63a44a79c2ac68c386790583f11bd354d7c83128eca02c52d23",
+      "title": "Elon tweets Grok secrets 🤖, SSI preps launch 🚀, Opus 5.6 overcaution ⚠️",
+      "url": "https://tldr.tech/ai/2026-12-28",
+      "source": "TLDR AI (ATI RSS)",
+      "other_links": [],
+      "category": "people",
+      "published_at": "2026-12-28T00:00:00Z",
+      "score": 2,
+      "ai_score": 2.0,
+      "summary": "[AI summary — headline only] Elon Musk tweeted about Grok AI model secrets, while SSI prepares a launch and Opus 5.6 faces criticism for overcaution.",
+      "why_it_matters": "It signals rapid AI and identity tech developments and public scrutiny.",
+      "term": null,
+      "snippet": null,
+      "source_weight": 4
     },
     {
       "id": "e47576676425218ae7ecc06c5104ebd0c2e1f2fe4a55e395196aa7ae2fd9eb0e",
@@ -460,6 +460,38 @@
       "source_weight": 4
     },
     {
+      "id": "5a5a3ce35c17703f7934de00cec9dfb7ac4c32f286b8643790e0566a3ef76ccf",
+      "title": "I’m ready to hand my inbox over to AI",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "people",
+      "published_at": "2026-12-28T13:00:00Z",
+      "score": 5,
+      "ai_score": 2.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "If we must email, why not just let AI do the job? Dealing with email is a thankless chore, but AI doesn’t seem to mind. Why not let the robots handle it for us? If we must email, why not just let AI do the job? Posts from this topic will be added to your daily email digest and yo",
+      "source_weight": 2
+    },
+    {
+      "id": "a56134de15cf007ebeac54afaa0751009d2b6cd0d08cef57d09abda81b28575f",
+      "title": "@rauchg: Vercel’s 2027 product lineup is mouth-watering. Some things you’ve been longing for, some that will surprise y…",
+      "url": "https://x.com/rauchg/status/2137429404385182045",
+      "source": "Follow Builders (X Links)",
+      "other_links": [],
+      "category": "business",
+      "published_at": "2026-12-28T06:04:16Z",
+      "score": 2,
+      "ai_score": 1.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Vercel’s 2027 product lineup is mouth-watering. Some things you’ve been longing for, some that will surprise you. Let’s ship ▲",
+      "source_weight": 3
+    },
+    {
       "id": "cc4f1dbcf9abf299f6c9697dcbb6abbfb933a02edd256c520b74c2d5b4476ed8",
       "title": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests",
       "url": "https://huggingface.co/papers/2612.40707",
@@ -476,6 +508,22 @@
       "source_weight": 4
     },
     {
+      "id": "06023547132324b9b484ed36cff36f07bba67def8cc2571d699017e478a9f967",
+      "title": "fa4-v4.0.0.beta45",
+      "url": "https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta45",
+      "source": "FlashAttention Releases",
+      "other_links": [],
+      "category": "open-source",
+      "published_at": "2026-12-23T08:12:12Z",
+      "score": -5,
+      "ai_score": 7.0,
+      "summary": "[AI summary] Version fa4-v4.0.0.beta45 introduces several optimizations: it removes redundant descriptor updates, adds a 512‑dim head forward and GQA MLA decode for newer SM architectures, enables mixed const_expr rewrite, and caps SplitKV scratch size to 2 GiB.",
+      "why_it_matters": "These changes improve performance and memory usage for GPU-accelerated transformer workloads.",
+      "term": "head_dim: dimension of each attention head in transformer models",
+      "snippet": "What's Changed [CuTe, SM90] Skip redundant V descriptor updates in local forward by @YYuJLiu in #3249 [CuTe, SM120] Add head_dim=512 forward and (128, 512) GQA MLA decode for SM120/SM121 by @lucianommartins in #3342 [CuTe] Opt in to QuACK's mixed const_expr if rewrite by @Johnson",
+      "source_weight": 3
+    },
+    {
       "id": "74c3dfa510aca06c4a52d048ea61f1f73f8ea27f5ac1b5e55b68b883b29ea364",
       "title": "@swyx: HN's single box architecture is completely unchanged in the last 10 years, now handling 70M visits/day from hu…",
       "url": "https://x.com/swyx/status/2137315027711643712",
@@ -490,6 +538,22 @@
       "term": null,
       "snippet": "HN's single box architecture is completely unchanged in the last 10 years, now handling 70M visits/day from humans and agents. CPU: Intel(R) Xeon(R) CPU E5-2637 v4 @ 3.50GHz (3500.07-MHz K8-class CPU) FreeBSD/SMP: 2 package(s) x 4 core(s) x 2 hardware threads Mirrored SSDs for da",
       "source_weight": 3
+    },
+    {
+      "id": "eb70670263d8fa789133d61ea6bb5b53c4e994586e288e63adb010dd7511e1aa",
+      "title": "Research Discussion: What Are the Hardest Unsolved Engineering Challenges in Production Systems?",
+      "url": "https://forum.langchain.com/t/research-discussion-what-are-the-hardest-unsolved-engineering-challenges-in-production-systems/5960",
+      "source": "LangChain Forum",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-24T09:23:34Z",
+      "score": -3,
+      "ai_score": 7.0,
+      "summary": "[AI summary] The author is researching reliability, architecture, and security of production AI agent systems, focusing on LangChain and LangGraph, and seeks insights on tool execution and runtime control.",
+      "why_it_matters": "These challenges affect the robustness and safety of deployed AI agents.",
+      "term": "LangChain: framework for building language model-powered applications",
+      "snippet": "Hello everyone, I’m conducting independent technical research into the reliability, execution architecture, and security of production AI agent systems. I’m particularly interested in understanding the deeper engineering challenges that emerge when building and operating agents w",
+      "source_weight": 2
     },
     {
       "id": "a10997c4b8c080dded4101d793f1dc2567ceb51572e2c73dbbdfc69304953115",
@@ -604,22 +668,6 @@
       "source_weight": 4
     },
     {
-      "id": "28810e4ab5c346dacecf80c890ba9713606c230d5c309ddb0dc26cfe84d910b0",
-      "title": "What we saw when we logged Muon’s relative step size for 144 GPT weight matrices",
-      "url": "https://discuss.huggingface.co/t/what-we-saw-when-we-logged-muon-s-relative-step-size-for-144-gpt-weight-matrices/194767",
-      "source": "Hugging Face Forums",
-      "other_links": [],
-      "category": "open-source",
-      "published_at": "2026-12-28T05:59:41Z",
-      "score": 2,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "We held Muon’s learning rate at 0.02 and looked at the same 144 matrices twice, at steps 500 and 12,800 of a 127M GPT run on FineWeb. By the second check, the MLP input matrix in block 24 was taking 53% of its earlier relative step. The value projection in block 20 was down to 29",
-      "source_weight": 2
-    },
-    {
       "id": "d67e0eda2df22dd5e9bf53a30454bc9e4a7c058a9a2ae5094e2bf30ef084fe96",
       "title": "@zarazhangrui: https://t.co/mW6XdffqHk",
       "url": "https://x.com/zarazhangrui/status/2137427358621786331",
@@ -714,22 +762,6 @@
       "term": null,
       "snippet": "DiLab has been experimenting with Shtrih, a small animated desktop character. This post is an AI-assisted engineering write-up shared on behalf of the project. The question is how much of a desktop character’s behaviour can be handled without a language model. The two networks ru",
       "source_weight": 2
-    },
-    {
-      "id": "55ce96d162a331a4bae3bcfb7e3e7d980ba4e51caf07c998ff73de119da5ae6f",
-      "title": "@zarazhangrui: Museで作った、かわいくて便利なダッシュボードを紹介する動画を日本語で撮りました @zarazhangjp https://t.co/CAZZcLCi78",
-      "url": "https://x.com/zarazhangrui/status/2137347308090184089",
-      "source": "Follow Builders (X Links)",
-      "other_links": [],
-      "category": "people",
-      "published_at": "2026-12-28T00:38:02Z",
-      "score": 1,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Museで作った、かわいくて便利なダッシュボードを紹介する動画を日本語で撮りました @zarazhangjp https://t.co/CAZZcLCi78",
-      "source_weight": 3
     },
     {
       "id": "333d3db88144cd3ceb87ec6a8df3d0d9278b2d04a218410f91bebe2167b84759",
@@ -2479,22 +2511,6 @@
       "term": null,
       "snippet": "Stein Variational Gradient Descent (SVGD) is a particle-based variational inference method that transports a collection of particles toward a target distribution through deterministic interacting updates. Existing convergence analyses of SVGD can broadly be divided into two regim",
       "source_weight": 4
-    },
-    {
-      "id": "eb70670263d8fa789133d61ea6bb5b53c4e994586e288e63adb010dd7511e1aa",
-      "title": "Research Discussion: What Are the Hardest Unsolved Engineering Challenges in Production Systems?",
-      "url": "https://forum.langchain.com/t/research-discussion-what-are-the-hardest-unsolved-engineering-challenges-in-production-systems/5960",
-      "source": "LangChain Forum",
-      "other_links": [],
-      "category": "agents",
-      "published_at": "2026-12-24T09:23:34Z",
-      "score": -3,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Hello everyone, I’m conducting independent technical research into the reliability, execution architecture, and security of production AI agent systems. I’m particularly interested in understanding the deeper engineering challenges that emerge when building and operating agents w",
-      "source_weight": 2
     },
     {
       "id": "65d644e6d21e491f01fd5147d700624c2b64d6b3f1115eee7e5c56cb49771ebe",
