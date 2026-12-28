@@ -49,6 +49,12 @@ _OFFICIAL_ALERT_SOURCES = frozenset(
         "Anthropic Deprecations",
         "Gemini Deprecations",
         "OpenAI Status",
+        "Claude / Anthropic Status",
+        "OpenRouter Status",
+        "SpaceXAI / Grok Status",
+        "Fireworks AI Status",
+        "DeepSeek Status",
+        "GitHub Status",
     }
 )
 

@@ -47,7 +47,8 @@ sources:
     category: research
     weight: 3
     max_items: 10
-    enabled: true
+    # Disabled: 14d+ since last update (slow cadence).
+    enabled: false
 
   - id: anthropic-sdk-releases
     name: Anthropic SDK Releases
@@ -114,7 +115,8 @@ sources:
     weight: 4
     max_items: 5
     max_age_days: 365
-    enabled: true
+    # Disabled: 177d since last post.
+    enabled: false
 
   - id: interconnects
     name: Interconnects
@@ -330,7 +332,8 @@ sources:
     category: tools
     weight: 4
     max_items: 6
-    enabled: true
+    # Disabled: 13d+ since last update.
+    enabled: false
 
   # Phase 3 verified sources (alan-turing-institute/ai-rss-feeds, follow-builders, ai-news-radar)
   - id: ati-anthropic-news
@@ -424,7 +427,8 @@ sources:
     weight: 3
     max_items: 6
     max_age_days: 60
-    enabled: true
+    # Disabled: 11.7d+ since last post.
+    enabled: false
 
   - id: ati-allenai-news
     name: AllenAI News (ATI RSS)
@@ -455,7 +459,8 @@ sources:
     weight: 3
     max_items: 6
     max_age_days: 60
-    enabled: true
+    # Disabled: 18.7d+ since last post.
+    enabled: false
 
   - id: ati-mila-news
     name: Mila News (ATI RSS)
@@ -486,7 +491,8 @@ sources:
     weight: 3
     max_items: 10
     max_age_days: 14
-    enabled: true
+    # Disabled: 11d+ old, only 1 item.
+    enabled: false
 
   # Verified zero-auth community & engineering feeds (Lobsters, Discourse forums, Bluesky)
   - id: lobsters-ai
@@ -574,7 +580,8 @@ sources:
     weight: 4
     max_items: 6
     max_age_days: 180
-    enabled: true
+    # Disabled: 124d since last Bluesky post (Ahead of AI Substack stays active).
+    enabled: false
 
   - id: bsky-huggingface
     name: Hugging Face (Bluesky)
@@ -709,7 +716,8 @@ sources:
     weight: 3
     max_items: 3
     max_age_days: 90
-    enabled: true
+    # Disabled: 65d since last release.
+    enabled: false
 
   # Active primary-source GitHub Releases (verified HTTP 200 & updated Dec 2026)
   - id: gh-openai-python
@@ -730,7 +738,8 @@ sources:
     weight: 3
     max_items: 3
     max_age_days: 30
-    enabled: true
+    # Disabled: 17d since last release.
+    enabled: false
 
   - id: gh-vllm
     name: vLLM Releases
@@ -759,6 +768,148 @@ sources:
     category: agents
     weight: 3
     max_items: 3
+    max_age_days: 14
+    enabled: true
+
+  # Fast daily AI news feeds (verified HTTP 200 & active Dec 21–28, 2026)
+  - id: techcrunch-ai
+    name: TechCrunch AI
+    type: rss
+    url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+    category: business
+    weight: 4
+    max_items: 10
+    max_age_days: 3
+    enabled: true
+
+  - id: ars-technica-ai
+    name: Ars Technica AI
+    type: rss
+    url: "https://arstechnica.com/ai/feed/"
+    category: models
+    weight: 4
+    max_items: 10
+    max_age_days: 5
+    enabled: true
+
+  - id: marktechpost
+    name: MarkTechPost
+    type: rss
+    url: "https://www.marktechpost.com/feed/"
+    category: research
+    weight: 4
+    max_items: 10
+    max_age_days: 3
+    enabled: true
+
+  - id: the-verge-ai
+    name: The Verge AI
+    type: rss
+    url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+    category: models
+    weight: 3
+    max_items: 8
+    max_age_days: 5
+    enabled: true
+
+  - id: wired-ai
+    name: WIRED AI
+    type: rss
+    url: "https://www.wired.com/feed/tag/ai/latest/rss"
+    category: business
+    weight: 3
+    max_items: 8
+    max_age_days: 5
+    enabled: true
+
+  - id: mit-tech-review-ai
+    name: MIT Tech Review AI
+    type: rss
+    url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+    category: research
+    weight: 4
+    max_items: 8
+    max_age_days: 7
+    enabled: true
+
+  - id: aws-ml-blog
+    name: AWS Machine Learning Blog
+    type: rss
+    url: "https://aws.amazon.com/blogs/machine-learning/feed/"
+    category: tools
+    weight: 3
+    max_items: 8
+    max_age_days: 5
+    enabled: true
+
+  - id: openrouter-blog
+    name: OpenRouter Blog
+    type: rss
+    url: "https://openrouter.ai/blog/feed.xml"
+    category: models
+    weight: 4
+    max_items: 6
+    max_age_days: 14
+    enabled: true
+
+  # Real-time AI provider & dev infrastructure status feeds (verified HTTP 200 Dec 23–28, 2026)
+  - id: anthropic-status
+    name: Claude / Anthropic Status
+    type: rss
+    url: "https://status.anthropic.com/history.rss"
+    category: alerts
+    weight: 5
+    max_items: 5
+    max_age_days: 14
+    enabled: true
+
+  - id: openrouter-status
+    name: OpenRouter Status
+    type: rss
+    url: "https://status.openrouter.ai/history.rss"
+    category: alerts
+    weight: 4
+    max_items: 5
+    max_age_days: 14
+    enabled: true
+
+  - id: spacexai-status
+    name: SpaceXAI / Grok Status
+    type: rss
+    url: "https://status.cursor.com/history.rss"
+    category: alerts
+    weight: 4
+    max_items: 5
+    max_age_days: 14
+    enabled: true
+
+  - id: fireworks-status
+    name: Fireworks AI Status
+    type: rss
+    url: "https://status.fireworks.ai/history.rss"
+    category: alerts
+    weight: 3
+    max_items: 4
+    max_age_days: 14
+    enabled: true
+
+  - id: deepseek-status
+    name: DeepSeek Status
+    type: rss
+    url: "https://status.deepseek.com/history.rss"
+    category: alerts
+    weight: 4
+    max_items: 4
+    max_age_days: 14
+    enabled: true
+
+  - id: github-status
+    name: GitHub Status
+    type: rss
+    url: "https://www.githubstatus.com/history.rss"
+    category: alerts
+    weight: 3
+    max_items: 4
     max_age_days: 14
     enabled: true
 

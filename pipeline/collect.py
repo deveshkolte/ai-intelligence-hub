@@ -532,6 +532,19 @@ def parse_deprecation_entries(raw_text: str) -> dict[str, dict[str, str]]:
     return entries
 
 
+def _parse_deprecation_date(raw: str) -> datetime | None:
+    """Parse common deprecation table dates (YYYY-MM-DD, MM/DD/YY, 'Jan 6, 2027', 'June 9, 2027')."""
+    text = (raw or "").strip()
+    if not text or text.lower() in {"unspecified", "n/a", "-", "—"}:
+        return None
+    for fmt in ("%Y-%m-%d", "%m/%d/%y", "%m/%d/%Y", "%b %d, %Y", "%B %d, %Y", "%b. %d, %Y", "%b %d %Y"):
+        try:
+            return datetime.strptime(text, fmt).replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+    return None
+
+
 def _collect_deprecation_page(
     session: requests.Session,
     src: dict[str, Any],
@@ -548,8 +561,10 @@ def _collect_deprecation_page(
     current = parse_deprecation_entries(resp.text)
     previous = prev_entries_by_src.get(src["id"]) or {}
     items: list[RawItem] = []
+    emitted_keys: set[str] = set()
+    now_dt = datetime.now(timezone.utc)
 
-    # Only alert on specific new or changed structured entries after baseline capture.
+    # 1. Alert on specific new or changed structured entries after baseline capture.
     if previous:
         for key, entry in current.items():
             old = previous.get(key)
@@ -571,6 +586,50 @@ def _collect_deprecation_page(
                     snippet=snippet[:280],
                 )
             )
+            emitted_keys.add(key)
+
+    # 2. Always surface imminent/upcoming (-30d to +180d) scheduled shutdowns (max 10 nearest).
+    upcoming_window: list[tuple[float, str, dict[str, str], datetime]] = []
+    for key, entry in current.items():
+        if key in emitted_keys:
+            continue
+        dep_dt = _parse_deprecation_date(entry.get("date", ""))
+        if dep_dt is None:
+            continue
+        delta_days = (dep_dt - now_dt).total_seconds() / 86400.0
+        if -30.0 <= delta_days <= 180.0:
+            upcoming_window.append((abs(delta_days), key, entry, dep_dt))
+    upcoming_window.sort(key=lambda row: row[0])
+
+    for _, key, entry, dep_dt in upcoming_window[: int(src.get("max_alerts", 10))]:
+        delta_days = int(round((dep_dt - now_dt).total_seconds() / 86400.0))
+        if delta_days > 0:
+            timing = f"retires in {delta_days}d · {entry['date']}"
+        elif delta_days == 0:
+            timing = f"retires today · {entry['date']}"
+        else:
+            timing = f"retired {abs(delta_days)}d ago · {entry['date']}"
+        title = f"{entry['model']} ({timing})"
+        repl = entry.get("replacement", "unspecified")
+        snippet = (
+            f"Official {src['name'].replace(' Deprecations', '')} deprecation schedule. "
+            f"Model: {entry['model']}. Shutdown date: {entry['date']}. "
+            f"Replacement: {repl}."
+        )
+        entry_url = f"{src['url']}#dep-{hashlib.sha256(key.encode('utf-8')).hexdigest()[:10]}"
+        items.append(
+            RawItem(
+                title=title[:140],
+                url=entry_url,
+                source=src["name"],
+                source_id=src["id"],
+                category="alerts",
+                weight=int(src.get("weight", 5)),
+                published_at=_now_iso(),
+                snippet=snippet[:280],
+            )
+        )
+
     merged_state = current if current else previous
     return items, merged_state
 
