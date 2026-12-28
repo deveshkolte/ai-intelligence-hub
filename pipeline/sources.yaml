@@ -664,8 +664,10 @@ sources:
     url: "https://github.com/Dao-AILab/flash-attention/releases.atom"
     category: research
     weight: 3
-    max_items: 3
+    max_items: 1
     max_age_days: 30
+    # FlashAttention-4 publishes exclusively as beta tags (e.g. fa4-v4.0.0.beta45).
+    skip_prereleases: false
     enabled: true
 
   # Active replacements for stale Claude Blog / xAI / LangGraph agent releases
@@ -879,4 +881,6 @@ sources:
       - ollama
       - langchainai
       - crewAIInc
-    enabled: true
+    # Disabled by default so public CI & feed.json stay 100% green without credentials.
+    # Set enabled: true and add burner X_AUTH_TOKEN secret (or use scripts/run_x_local.sh).
+    enabled: false

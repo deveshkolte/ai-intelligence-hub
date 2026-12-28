@@ -64,6 +64,9 @@ def test_sanitize_term_enforces_format_and_rejects_noise():
     assert sanitize_term("Hidden trigger that activates malicious behavior in a model.") is None
     assert sanitize_term("keyword mining: extracting high-value search terms for SEO") is None
     assert sanitize_term("anti-detect fingerprinting: techniques to avoid browser tracking.") is None
+    assert sanitize_term("Term: system prompt: a pre-defined instruction guiding AI behavior.") == (
+        "system prompt: a pre-defined instruction guiding AI behavior."
+    )
     assert sanitize_term("a: short") is None
     assert sanitize_term(None) is None
 

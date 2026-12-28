@@ -167,6 +167,7 @@ def _collect_rss(
     exclude_keywords = [str(k).lower() for k in (src.get("exclude_keywords") or [])]
     skip_shorts = bool(src.get("skip_shorts", "youtube.com/feeds" in src.get("url", "")))
     is_gh_releases = "releases.atom" in src.get("url", "").lower()
+    skip_prereleases = bool(src.get("skip_prereleases", is_gh_releases))
     is_status_feed = src.get("id") == "openai-status" or "status." in src.get("url", "").lower()
     items: list[RawItem] = []
     for entry in parsed.entries:
@@ -187,7 +188,7 @@ def _collect_rss(
             title = f"{head}…" if len(snippet) > 110 else head
         if not title:
             continue
-        if is_gh_releases and is_prerelease_tag(title):
+        if is_gh_releases and skip_prereleases and is_prerelease_tag(title):
             continue
         if is_status_feed and is_minor_status_incident(title, snippet):
             continue

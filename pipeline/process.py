@@ -223,7 +223,7 @@ def final_rank_score(item: dict[str, Any], *, now: datetime | None = None) -> fl
     ref_now = now or datetime.now(timezone.utc)
     weight = int(item.get("_weight", item.get("source_weight", item.get("weight", 3))))
     age_hours = max(0.0, (ref_now - _parse_dt(item.get("published_at", ""))).total_seconds() / 3600.0)
-    age_penalty = min(math.floor(age_hours / 6.0), 8)
+    age_penalty = min(math.floor(age_hours / 12.0), 6)
     return float(ai_score) + weight - age_penalty
 
 

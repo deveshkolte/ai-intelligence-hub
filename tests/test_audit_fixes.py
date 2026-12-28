@@ -108,6 +108,6 @@ def test_alerts_locked_and_cached_pollution_cleaned(monkeypatch):
 def test_final_rank_score_formula():
     now = datetime(2026, 12, 27, 12, 0, tzinfo=timezone.utc)
     pub = (now - timedelta(hours=12)).isoformat().replace("+00:00", "Z")
-    # 8.0 + 5 - 2 = 11.0
-    assert final_rank_score({"ai_score": 8.0, "_weight": 5, "published_at": pub}, now=now) == 11.0
+    # 8.0 + 5 - floor(12 / 12) = 12.0
+    assert final_rank_score({"ai_score": 8.0, "_weight": 5, "published_at": pub}, now=now) == 12.0
     assert final_rank_score({"ai_score": None, "_weight": 5, "published_at": pub}, now=now) == -1.0

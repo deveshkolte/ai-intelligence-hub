@@ -69,6 +69,8 @@ def sanitize_term(raw: str | None) -> str | None:
     if not raw or not isinstance(raw, str):
         return None
     cleaned = raw.strip().replace("\n", " ")
+    # Strip accidental model echo like "Term: KV cache: ..."
+    cleaned = re.sub(r"^(?:key\s+)?term\s*:\s*", "", cleaned, flags=re.IGNORECASE).strip()
     if _NOISE_TERM_RE.search(cleaned):
         return None
     if ":" not in cleaned:
