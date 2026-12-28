@@ -74,6 +74,26 @@ export default function DetailScreen() {
     }
   };
 
+  const handleAskAi = async () => {
+    void Haptics.selectionAsync();
+    const context = item.summary ?? item.snippet ?? '';
+    const prompt = [
+      `Summarize and explain this AI update for a CS student in 3 crisp bullets plus 1 practical/interview takeaway.`,
+      '',
+      `Title: ${item.title}`,
+      `Source: ${item.source} (${item.category})`,
+      `Link: ${item.url}`,
+      context ? `Excerpt: ${context}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+    try {
+      await Share.share({ message: prompt });
+    } catch {
+      // Dismissed.
+    }
+  };
+
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       {/* Black specimen stage */}
@@ -145,6 +165,10 @@ export default function DetailScreen() {
         <Pressable onPress={handleShare} style={styles.actionBtn}>
           <Ionicons name="share-outline" size={15} color={DS.quietChrome} />
           <Text style={styles.actionLabel}>SHARE</Text>
+        </Pressable>
+        <Pressable onPress={handleAskAi} style={styles.actionBtn} accessibilityLabel="Share prompt to AI assistant">
+          <Ionicons name="sparkles-outline" size={15} color={DS.lilac} />
+          <Text style={[styles.actionLabel, { color: DS.lilac }]}>ASK AI</Text>
         </Pressable>
         <View style={styles.voteGroup}>
           <Pressable
@@ -338,8 +362,10 @@ const styles = StyleSheet.create({
   },
   actionRail: {
     flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 22,
+    gap: 6,
+    paddingHorizontal: 18,
     paddingVertical: 14,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: DS.chrome,
@@ -347,18 +373,18 @@ const styles = StyleSheet.create({
   actionBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 4,
   },
   actionLabel: {
     color: DS.quietChrome,
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '400',
-    letterSpacing: 0.8,
+    letterSpacing: 0.5,
   },
   voteGroup: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
+    gap: 10,
   },
   termHeader: {
     flexDirection: 'row',

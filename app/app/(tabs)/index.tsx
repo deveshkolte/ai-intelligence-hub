@@ -12,6 +12,7 @@ import {
 import { FeedItem, formatRelativeTime } from '@/lib/schema';
 import { DS } from '@/lib/theme';
 import { ItemCard } from '@/components/ItemCard';
+import { SwipeableCard } from '@/components/SwipeableCard';
 import {
   EmptyView,
   ErrorView,
@@ -96,7 +97,7 @@ function TodayHeader({
 
       <View style={styles.controlStrip}>
         <Text style={styles.controlLabel}>TOP {goalCount} FOR YOU</Text>
-        <Text style={styles.controlHint}>THUMBS TUNE RANKING</Text>
+        <Text style={styles.controlHint}>SWIPE: SAVE / READ</Text>
       </View>
     </View>
   );
@@ -187,8 +188,11 @@ export default function TodayScreen() {
     offline,
     error,
     readIds,
+    bookmarks,
     prefs,
     refresh,
+    toggleBookmark,
+    toggleRead,
     markTermLearned,
     isTermLearned,
     recordTodayGoalComplete,
@@ -213,15 +217,16 @@ export default function TodayScreen() {
   }, [isComplete, recordTodayGoalComplete]);
 
   const quizItem = useMemo(() => {
+    const valid = (i: FeedItem) => Boolean(i.term && parseTermCard(i.term));
     const withTermToday = todayItems.find(
-      (i) => i.term && !isTermLearned(i.term),
+      (i) => valid(i) && !isTermLearned(i.term!),
     );
     if (withTermToday) return withTermToday;
     const withTermAnyUnlearned = (feed?.items ?? []).find(
-      (i) => i.term && !isTermLearned(i.term),
+      (i) => valid(i) && !isTermLearned(i.term!),
     );
     if (withTermAnyUnlearned) return withTermAnyUnlearned;
-    return todayItems.find((i) => i.term) ?? null;
+    return todayItems.find(valid) ?? null;
   }, [todayItems, feed, isTermLearned]);
 
   if (loading && !feed) return <LoadingView />;
@@ -241,7 +246,22 @@ export default function TodayScreen() {
       <FlashList
         data={todayItems}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => <ItemCard item={item} />}
+        renderItem={({ item }) => {
+          const isSaved = bookmarks.has(item.id);
+          const isRead = readIds.has(item.id);
+          return (
+            <SwipeableCard
+              rightLabel={isSaved ? 'UNSAVE' : 'SAVE'}
+              rightIcon={isSaved ? 'bookmark-outline' : 'bookmark'}
+              leftLabel={isRead ? 'UNREAD' : 'READ'}
+              leftIcon={isRead ? 'ellipse-outline' : 'checkmark'}
+              onSwipeRight={() => toggleBookmark(item.id)}
+              onSwipeLeft={() => toggleRead(item.id)}
+            >
+              <ItemCard item={item} />
+            </SwipeableCard>
+          );
+        }}
         ListHeaderComponent={
           <TodayHeader
             readCount={readTodayCount}

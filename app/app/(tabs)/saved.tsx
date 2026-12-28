@@ -1,16 +1,25 @@
 import React, { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  Alert,
+  Pressable,
+  ScrollView,
+  Share,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useFeed } from '@/lib/FeedContext';
-import { LearnedTerm } from '@/lib/personalization';
+import { setDailyMorningReminder } from '@/lib/notifications';
+import { LearnedTerm, pickWeeklyDigest } from '@/lib/personalization';
 import { formatRelativeTime } from '@/lib/schema';
 import { DS } from '@/lib/theme';
 import { ItemCard } from '@/components/ItemCard';
 import { EmptyView, LoadingView } from '@/components/StateBanner';
 
-type LibraryTab = 'SAVED' | 'GLOSSARY' | 'STATS';
+type LibraryTab = 'SAVED' | 'DIGEST' | 'GLOSSARY' | 'STATS';
 
 function SegmentSwitcher({
   active,
@@ -25,7 +34,8 @@ function SegmentSwitcher({
 }) {
   const tabs: { key: LibraryTab; label: string }[] = [
     { key: 'SAVED', label: `SAVED (${savedCount})` },
-    { key: 'GLOSSARY', label: `GLOSSARY (${glossaryCount})` },
+    { key: 'DIGEST', label: 'DIGEST' },
+    { key: 'GLOSSARY', label: `TERMS (${glossaryCount})` },
     { key: 'STATS', label: 'STATS' },
   ];
 
@@ -112,13 +122,34 @@ function WeightList({
 }
 
 export default function LibraryScreen() {
-  const { feed, loading, bookmarks, prefs, removeLearnedTerm } = useFeed();
+  const {
+    feed,
+    loading,
+    bookmarks,
+    prefs,
+    removeLearnedTerm,
+    setMorningReminderEnabled,
+  } = useFeed();
   const [tab, setTab] = useState<LibraryTab>('SAVED');
+  const [reminderBusy, setReminderBusy] = useState(false);
 
   const savedItems = useMemo(
     () => (feed?.items ?? []).filter((item) => bookmarks.has(item.id)),
     [feed, bookmarks],
   );
+
+  const digestItems = useMemo(
+    () => pickWeeklyDigest(feed?.items ?? [], prefs, 5),
+    [feed, prefs],
+  );
+
+  const recentTerms = useMemo(() => {
+    const cutoff = Date.now() - 7 * 24 * 3600000;
+    return prefs.glossary.filter((t) => {
+      const ts = Date.parse(t.learnedAt);
+      return !Number.isNaN(ts) && ts >= cutoff;
+    });
+  }, [prefs.glossary]);
 
   const topSources = useMemo(
     () =>
@@ -147,6 +178,45 @@ export default function LibraryScreen() {
     [prefs.categoryWeights],
   );
 
+  const handleShareDigest = async () => {
+    void Haptics.selectionAsync();
+    const lines = [
+      '# AI Hub — Weekly Digest',
+      '',
+      '## Top 5 Stories',
+      ...digestItems.map(
+        (it, idx) =>
+          `${idx + 1}. **${it.title}** (${it.source})\n   ${it.url}`,
+      ),
+      ...(recentTerms.length > 0
+        ? [
+            '',
+            '## Concepts Learned',
+            ...recentTerms.map((t) => `- **${t.term}**: ${t.definition}`),
+          ]
+        : []),
+    ];
+    try {
+      await Share.share({ message: lines.join('\n') });
+    } catch {
+      // Dismissed.
+    }
+  };
+
+  const handleToggleReminder = async () => {
+    if (reminderBusy) return;
+    setReminderBusy(true);
+    void Haptics.selectionAsync();
+    const target = !prefs.morningReminder;
+    const res = await setDailyMorningReminder(target, 7, 0);
+    if (res.ok) {
+      setMorningReminderEnabled(target);
+    } else {
+      Alert.alert('Daily Reminder', res.message);
+    }
+    setReminderBusy(false);
+  };
+
   if (loading && !feed) return <LoadingView />;
 
   return (
@@ -167,7 +237,41 @@ export default function LibraryScreen() {
           ListEmptyComponent={
             <EmptyView
               title="Nothing saved."
-              subtitle="Bookmark any story to keep it here offline."
+              subtitle="Swipe right on Today or tap Save on any story to keep it offline."
+            />
+          }
+          contentContainerStyle={styles.listContent}
+        />
+      ) : tab === 'DIGEST' ? (
+        <FlashList
+          key="digest-list"
+          data={digestItems}
+          keyExtractor={(item) => item.id}
+          renderItem={({ item }) => <ItemCard item={item} />}
+          ListHeaderComponent={
+            <View style={styles.digestHeader}>
+              <View style={styles.digestTextWrap}>
+                <Text style={styles.digestKicker}>LAST 7 DAYS</Text>
+                <Text style={styles.digestTitle}>Top 5 Weekly Digest</Text>
+                <Text style={styles.digestSub}>
+                  {digestItems.length} stories · {recentTerms.length} concepts learned
+                </Text>
+              </View>
+              <Pressable
+                onPress={handleShareDigest}
+                style={styles.shareDigestBtn}
+                accessibilityRole="button"
+                accessibilityLabel="Share weekly digest as markdown"
+              >
+                <Ionicons name="share-outline" size={16} color={DS.canvas} />
+                <Text style={styles.shareDigestText}>SHARE</Text>
+              </Pressable>
+            </View>
+          }
+          ListEmptyComponent={
+            <EmptyView
+              title="No weekly digest yet."
+              subtitle="Check back once stories accumulate over the last 7 days."
             />
           }
           contentContainerStyle={styles.listContent}
@@ -209,6 +313,34 @@ export default function LibraryScreen() {
             <Text style={styles.kpiLabelLight}>CONCEPTS LEARNED</Text>
           </View>
 
+          <View style={styles.reminderRow}>
+            <View style={styles.reminderCopy}>
+              <Text style={styles.reminderTitle}>07:00 Morning Reminder</Text>
+              <Text style={styles.reminderSub}>
+                Local Android notification (works offline, APK recommended).
+              </Text>
+            </View>
+            <Pressable
+              onPress={handleToggleReminder}
+              disabled={reminderBusy}
+              style={[
+                styles.reminderBtn,
+                prefs.morningReminder && styles.reminderBtnActive,
+              ]}
+              accessibilityRole="switch"
+              accessibilityState={{ checked: prefs.morningReminder }}
+            >
+              <Text
+                style={[
+                  styles.reminderBtnText,
+                  prefs.morningReminder && styles.reminderBtnTextActive,
+                ]}
+              >
+                {prefs.morningReminder ? 'ON' : 'OFF'}
+              </Text>
+            </Pressable>
+          </View>
+
           <WeightList title="TOP LIKED SOURCES" entries={topSources} accent={DS.lilac} />
           <WeightList title="TOP LIKED TOPICS" entries={topCategories} accent={DS.lilac} />
           <WeightList title="DOWNRANKED SOURCES" entries={mutedSources} accent={DS.fuchsia} />
@@ -248,12 +380,58 @@ const styles = StyleSheet.create({
     color: DS.mutedChrome,
     fontSize: 10,
     fontWeight: '500',
-    letterSpacing: 1.0,
+    letterSpacing: 0.8,
   },
   segmentTextActive: {
     color: DS.ink,
   },
   listContent: { paddingBottom: 32 },
+  digestHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+    paddingHorizontal: 20,
+    paddingVertical: 20,
+    backgroundColor: DS.lilac,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: DS.canvas,
+  },
+  digestTextWrap: {
+    flex: 1,
+    gap: 3,
+  },
+  digestKicker: {
+    color: DS.canvas,
+    fontSize: 10,
+    fontWeight: '600',
+    letterSpacing: 1.3,
+  },
+  digestTitle: {
+    color: DS.canvas,
+    fontSize: 22,
+    fontWeight: '400',
+    letterSpacing: -0.5,
+  },
+  digestSub: {
+    color: DS.canvas,
+    fontSize: 12,
+  },
+  shareDigestBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    borderWidth: 1,
+    borderColor: DS.canvas,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  shareDigestText: {
+    color: DS.canvas,
+    fontSize: 10,
+    fontWeight: '600',
+    letterSpacing: 0.9,
+  },
   glossaryRow: {
     paddingHorizontal: 20,
     paddingVertical: 18,
@@ -331,6 +509,49 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '500',
     letterSpacing: 1.2,
+  },
+  reminderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 14,
+    paddingHorizontal: 20,
+    paddingVertical: 18,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: DS.chrome,
+  },
+  reminderCopy: {
+    flex: 1,
+    gap: 3,
+  },
+  reminderTitle: {
+    color: DS.ink,
+    fontSize: 15,
+    fontWeight: '500',
+  },
+  reminderSub: {
+    color: DS.quietChrome,
+    fontSize: 12,
+    lineHeight: 17,
+  },
+  reminderBtn: {
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: DS.line,
+  },
+  reminderBtnActive: {
+    backgroundColor: DS.fuchsia,
+    borderColor: DS.fuchsia,
+  },
+  reminderBtnText: {
+    color: DS.ink,
+    fontSize: 11,
+    fontWeight: '600',
+    letterSpacing: 1.0,
+  },
+  reminderBtnTextActive: {
+    color: DS.ink,
   },
   statsSection: {
     paddingHorizontal: 20,

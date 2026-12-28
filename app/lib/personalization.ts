@@ -25,6 +25,8 @@ export interface UserPrefs {
   totalReadAllTime: number;
   /** Learned AI glossary terms */
   glossary: LearnedTerm[];
+  /** Daily local morning notification reminder (07:00 local time) */
+  morningReminder: boolean;
 }
 
 export const DEFAULT_PREFS: UserPrefs = {
@@ -35,6 +37,7 @@ export const DEFAULT_PREFS: UserPrefs = {
   lastCompletedDay: null,
   totalReadAllTime: 0,
   glossary: [],
+  morningReminder: false,
 };
 
 export function todayDayKey(now = new Date()): string {
@@ -70,6 +73,7 @@ export async function loadPrefs(): Promise<UserPrefs> {
       totalReadAllTime:
         typeof parsed.totalReadAllTime === 'number' ? parsed.totalReadAllTime : 0,
       glossary: Array.isArray(parsed.glossary) ? parsed.glossary : [],
+      morningReminder: Boolean(parsed.morningReminder),
     };
   } catch {
     return DEFAULT_PREFS;
@@ -136,22 +140,27 @@ export function isEnglishTitle(title: string): boolean {
 }
 
 export function personalScore(item: FeedItem, prefs: UserPrefs, nowMs = Date.now()): number {
-  const baseAi = item.ai_score !== null ? item.ai_score : Math.min(5, item.score * 0.6);
+  const baseAi = item.ai_score !== null ? item.ai_score : Math.min(4.5, item.score * 0.5);
+  const weightBoost = ((item.source_weight ?? 3) - 3) * 0.85;
   const srcBoost = (prefs.sourceWeights[item.source] ?? 0) * 0.9;
   const catBoost = (prefs.categoryWeights[item.category] ?? 0) * 0.6;
   const voteBias = (prefs.itemVotes[item.id] ?? 0) * 1.5;
   const ts = Math.min(Date.parse(item.published_at) || nowMs, nowMs);
   const ageHours = Math.max(0, (nowMs - ts) / 3600000);
   const agePenalty = Math.min(Math.floor(ageHours / 8), 4);
-  return baseAi + srcBoost + catBoost + voteBias - agePenalty;
+  return baseAi + weightBoost + srcBoost + catBoost + voteBias - agePenalty;
 }
+
+const NOISE_TERM_RE = /\b(?:seo|keyword mining|anti-detect|fingerprint browser|browser tracking|scraping evasion)\b/i;
+const BUILD_TAG_RE = /(?:\b[br]\d{3,}\b|\bnightly\b)/i;
 
 /**
  * Curate the Daily Finish Line (7 stories):
  * - English only
- * - No downvoted-out garbage (item vote -1 pushed down / excluded when enough alternatives)
- * - Max 2 per source for real breadth
- * - Personalized live using thumbs up/down weights
+ * - No downvoted-out garbage (item vote -1 excluded)
+ * - Skip bare build tags & nightly builds unless explicitly upvoted
+ * - Max 2 per source, max 1 release repo item for real breadth
+ * - Personalized live using source authority (source_weight) + thumbs up/down
  */
 export function pickTodayStories(
   items: FeedItem[],
@@ -163,7 +172,14 @@ export function pickTodayStories(
     if (!isEnglishTitle(item.title)) return false;
     if (item.source.toLowerCase().includes('forum') && item.ai_score === null) return false;
     if (prefs.itemVotes[item.id] === -1) return false;
-    if (item.ai_score !== null && item.ai_score < 4) return false;
+    if (item.ai_score !== null && item.ai_score < 5) return false;
+    if (
+      item.source.toLowerCase().includes('releases') &&
+      BUILD_TAG_RE.test(item.title) &&
+      prefs.itemVotes[item.id] !== 1
+    ) {
+      return false;
+    }
     return true;
   });
 
@@ -173,12 +189,16 @@ export function pickTodayStories(
 
   const picked: FeedItem[] = [];
   const srcCounts: Record<string, number> = {};
+  let releaseCount = 0;
   for (const item of ranked) {
     if (picked.length >= goal) break;
+    const isRelease = item.source.toLowerCase().includes('releases');
+    if (isRelease && releaseCount >= 1) continue;
     const count = srcCounts[item.source] ?? 0;
     if (count < 2) {
       picked.push(item);
       srcCounts[item.source] = count + 1;
+      if (isRelease) releaseCount += 1;
     }
   }
   return picked;
@@ -186,17 +206,72 @@ export function pickTodayStories(
 
 export function parseTermCard(raw: string): { term: string; definition: string } | null {
   if (!raw || !raw.trim()) return null;
-  const cleaned = raw.trim();
-  const idx = cleaned.indexOf(':');
-  if (idx > 0 && idx < 60) {
-    const term = cleaned.slice(0, idx).trim();
-    const definition = cleaned.slice(idx + 1).trim();
-    if (term && definition) return { term, definition };
+  let cleaned = raw.trim().replace(/\n+/g, ' ');
+  if (NOISE_TERM_RE.test(cleaned)) return null;
+  if (!cleaned.includes(':')) {
+    for (const sep of [' – ', ' — ']) {
+      if (cleaned.includes(sep)) {
+        const [head, ...rest] = cleaned.split(sep);
+        const tail = rest.join(sep).trim();
+        if (head.trim().length >= 2 && head.trim().length <= 50 && tail.length >= 8) {
+          cleaned = `${head.trim()}: ${tail}`;
+          break;
+        }
+      }
+    }
   }
-  return {
-    term: cleaned.slice(0, 60),
-    definition: 'Tap "Read full article" on the story to inspect how this concept is used in context.',
-  };
+  const idx = cleaned.indexOf(':');
+  if (idx < 2 || idx > 50) return null;
+  const term = cleaned.slice(0, idx).trim();
+  const definition = cleaned.slice(idx + 1).trim();
+  if (term.length < 2 || definition.length < 8) return null;
+  return { term, definition };
+}
+
+export function pickWeeklyDigest(
+  items: FeedItem[],
+  prefs: UserPrefs,
+  count = 5,
+): FeedItem[] {
+  const nowMs = Date.now();
+  const weekCutoff = nowMs - 7 * 24 * 3600000;
+  const eligible = items.filter((item) => {
+    if (!isEnglishTitle(item.title)) return false;
+    if (item.category === 'alerts') return false;
+    if (item.source.toLowerCase().includes('forum') && item.ai_score === null) return false;
+    if (prefs.itemVotes[item.id] === -1) return false;
+    if (
+      item.source.toLowerCase().includes('releases') &&
+      BUILD_TAG_RE.test(item.title) &&
+      prefs.itemVotes[item.id] !== 1
+    ) {
+      return false;
+    }
+    const ts = Date.parse(item.published_at);
+    return !Number.isNaN(ts) && ts >= weekCutoff;
+  });
+
+  const ranked = eligible.slice().sort((a, b) => {
+    const scoreA =
+      (a.ai_score ?? Math.min(4.5, a.score * 0.5)) +
+      ((a.source_weight ?? 3) - 3) * 0.7 +
+      (prefs.sourceWeights[a.source] ?? 0) * 0.5;
+    const scoreB =
+      (b.ai_score ?? Math.min(4.5, b.score * 0.5)) +
+      ((b.source_weight ?? 3) - 3) * 0.7 +
+      (prefs.sourceWeights[b.source] ?? 0) * 0.5;
+    return scoreB - scoreA;
+  });
+
+  const picked: FeedItem[] = [];
+  const usedSources = new Set<string>();
+  for (const item of ranked) {
+    if (picked.length >= count) break;
+    if (usedSources.has(item.source)) continue;
+    picked.push(item);
+    usedSources.add(item.source);
+  }
+  return picked;
 }
 
 export async function openArticleInApp(url: string): Promise<void> {

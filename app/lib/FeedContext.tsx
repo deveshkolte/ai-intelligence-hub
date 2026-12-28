@@ -47,6 +47,7 @@ interface FeedContextValue {
   removeLearnedTerm: (term: string) => void;
   isTermLearned: (rawTerm: string) => boolean;
   recordTodayGoalComplete: () => void;
+  setMorningReminderEnabled: (enabled: boolean) => void;
   getItemById: (id: string) => FeedItem | undefined;
 }
 
@@ -273,6 +274,14 @@ export function FeedProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const setMorningReminderEnabled = useCallback((enabled: boolean) => {
+    setPrefs((prev) => {
+      const next: UserPrefs = { ...prev, morningReminder: enabled };
+      void savePrefs(next);
+      return next;
+    });
+  }, []);
+
   const getItemById = useCallback(
     (id: string) => feed?.items.find((item) => item.id === id),
     [feed],
@@ -297,6 +306,7 @@ export function FeedProvider({ children }: { children: React.ReactNode }) {
       removeLearnedTerm,
       isTermLearned,
       recordTodayGoalComplete,
+      setMorningReminderEnabled,
       getItemById,
     }),
     [
@@ -317,6 +327,7 @@ export function FeedProvider({ children }: { children: React.ReactNode }) {
       removeLearnedTerm,
       isTermLearned,
       recordTodayGoalComplete,
+      setMorningReminderEnabled,
       getItemById,
     ],
   );

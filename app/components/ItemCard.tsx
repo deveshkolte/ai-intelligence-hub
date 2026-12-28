@@ -372,18 +372,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 8,
   },
   actionBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    paddingVertical: 2,
+    gap: 4,
+    paddingVertical: 4,
   },
   actionLabel: {
     color: DS.mutedChrome,
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '400',
-    letterSpacing: 0.7,
+    letterSpacing: 0.5,
   },
   actionActive: {
     color: DS.fuchsia,
@@ -391,10 +392,10 @@ const styles = StyleSheet.create({
   voteGroup: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 10,
   },
   voteBtn: {
-    paddingVertical: 2,
+    paddingVertical: 4,
     paddingHorizontal: 2,
   },
 });
