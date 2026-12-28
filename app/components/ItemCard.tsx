@@ -1,7 +1,5 @@
 import React from 'react';
 import {
-  Alert,
-  Linking,
   Pressable,
   Share,
   StyleSheet,
@@ -15,33 +13,17 @@ import {
   extractDomain,
   FeedItem,
   formatRelativeTime,
-  isSafeHttpUrl,
 } from '@/lib/schema';
 import { useFeed } from '@/lib/FeedContext';
+import { openArticleInApp } from '@/lib/personalization';
 import { DS, sourceInitials, sourceMarkStyle } from '@/lib/theme';
-
-async function openExternal(url: string) {
-  if (!isSafeHttpUrl(url)) {
-    Alert.alert('Blocked link', 'Only http:// and https:// links are allowed.');
-    return;
-  }
-  try {
-    const ok = await Linking.canOpenURL(url);
-    if (ok) {
-      await Linking.openURL(url);
-    } else {
-      Alert.alert('Cannot open link', url);
-    }
-  } catch {
-    Alert.alert('Cannot open link', url);
-  }
-}
 
 export function ItemCard({ item }: { item: FeedItem }) {
   const router = useRouter();
-  const { bookmarks, readIds, toggleBookmark, markRead, toggleRead } = useFeed();
+  const { bookmarks, readIds, prefs, toggleBookmark, markRead, toggleRead, voteStory } = useFeed();
   const isBookmarked = bookmarks.has(item.id);
   const isRead = readIds.has(item.id);
+  const vote = prefs.itemVotes[item.id];
   const mark = sourceMarkStyle(item.source);
   const preview = item.summary ?? item.snippet ?? null;
   const domain = extractDomain(item.url);
@@ -122,7 +104,8 @@ export function ItemCard({ item }: { item: FeedItem }) {
       <Pressable
         onPress={(e) => {
           e.stopPropagation();
-          void openExternal(item.url);
+          markRead(item.id);
+          void openArticleInApp(item.url);
         }}
         style={styles.linkStrip}
         accessibilityLabel={`Open ${domain}`}
@@ -211,7 +194,8 @@ export function ItemCard({ item }: { item: FeedItem }) {
         <Pressable
           onPress={(e) => {
             e.stopPropagation();
-            void openExternal(item.url);
+            markRead(item.id);
+            void openArticleInApp(item.url);
           }}
           hitSlop={10}
           style={styles.actionBtn}
@@ -220,6 +204,41 @@ export function ItemCard({ item }: { item: FeedItem }) {
           <Ionicons name="open-outline" size={14} color={DS.mutedChrome} />
           <Text style={styles.actionLabel}>OPEN</Text>
         </Pressable>
+
+        <View style={styles.voteGroup}>
+          <Pressable
+            onPress={(e) => {
+              e.stopPropagation();
+              void Haptics.selectionAsync();
+              voteStory(item, 1);
+            }}
+            hitSlop={10}
+            style={styles.voteBtn}
+            accessibilityLabel={vote === 1 ? 'Remove upvote' : 'More like this'}
+          >
+            <Ionicons
+              name={vote === 1 ? 'thumbs-up' : 'thumbs-up-outline'}
+              size={14}
+              color={vote === 1 ? DS.lilac : DS.mutedChrome}
+            />
+          </Pressable>
+          <Pressable
+            onPress={(e) => {
+              e.stopPropagation();
+              void Haptics.selectionAsync();
+              voteStory(item, -1);
+            }}
+            hitSlop={10}
+            style={styles.voteBtn}
+            accessibilityLabel={vote === -1 ? 'Remove downvote' : 'Less like this'}
+          >
+            <Ionicons
+              name={vote === -1 ? 'thumbs-down' : 'thumbs-down-outline'}
+              size={14}
+              color={vote === -1 ? DS.fuchsia : DS.mutedChrome}
+            />
+          </Pressable>
+        </View>
       </View>
     </Pressable>
   );
@@ -368,5 +387,14 @@ const styles = StyleSheet.create({
   },
   actionActive: {
     color: DS.fuchsia,
+  },
+  voteGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  voteBtn: {
+    paddingVertical: 2,
+    paddingHorizontal: 2,
   },
 });

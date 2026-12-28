@@ -1,7 +1,5 @@
 import React from 'react';
 import {
-  Alert,
-  Linking,
   Pressable,
   ScrollView,
   Share,
@@ -13,22 +11,10 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useLocalSearchParams } from 'expo-router';
 import { useFeed } from '@/lib/FeedContext';
-import { extractDomain, formatFullDate, isSafeHttpUrl } from '@/lib/schema';
+import { openArticleInApp, parseTermCard } from '@/lib/personalization';
+import { extractDomain, formatFullDate } from '@/lib/schema';
 import { DS, sourceInitials, sourceMarkStyle } from '@/lib/theme';
 import { EmptyView } from '@/components/StateBanner';
-
-async function openSafeUrl(url: string) {
-  if (!isSafeHttpUrl(url)) {
-    Alert.alert('Blocked link', 'Only http:// and https:// links are allowed.');
-    return;
-  }
-  const supported = await Linking.canOpenURL(url);
-  if (supported) {
-    await Linking.openURL(url);
-  } else {
-    Alert.alert('Cannot open link', url);
-  }
-}
 
 function SpecRow({ label, value }: { label: string; value: string }) {
   return (
@@ -43,7 +29,17 @@ function SpecRow({ label, value }: { label: string; value: string }) {
 
 export default function DetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { getItemById, bookmarks, readIds, toggleBookmark, toggleRead } = useFeed();
+  const {
+    getItemById,
+    bookmarks,
+    readIds,
+    prefs,
+    toggleBookmark,
+    toggleRead,
+    voteStory,
+    markTermLearned,
+    isTermLearned,
+  } = useFeed();
   const item = typeof id === 'string' ? getItemById(id) : undefined;
 
   if (!item) {
@@ -57,6 +53,9 @@ export default function DetailScreen() {
 
   const isBookmarked = bookmarks.has(item.id);
   const isRead = readIds.has(item.id);
+  const vote = prefs.itemVotes[item.id];
+  const termLearned = item.term ? isTermLearned(item.term) : false;
+  const parsedTerm = item.term ? parseTermCard(item.term) : null;
   const domain = extractDomain(item.url);
   const mark = sourceMarkStyle(item.source);
   const provenance = item.summary
@@ -99,7 +98,7 @@ export default function DetailScreen() {
 
       {/* Primary flat fuchsia slab CTA */}
       <Pressable
-        onPress={() => openSafeUrl(item.url)}
+        onPress={() => openArticleInApp(item.url)}
         style={styles.primarySlab}
         accessibilityRole="button"
       >
@@ -147,6 +146,38 @@ export default function DetailScreen() {
           <Ionicons name="share-outline" size={15} color={DS.quietChrome} />
           <Text style={styles.actionLabel}>SHARE</Text>
         </Pressable>
+        <View style={styles.voteGroup}>
+          <Pressable
+            onPress={() => {
+              void Haptics.selectionAsync();
+              voteStory(item, 1);
+            }}
+            hitSlop={10}
+            style={styles.actionBtn}
+            accessibilityLabel="More like this"
+          >
+            <Ionicons
+              name={vote === 1 ? 'thumbs-up' : 'thumbs-up-outline'}
+              size={15}
+              color={vote === 1 ? DS.lilac : DS.quietChrome}
+            />
+          </Pressable>
+          <Pressable
+            onPress={() => {
+              void Haptics.selectionAsync();
+              voteStory(item, -1);
+            }}
+            hitSlop={10}
+            style={styles.actionBtn}
+            accessibilityLabel="Less like this"
+          >
+            <Ionicons
+              name={vote === -1 ? 'thumbs-down' : 'thumbs-down-outline'}
+              size={15}
+              color={vote === -1 ? DS.fuchsia : DS.quietChrome}
+            />
+          </Pressable>
+        </View>
       </View>
 
       {item.summary ? (
@@ -172,12 +203,34 @@ export default function DetailScreen() {
         </View>
       ) : null}
 
-      {item.term ? (
+      {item.term && parsedTerm ? (
         <View style={styles.section}>
-          <Text style={[styles.sectionLabel, { color: DS.fuchsia }]}>
-            KEY TERM
-          </Text>
-          <Text style={styles.body}>{item.term}</Text>
+          <View style={styles.termHeader}>
+            <Text style={[styles.sectionLabel, { color: DS.fuchsia }]}>
+              KEY TERM
+            </Text>
+            <Pressable
+              onPress={() => {
+                if (termLearned) return;
+                void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+                markTermLearned(item.term!, item.source);
+              }}
+              style={[styles.learnBtn, termLearned && styles.learnBtnDone]}
+              accessibilityRole="button"
+              accessibilityLabel={termLearned ? 'Term learned' : 'Mark term as learned'}
+            >
+              <Ionicons
+                name={termLearned ? 'checkmark' : 'add'}
+                size={13}
+                color={termLearned ? DS.canvas : DS.ink}
+              />
+              <Text style={[styles.learnBtnText, termLearned && styles.learnBtnTextDone]}>
+                {termLearned ? 'LEARNED' : 'MARK LEARNED'}
+              </Text>
+            </Pressable>
+          </View>
+          <Text style={styles.termTitle}>{parsedTerm.term}</Text>
+          <Text style={styles.mutedBody}>{parsedTerm.definition}</Text>
         </View>
       ) : null}
 
@@ -196,7 +249,7 @@ export default function DetailScreen() {
               : `Unscored · Prefilter ${item.score}`
           }
         />
-        <Pressable onPress={() => openSafeUrl(item.url)} style={styles.rawUrlBtn}>
+        <Pressable onPress={() => openArticleInApp(item.url)} style={styles.rawUrlBtn}>
           <Text style={styles.linkText} numberOfLines={3}>
             {item.url}
           </Text>
@@ -211,7 +264,7 @@ export default function DetailScreen() {
           {item.other_links.map((link) => (
             <Pressable
               key={link}
-              onPress={() => openSafeUrl(link)}
+              onPress={() => openArticleInApp(link)}
               style={styles.relatedRow}
             >
               <Text style={styles.linkText} numberOfLines={2}>
@@ -301,6 +354,45 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '400',
     letterSpacing: 0.8,
+  },
+  voteGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+  },
+  termHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  termTitle: {
+    color: DS.ink,
+    fontSize: 18,
+    fontWeight: '500',
+    letterSpacing: -0.2,
+  },
+  learnBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: DS.fuchsia,
+  },
+  learnBtnDone: {
+    backgroundColor: DS.lilac,
+    borderColor: DS.lilac,
+  },
+  learnBtnText: {
+    color: DS.ink,
+    fontSize: 10,
+    fontWeight: '500',
+    letterSpacing: 0.8,
+  },
+  learnBtnTextDone: {
+    color: DS.canvas,
   },
   section: {
     paddingHorizontal: 22,
