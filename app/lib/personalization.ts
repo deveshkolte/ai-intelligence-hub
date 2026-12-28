@@ -147,7 +147,7 @@ export function personalScore(item: FeedItem, prefs: UserPrefs, nowMs = Date.now
   const voteBias = (prefs.itemVotes[item.id] ?? 0) * 1.5;
   const ts = Math.min(Date.parse(item.published_at) || nowMs, nowMs);
   const ageHours = Math.max(0, (nowMs - ts) / 3600000);
-  const agePenalty = Math.min(Math.floor(ageHours / 8), 4);
+  const agePenalty = Math.min(Math.floor(ageHours / 12), 3);
   return baseAi + weightBoost + srcBoost + catBoost + voteBias - agePenalty;
 }
 
@@ -206,7 +206,11 @@ export function pickTodayStories(
 
 export function parseTermCard(raw: string): { term: string; definition: string } | null {
   if (!raw || !raw.trim()) return null;
-  let cleaned = raw.trim().replace(/\n+/g, ' ');
+  let cleaned = raw
+    .trim()
+    .replace(/\n+/g, ' ')
+    .replace(/^(?:key\s+)?term\s*:\s*/i, '')
+    .trim();
   if (NOISE_TERM_RE.test(cleaned)) return null;
   if (!cleaned.includes(':')) {
     for (const sep of [' – ', ' — ']) {
