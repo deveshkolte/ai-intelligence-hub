@@ -1,8 +1,14 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
+import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
+import { useRouter } from 'expo-router';
 import { useFeed } from '@/lib/FeedContext';
+import {
+  parseTermCard,
+  pickTodayStories,
+} from '@/lib/personalization';
 import { FeedItem, formatRelativeTime } from '@/lib/schema';
 import { DS } from '@/lib/theme';
 import { ItemCard } from '@/components/ItemCard';
@@ -14,51 +20,34 @@ import {
   StaleFeedBanner,
 } from '@/components/StateBanner';
 
-function buildLatestFeed(
-  items: FeedItem[],
-  hideRead: boolean,
-  readIds: Set<string>,
-): FeedItem[] {
-  const nowMs = Date.now();
-  return items
-    .filter((item) => {
-      if (hideRead && readIds.has(item.id)) return false;
-      if (item.ai_score !== null && item.ai_score < 5) return false;
-      if (item.ai_score === null && item.source.toLowerCase().includes('forum')) {
-        return false;
-      }
-      return true;
-    })
-    .slice()
-    .sort((a, b) => {
-      const ta = Math.min(Date.parse(a.published_at) || 0, nowMs);
-      const tb = Math.min(Date.parse(b.published_at) || 0, nowMs);
-      return tb - ta;
-    });
-}
+const DAILY_GOAL = 7;
 
-function SplitPosterHeader({
-  count,
+function TodayHeader({
+  readCount,
+  goalCount,
+  streak,
   lastUpdated,
-  hideRead,
-  onToggleHideRead,
+  complete,
 }: {
-  count: number;
+  readCount: number;
+  goalCount: number;
+  streak: number;
   lastUpdated: string | null;
-  hideRead: boolean;
-  onToggleHideRead: () => void;
+  complete: boolean;
 }) {
+  const pct = goalCount > 0 ? Math.min(100, Math.round((readCount / goalCount) * 100)) : 0;
+
   return (
     <View>
       {/* Hard-edged 50/50 split poster: fuchsia left, lilac construction graphic right */}
       <View style={styles.splitPoster}>
         <View style={styles.fuchsiaSlab}>
-          <Text style={styles.posterKicker}>EDITION</Text>
+          <Text style={styles.posterKicker}>DAILY BRIEF</Text>
           <Text style={styles.posterHeadline}>
-            {'AI\nHub\nDaily'}
+            {'AI\nHub\nToday'}
           </Text>
           <Text style={styles.posterMeta}>
-            {count} updates{lastUpdated ? ` · ${lastUpdated}` : ''}
+            {goalCount} curated{lastUpdated ? ` · ${lastUpdated}` : ''}
           </Text>
         </View>
         <View style={styles.lilacField} accessible={false}>
@@ -72,18 +61,116 @@ function SplitPosterHeader({
         </View>
       </View>
 
-      {/* Quiet black specimen control strip */}
+      {/* Progress bar & streak strip */}
+      <View style={styles.progressSection}>
+        <View style={styles.progressMetaRow}>
+          <Text style={styles.progressLabel}>
+            {readCount}/{goalCount} DONE
+          </Text>
+          <Text style={[styles.streakLabel, streak > 0 && { color: DS.lilac }]}>
+            {streak}-DAY STREAK
+          </Text>
+        </View>
+        <View style={styles.progressTrack}>
+          <View
+            style={[
+              styles.progressFill,
+              { width: `${pct}%`, backgroundColor: complete ? DS.lilac : DS.fuchsia },
+            ]}
+          />
+        </View>
+      </View>
+
+      {/* Celebratory complete banner */}
+      {complete ? (
+        <View style={styles.completeBanner}>
+          <View style={styles.completeTextWrap}>
+            <Text style={styles.completeTitle}>Daily brief complete.</Text>
+            <Text style={styles.completeSub}>
+              You finished today&apos;s {goalCount} stories. Stop scrolling — or browse Discover.
+            </Text>
+          </View>
+          <Ionicons name="checkmark-sharp" size={24} color={DS.canvas} />
+        </View>
+      ) : null}
+
       <View style={styles.controlStrip}>
-        <Text style={styles.controlLabel}>LATEST STREAM</Text>
+        <Text style={styles.controlLabel}>TOP {goalCount} FOR YOU</Text>
+        <Text style={styles.controlHint}>THUMBS TUNE RANKING</Text>
+      </View>
+    </View>
+  );
+}
+
+function ConceptQuizCard({
+  item,
+  learned,
+  onLearn,
+}: {
+  item: FeedItem;
+  learned: boolean;
+  onLearn: () => void;
+}) {
+  const [revealed, setRevealed] = useState(false);
+  const parsed = item.term ? parseTermCard(item.term) : null;
+  if (!parsed) return null;
+
+  return (
+    <View style={styles.quizSection}>
+      <View style={styles.quizTopRow}>
+        <Text style={styles.quizKicker}>DAILY CONCEPT</Text>
+        <Text style={styles.quizSource} numberOfLines={1}>
+          {item.source}
+        </Text>
+      </View>
+
+      <Pressable
+        onPress={() => {
+          void Haptics.selectionAsync();
+          setRevealed((v) => !v);
+        }}
+        style={styles.quizCard}
+        accessibilityRole="button"
+        accessibilityLabel={revealed ? `Hide definition for ${parsed.term}` : `Reveal definition for ${parsed.term}`}
+      >
+        <Text style={styles.quizTerm}>{parsed.term}</Text>
+        {revealed ? (
+          <Text style={styles.quizDef}>{parsed.definition}</Text>
+        ) : (
+          <Text style={styles.quizPrompt}>TAP TO REVEAL DEFINITION</Text>
+        )}
+      </Pressable>
+
+      <View style={styles.quizActions}>
         <Pressable
-          onPress={onToggleHideRead}
-          style={[styles.modePill, hideRead && styles.modePillActive]}
-          accessibilityRole="button"
-          accessibilityLabel={hideRead ? 'Showing unread only' : 'Hide read stories'}
+          onPress={() => {
+            void Haptics.selectionAsync();
+            setRevealed((v) => !v);
+          }}
+          style={styles.quizLinkBtn}
         >
-          <View style={[styles.pillDot, hideRead && styles.pillDotActive]} />
-          <Text style={[styles.pillText, hideRead && styles.pillTextActive]}>
-            {hideRead ? 'UNREAD ONLY' : 'HIDE READ'}
+          <Text style={styles.quizLinkText}>
+            {revealed ? 'HIDE ANSWER' : 'REVEAL'}
+          </Text>
+        </Pressable>
+
+        <Pressable
+          onPress={() => {
+            if (learned) return;
+            void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+            onLearn();
+          }}
+          style={[styles.learnBtn, learned && styles.learnBtnDone]}
+          accessibilityRole="button"
+          accessibilityLabel={learned ? 'Already learned' : 'Mark term learned'}
+        >
+          <Ionicons
+            name={learned ? 'checkmark' : 'add'}
+            size={13}
+            color={learned ? DS.canvas : DS.ink}
+          />
+          <Text style={[styles.learnBtnText, learned && styles.learnBtnTextDone]}>
+            {learned ? 'LEARNED' : 'MARK LEARNED'}
           </Text>
         </Pressable>
       </View>
@@ -91,19 +178,57 @@ function SplitPosterHeader({
   );
 }
 
-export default function BriefScreen() {
-  const { feed, loading, refreshing, offline, error, readIds, refresh } = useFeed();
-  const [hideRead, setHideRead] = useState(false);
+export default function TodayScreen() {
+  const router = useRouter();
+  const {
+    feed,
+    loading,
+    refreshing,
+    offline,
+    error,
+    readIds,
+    prefs,
+    refresh,
+    markTermLearned,
+    isTermLearned,
+    recordTodayGoalComplete,
+  } = useFeed();
 
-  const items = useMemo(
-    () => buildLatestFeed(feed?.items ?? [], hideRead, readIds),
-    [feed, hideRead, readIds],
+  const todayItems = useMemo(
+    () => pickTodayStories(feed?.items ?? [], prefs, DAILY_GOAL),
+    [feed, prefs],
   );
+
+  const readTodayCount = useMemo(
+    () => todayItems.filter((item) => readIds.has(item.id)).length,
+    [todayItems, readIds],
+  );
+
+  const isComplete = todayItems.length > 0 && readTodayCount >= todayItems.length;
+
+  useEffect(() => {
+    if (isComplete) {
+      recordTodayGoalComplete();
+    }
+  }, [isComplete, recordTodayGoalComplete]);
+
+  const quizItem = useMemo(() => {
+    const withTermToday = todayItems.find(
+      (i) => i.term && !isTermLearned(i.term),
+    );
+    if (withTermToday) return withTermToday;
+    const withTermAnyUnlearned = (feed?.items ?? []).find(
+      (i) => i.term && !isTermLearned(i.term),
+    );
+    if (withTermAnyUnlearned) return withTermAnyUnlearned;
+    return todayItems.find((i) => i.term) ?? null;
+  }, [todayItems, feed, isTermLearned]);
 
   if (loading && !feed) return <LoadingView />;
   if (!feed && error) return <ErrorView message={error} onRetry={refresh} />;
 
   const lastUpdated = feed ? formatRelativeTime(feed.generated_at) : null;
+  const totalCount = feed?.items.length ?? 0;
 
   return (
     <View style={styles.container}>
@@ -114,19 +239,41 @@ export default function BriefScreen() {
       )}
 
       <FlashList
-        data={items}
+        data={todayItems}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => <ItemCard item={item} />}
         ListHeaderComponent={
-          <SplitPosterHeader
-            count={items.length}
+          <TodayHeader
+            readCount={readTodayCount}
+            goalCount={todayItems.length}
+            streak={prefs.streak}
             lastUpdated={lastUpdated}
-            hideRead={hideRead}
-            onToggleHideRead={() => {
-              void Haptics.selectionAsync();
-              setHideRead((v) => !v);
-            }}
+            complete={isComplete}
           />
+        }
+        ListFooterComponent={
+          <View>
+            {quizItem && quizItem.term ? (
+              <ConceptQuizCard
+                key={quizItem.id}
+                item={quizItem}
+                learned={isTermLearned(quizItem.term)}
+                onLearn={() => markTermLearned(quizItem.term!, quizItem.source)}
+              />
+            ) : null}
+
+            <Pressable
+              onPress={() => router.push('/all')}
+              style={styles.discoverCta}
+              accessibilityRole="button"
+              accessibilityLabel={`Browse all ${totalCount} updates in Discover`}
+            >
+              <Text style={styles.discoverCtaText}>
+                Browse all {totalCount} updates
+              </Text>
+              <Ionicons name="arrow-forward" size={16} color={DS.ink} />
+            </Pressable>
+          </View>
         }
         refreshControl={
           <RefreshControl
@@ -137,12 +284,8 @@ export default function BriefScreen() {
         }
         ListEmptyComponent={
           <EmptyView
-            title={hideRead ? 'All caught up.' : 'No stories yet.'}
-            subtitle={
-              hideRead
-                ? 'Toggle Unread Only off to review read updates.'
-                : 'Pull down to fetch the latest feed.'
-            }
+            title="Nothing curated yet."
+            subtitle="Pull down to refresh the feed or browse Discover."
           />
         }
         contentContainerStyle={styles.listContent}
@@ -155,7 +298,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: DS.canvas },
   splitPoster: {
     flexDirection: 'row',
-    height: 184,
+    height: 176,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: DS.chrome,
   },
@@ -167,9 +310,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   posterKicker: {
-    color: DS.blush,
+    color: DS.canvas,
     fontSize: 10,
-    fontWeight: '400',
+    fontWeight: '600',
     letterSpacing: 1.4,
   },
   posterHeadline: {
@@ -182,7 +325,7 @@ const styles = StyleSheet.create({
   posterMeta: {
     color: DS.ink,
     fontSize: 11,
-    fontWeight: '400',
+    fontWeight: '500',
   },
   lilacField: {
     flex: 1,
@@ -220,12 +363,71 @@ const styles = StyleSheet.create({
     borderRadius: 3.5,
     backgroundColor: DS.fuchsia,
   },
+  progressSection: {
+    paddingHorizontal: 20,
+    paddingVertical: 14,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: DS.chrome,
+    gap: 8,
+  },
+  progressMetaRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  progressLabel: {
+    color: DS.ink,
+    fontSize: 11,
+    fontWeight: '500',
+    letterSpacing: 1.1,
+  },
+  streakLabel: {
+    color: DS.quietChrome,
+    fontSize: 11,
+    fontWeight: '500',
+    letterSpacing: 1.1,
+  },
+  progressTrack: {
+    height: 4,
+    backgroundColor: DS.chrome,
+    width: '100%',
+  },
+  progressFill: {
+    height: 4,
+  },
+  completeBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+    backgroundColor: DS.lilac,
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: DS.canvas,
+  },
+  completeTextWrap: {
+    flex: 1,
+    gap: 2,
+  },
+  completeTitle: {
+    color: DS.canvas,
+    fontSize: 16,
+    fontWeight: '600',
+    letterSpacing: -0.2,
+  },
+  completeSub: {
+    color: DS.canvas,
+    fontSize: 13,
+    fontWeight: '400',
+    lineHeight: 18,
+  },
   controlStrip: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
-    paddingVertical: 14,
+    paddingVertical: 12,
     backgroundColor: DS.canvas,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: DS.chrome,
@@ -236,38 +438,112 @@ const styles = StyleSheet.create({
     fontWeight: '400',
     letterSpacing: 1.2,
   },
-  modePill: {
+  controlHint: {
+    color: DS.mutedChrome,
+    fontSize: 10,
+    fontWeight: '400',
+    letterSpacing: 0.9,
+  },
+  quizSection: {
+    paddingHorizontal: 20,
+    paddingVertical: 22,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: DS.chrome,
+    gap: 12,
+  },
+  quizTopRow: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 14,
-    paddingVertical: 6,
-    borderRadius: 999,
+    gap: 10,
+  },
+  quizKicker: {
+    color: DS.fuchsia,
+    fontSize: 10,
+    fontWeight: '600',
+    letterSpacing: 1.4,
+  },
+  quizSource: {
+    color: DS.mutedChrome,
+    fontSize: 11,
+    flexShrink: 1,
+  },
+  quizCard: {
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: DS.line,
-    backgroundColor: DS.canvas,
+    backgroundColor: DS.surface,
+    padding: 18,
+    gap: 10,
   },
-  modePillActive: {
-    backgroundColor: DS.ink,
-    borderColor: DS.ink,
-  },
-  pillDot: {
-    width: 5,
-    height: 5,
-    borderRadius: 2.5,
-    backgroundColor: DS.fuchsia,
-  },
-  pillDotActive: {
-    backgroundColor: DS.canvas,
-  },
-  pillText: {
+  quizTerm: {
     color: DS.ink,
-    fontSize: 10,
-    fontWeight: '500',
-    letterSpacing: 0.8,
+    fontSize: 22,
+    fontWeight: '400',
+    letterSpacing: -0.4,
   },
-  pillTextActive: {
+  quizPrompt: {
+    color: DS.lilac,
+    fontSize: 11,
+    fontWeight: '500',
+    letterSpacing: 1.0,
+  },
+  quizDef: {
+    color: '#D4D4D4',
+    fontSize: 15,
+    lineHeight: 22,
+  },
+  quizActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  quizLinkBtn: {
+    paddingVertical: 6,
+  },
+  quizLinkText: {
+    color: DS.quietChrome,
+    fontSize: 11,
+    fontWeight: '500',
+    letterSpacing: 0.9,
+  },
+  learnBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: DS.fuchsia,
+  },
+  learnBtnDone: {
+    backgroundColor: DS.lilac,
+    borderColor: DS.lilac,
+  },
+  learnBtnText: {
+    color: DS.ink,
+    fontSize: 11,
+    fontWeight: '500',
+    letterSpacing: 0.9,
+  },
+  learnBtnTextDone: {
     color: DS.canvas,
   },
-  listContent: { paddingBottom: 32 },
+  discoverCta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginHorizontal: 20,
+    marginTop: 22,
+    paddingHorizontal: 18,
+    paddingVertical: 15,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: DS.line,
+  },
+  discoverCtaText: {
+    color: DS.ink,
+    fontSize: 13,
+    fontWeight: '400',
+    letterSpacing: 0.4,
+  },
+  listContent: { paddingBottom: 36 },
 });

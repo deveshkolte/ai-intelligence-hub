@@ -76,7 +76,7 @@ export default function TabLayout() {
         name="index"
         options={{
           title: 'AI HUB',
-          tabBarLabel: 'FEED',
+          tabBarLabel: 'TODAY',
           tabBarIcon: ({ color, focused }) => (
             <Ionicons
               name={focused ? 'square' : 'square-outline'}
@@ -89,8 +89,8 @@ export default function TabLayout() {
       <Tabs.Screen
         name="all"
         options={{
-          title: 'EXPLORE',
-          tabBarLabel: 'EXPLORE',
+          title: 'DISCOVER',
+          tabBarLabel: 'DISCOVER',
           tabBarIcon: ({ color }) => (
             <Ionicons
               name="search-outline"
@@ -124,8 +124,8 @@ export default function TabLayout() {
       <Tabs.Screen
         name="saved"
         options={{
-          title: 'SAVED',
-          tabBarLabel: 'SAVED',
+          title: 'LIBRARY',
+          tabBarLabel: 'LIBRARY',
           tabBarBadge: savedCount > 0 ? savedCount : undefined,
           tabBarBadgeStyle: {
             backgroundColor: DS.violet,
