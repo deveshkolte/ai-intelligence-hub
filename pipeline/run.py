@@ -10,10 +10,10 @@ from typing import Any
 
 import yaml
 
-from .collect import collect_all, is_mostly_english
+from .collect import collect_all, is_minor_status_incident, is_mostly_english, is_prerelease_tag
 from .export import export_feed, write_json_atomic
 from .process import dedupe_and_score, merge_with_cache, normalize_release_title, select_diverse_candidates, sort_items_ranked
-from .summarize import PROMPT_VERSION, score_and_enrich
+from .summarize import PROMPT_VERSION, sanitize_term, score_and_enrich
 
 DEPRECATION_PARSER_VERSION = 2
 
@@ -81,9 +81,11 @@ def _load_daily_budget(state: dict[str, Any], today_utc: str) -> tuple[int, dict
 
 
 def _prune_stale_forum_noise(items: list[dict[str, Any]], sources: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Apply current source keywords, exclude_keywords, and future-date clamp to cached items."""
+    """Apply current source keywords, exclude_keywords, alert noise filter, and future-date clamp."""
     rules_by_name: dict[str, tuple[list[str], list[str]]] = {}
+    weights_by_name: dict[str, int] = {}
     for src in sources:
+        weights_by_name[src.get("name", "")] = int(src.get("weight", 3))
         kw = [str(k).lower() for k in (src.get("keywords") or [])]
         ex = [str(k).lower() for k in (src.get("exclude_keywords") or [])]
         if (kw or ex) and "forum" in src.get("name", "").lower():
@@ -107,10 +109,24 @@ def _prune_stale_forum_noise(items: list[dict[str, Any]], sources: list[dict[str
         # Drop cached non-English CJK items (e.g. from bilingual ai_news_radar).
         if not is_mostly_english(f"{it.get('title', '')} {it.get('snippet', '')}"):
             continue
+        src_name = str(it.get("source") or "")
+        # Refresh source_weight from current pyramid config.
+        if src_name in weights_by_name:
+            it["source_weight"] = weights_by_name[src_name]
+            it["_weight"] = weights_by_name[src_name]
+        # Drop cached prerelease/nightly GitHub releases and minor support-desk status blips.
+        if "releases" in src_name.lower() and is_prerelease_tag(str(it.get("title") or "")):
+            continue
+        if src_name == "OpenAI Status" and is_minor_status_incident(
+            str(it.get("title") or ""), str(it.get("snippet") or "")
+        ):
+            continue
+        # Sanitize legacy malformed/non-AI terms so Daily Concept quiz stays clean.
+        it["term"] = sanitize_term(it.get("term"))
         # Prefix legacy bare build tags like "b13734" in cached items.
-        if it.get("title") and it.get("source"):
-            it["title"] = normalize_release_title(str(it["title"]), str(it["source"]))
-        rules = rules_by_name.get(it.get("source", ""))
+        if it.get("title") and src_name:
+            it["title"] = normalize_release_title(str(it["title"]), src_name)
+        rules = rules_by_name.get(src_name)
         if rules:
             kw, ex = rules
             hay = f"{it.get('title', '')} {it.get('snippet', '')}".lower()
@@ -177,7 +193,8 @@ def main() -> int:
         llm_candidates = select_diverse_candidates(
             new_for_llm,
             limit=int(budget_cfg.get("top_score_limit", 30)),
-            per_source_cap=int(budget_cfg.get("per_source_cap", 5)),
+            per_source_cap=int(budget_cfg.get("per_source_cap", 3)),
+            release_source_cap=int(budget_cfg.get("release_source_cap", 1)),
         )
         llm_stats = score_and_enrich(
             llm_candidates,

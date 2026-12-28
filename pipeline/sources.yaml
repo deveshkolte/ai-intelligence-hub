@@ -36,7 +36,7 @@ sources:
     type: rss
     url: "https://developer.nvidia.com/blog/feed/"
     category: tools
-    weight: 4
+    weight: 3
     max_items: 10
     enabled: true
 
@@ -45,7 +45,7 @@ sources:
     type: rss
     url: "https://engineering.fb.com/category/ml-applications/feed/"
     category: research
-    weight: 4
+    weight: 3
     max_items: 10
     enabled: true
 
@@ -54,8 +54,8 @@ sources:
     type: rss
     url: "https://github.com/anthropics/anthropic-sdk-python/releases.atom"
     category: tools
-    weight: 5
-    max_items: 5
+    weight: 3
+    max_items: 3
     enabled: true
 
   - id: mistral-releases
@@ -111,7 +111,7 @@ sources:
     type: rss
     url: "https://lilianweng.github.io/index.xml"
     category: research
-    weight: 5
+    weight: 4
     max_items: 5
     max_age_days: 365
     enabled: true
@@ -253,7 +253,7 @@ sources:
     type: rss
     url: "https://bsky.app/profile/simonwillison.net/rss"
     category: people
-    weight: 4
+    weight: 3
     max_items: 8
     enabled: true
 
@@ -262,7 +262,7 @@ sources:
     type: rss
     url: "https://www.oneusefulthing.org/feed"
     category: people
-    weight: 4
+    weight: 3
     max_items: 6
     enabled: true
 
@@ -281,7 +281,7 @@ sources:
     type: rss
     url: "https://eugeneyan.com/rss/"
     category: agents
-    weight: 4
+    weight: 3
     max_items: 5
     enabled: true
 
@@ -290,7 +290,7 @@ sources:
     type: rss
     url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCZHmQk67mSJgfCCTn7xBfew"
     category: research
-    weight: 4
+    weight: 3
     max_items: 5
     enabled: true
 
@@ -310,7 +310,7 @@ sources:
     type: rss
     url: "https://www.latent.space/feed"
     category: agents
-    weight: 5
+    weight: 4
     max_items: 6
     enabled: true
 
@@ -319,7 +319,7 @@ sources:
     type: rss
     url: "https://the-decoder.com/feed/"
     category: models
-    weight: 3
+    weight: 4
     max_items: 8
     enabled: true
 
@@ -378,7 +378,7 @@ sources:
     type: follow_builders_x
     url: "https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-x.json"
     category: people
-    weight: 4
+    weight: 3
     max_items: 20
     max_age_hours: 48
     max_age_days: 2
@@ -389,7 +389,7 @@ sources:
     type: ai_news_radar
     url: "https://raw.githubusercontent.com/LearnPrompt/ai-news-radar/master/data/latest-24h.json"
     category: tools
-    weight: 4
+    weight: 2
     max_items: 15
     max_age_days: 2
     enabled: true
@@ -421,7 +421,7 @@ sources:
     type: rss
     url: "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/cohere-blog.xml"
     category: models
-    weight: 4
+    weight: 3
     max_items: 6
     max_age_days: 60
     enabled: true
@@ -431,7 +431,7 @@ sources:
     type: rss
     url: "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/allenai-news.xml"
     category: open-source
-    weight: 4
+    weight: 3
     max_items: 6
     max_age_days: 60
     enabled: true
@@ -452,7 +452,7 @@ sources:
     type: rss
     url: "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/aisi-blog.xml"
     category: research
-    weight: 4
+    weight: 3
     max_items: 6
     max_age_days: 60
     enabled: true
@@ -462,7 +462,7 @@ sources:
     type: rss
     url: "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/mila-news.xml"
     category: research
-    weight: 4
+    weight: 3
     max_items: 6
     max_age_days: 60
     enabled: true
@@ -483,7 +483,7 @@ sources:
     type: follow_builders_podcasts
     url: "https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-podcasts.json"
     category: people
-    weight: 4
+    weight: 3
     max_items: 10
     max_age_days: 14
     enabled: true
@@ -494,7 +494,7 @@ sources:
     type: rss
     url: "https://lobste.rs/t/ai.rss"
     category: tools
-    weight: 4
+    weight: 2
     max_items: 10
     max_age_days: 7
     enabled: true
@@ -504,7 +504,7 @@ sources:
     type: rss
     url: "https://lobste.rs/t/ml.rss"
     category: research
-    weight: 4
+    weight: 2
     max_items: 10
     max_age_days: 14
     enabled: true
@@ -551,7 +551,7 @@ sources:
     type: rss
     url: "https://bsky.app/profile/emollick.bsky.social/rss"
     category: people
-    weight: 4
+    weight: 3
     max_items: 6
     max_age_days: 14
     enabled: true
@@ -561,7 +561,7 @@ sources:
     type: rss
     url: "https://bsky.app/profile/natolambert.bsky.social/rss"
     category: models
-    weight: 4
+    weight: 3
     max_items: 6
     max_age_days: 14
     enabled: true
@@ -571,7 +571,7 @@ sources:
     type: rss
     url: "https://bsky.app/profile/rasbt.bsky.social/rss"
     category: research
-    weight: 5
+    weight: 4
     max_items: 6
     max_age_days: 180
     enabled: true
@@ -593,8 +593,8 @@ sources:
     type: rss
     url: "https://github.com/mistralai/client-python/releases.atom"
     category: models
-    weight: 4
-    max_items: 5
+    weight: 3
+    max_items: 3
     max_age_days: 30
     enabled: true
 
@@ -603,8 +603,8 @@ sources:
     type: rss
     url: "https://github.com/mistralai/mistral-common/releases.atom"
     category: open-source
-    weight: 4
-    max_items: 5
+    weight: 3
+    max_items: 3
     max_age_days: 30
     enabled: true
 
@@ -613,8 +613,8 @@ sources:
     type: rss
     url: "https://github.com/googleapis/python-genai/releases.atom"
     category: models
-    weight: 5
-    max_items: 5
+    weight: 3
+    max_items: 3
     max_age_days: 30
     enabled: true
 
@@ -623,8 +623,8 @@ sources:
     type: rss
     url: "https://github.com/anthropics/anthropic-sdk-typescript/releases.atom"
     category: tools
-    weight: 4
-    max_items: 5
+    weight: 3
+    max_items: 3
     max_age_days: 30
     enabled: true
 
@@ -633,8 +633,8 @@ sources:
     type: rss
     url: "https://github.com/QwenLM/qwen-code/releases.atom"
     category: agents
-    weight: 5
-    max_items: 5
+    weight: 2
+    max_items: 2
     max_age_days: 30
     enabled: true
 
@@ -643,8 +643,8 @@ sources:
     type: rss
     url: "https://github.com/sgl-project/sglang/releases.atom"
     category: open-source
-    weight: 5
-    max_items: 5
+    weight: 3
+    max_items: 3
     max_age_days: 30
     enabled: true
 
@@ -653,8 +653,8 @@ sources:
     type: rss
     url: "https://github.com/ollama/ollama/releases.atom"
     category: open-source
-    weight: 5
-    max_items: 5
+    weight: 3
+    max_items: 3
     max_age_days: 30
     enabled: true
 
@@ -663,8 +663,8 @@ sources:
     type: rss
     url: "https://github.com/Dao-AILab/flash-attention/releases.atom"
     category: research
-    weight: 4
-    max_items: 5
+    weight: 3
+    max_items: 3
     max_age_days: 30
     enabled: true
 
@@ -674,8 +674,8 @@ sources:
     type: rss
     url: "https://github.com/anthropics/claude-code/releases.atom"
     category: agents
-    weight: 5
-    max_items: 5
+    weight: 3
+    max_items: 3
     max_age_days: 30
     enabled: true
 
@@ -684,8 +684,8 @@ sources:
     type: rss
     url: "https://github.com/anthropics/claude-agent-sdk-python/releases.atom"
     category: agents
-    weight: 5
-    max_items: 5
+    weight: 3
+    max_items: 3
     max_age_days: 30
     enabled: true
 
@@ -694,8 +694,8 @@ sources:
     type: rss
     url: "https://github.com/langchain-ai/langgraph/releases.atom"
     category: agents
-    weight: 4
-    max_items: 5
+    weight: 3
+    max_items: 3
     max_age_days: 30
     enabled: true
 
@@ -704,8 +704,8 @@ sources:
     type: rss
     url: "https://github.com/xai-org/xai-sdk-python/releases.atom"
     category: models
-    weight: 4
-    max_items: 5
+    weight: 3
+    max_items: 3
     max_age_days: 90
     enabled: true
 
@@ -715,8 +715,8 @@ sources:
     type: rss
     url: "https://github.com/openai/openai-python/releases.atom"
     category: tools
-    weight: 4
-    max_items: 5
+    weight: 3
+    max_items: 3
     max_age_days: 30
     enabled: true
 
@@ -725,8 +725,8 @@ sources:
     type: rss
     url: "https://github.com/huggingface/transformers/releases.atom"
     category: open-source
-    weight: 5
-    max_items: 5
+    weight: 3
+    max_items: 3
     max_age_days: 30
     enabled: true
 
@@ -735,8 +735,8 @@ sources:
     type: rss
     url: "https://github.com/vllm-project/vllm/releases.atom"
     category: open-source
-    weight: 5
-    max_items: 5
+    weight: 3
+    max_items: 3
     max_age_days: 30
     enabled: true
 
@@ -745,8 +745,8 @@ sources:
     type: rss
     url: "https://github.com/ggml-org/llama.cpp/releases.atom"
     category: open-source
-    weight: 5
-    max_items: 5
+    weight: 2
+    max_items: 1
     max_age_days: 14
     enabled: true
 
@@ -755,8 +755,8 @@ sources:
     type: rss
     url: "https://github.com/langchain-ai/langchain/releases.atom"
     category: agents
-    weight: 4
-    max_items: 5
+    weight: 3
+    max_items: 3
     max_age_days: 14
     enabled: true
 

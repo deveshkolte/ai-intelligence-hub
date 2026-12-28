@@ -99,9 +99,10 @@ def select_diverse_candidates(
     items: list[dict[str, Any]],
     *,
     limit: int = 30,
-    per_source_cap: int = 5,
+    per_source_cap: int = 3,
+    release_source_cap: int = 1,
 ) -> list[dict[str, Any]]:
-    """Select top items while capping any single source so feeds stay balanced."""
+    """Select top items while capping single sources and GitHub release repos."""
     selected: list[dict[str, Any]] = []
     overflow: list[dict[str, Any]] = []
     counts: dict[str, int] = {}
@@ -110,10 +111,12 @@ def select_diverse_candidates(
         if len(selected) >= limit:
             break
         src = item.get("source", "unknown")
-        if counts.get(src, 0) < per_source_cap:
+        is_release = "releases" in src.lower()
+        cap = release_source_cap if is_release else per_source_cap
+        if counts.get(src, 0) < cap:
             selected.append(item)
             counts[src] = counts.get(src, 0) + 1
-        else:
+        elif not is_release:
             overflow.append(item)
 
     if len(selected) < limit:
@@ -218,7 +221,7 @@ def final_rank_score(item: dict[str, Any], *, now: datetime | None = None) -> fl
     if ai_score is None:
         return -1.0
     ref_now = now or datetime.now(timezone.utc)
-    weight = int(item.get("_weight", item.get("weight", 3)))
+    weight = int(item.get("_weight", item.get("source_weight", item.get("weight", 3))))
     age_hours = max(0.0, (ref_now - _parse_dt(item.get("published_at", ""))).total_seconds() / 3600.0)
     age_penalty = min(math.floor(age_hours / 6.0), 8)
     return float(ai_score) + weight - age_penalty

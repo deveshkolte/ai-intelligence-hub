@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from .collect import ALLOWED_CATEGORIES, SourceHealth
+from .summarize import sanitize_term
 from .url_utils import is_safe_http_url
 
 SCHEMA_VERSION = 1
@@ -26,6 +27,11 @@ def sanitize_item(item: dict[str, Any]) -> dict[str, Any] | None:
     other_links = [u for u in item.get("other_links", []) if is_safe_http_url(u)]
     raw_snippet = item.get("snippet") or item.get("_snippet")
     snippet = str(raw_snippet).strip()[:600] if raw_snippet else None
+    raw_weight = item.get("_weight", item.get("source_weight", 3))
+    try:
+        source_weight = max(1, min(5, int(raw_weight)))
+    except (TypeError, ValueError):
+        source_weight = 3
     return {
         "id": str(item["id"]),
         "title": str(item["title"]),
@@ -38,8 +44,9 @@ def sanitize_item(item: dict[str, Any]) -> dict[str, Any] | None:
         "ai_score": item.get("ai_score"),
         "summary": item.get("summary"),
         "why_it_matters": item.get("why_it_matters"),
-        "term": item.get("term"),
+        "term": sanitize_term(item.get("term")),
         "snippet": snippet,
+        "source_weight": source_weight,
     }
 
 

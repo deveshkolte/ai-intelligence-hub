@@ -124,6 +124,31 @@ def _http_get(
     raise RuntimeError(f"GET failed after {max_retries + 1} attempts: {last_exc}")
 
 
+_PRERELEASE_RE = re.compile(
+    r"(?:[-._+](?:nightly|alpha|beta|rc\d*|canary|dev)|^nightly[-_.]|\bnightly\b)",
+    re.IGNORECASE,
+)
+
+_MINOR_STATUS_PHRASES = (
+    "support request",
+    "creating new support",
+    "help center",
+    "billing portal",
+    "status page",
+)
+
+
+def is_prerelease_tag(title: str) -> bool:
+    """Return True for nightly/alpha/beta/rc/canary/dev release tags."""
+    return bool(_PRERELEASE_RE.search(title or ""))
+
+
+def is_minor_status_incident(title: str, snippet: str = "") -> bool:
+    """Return True for non-API support-desk or billing-UI blips on status feeds."""
+    hay = f"{title} {snippet}".lower()
+    return any(phrase in hay for phrase in _MINOR_STATUS_PHRASES)
+
+
 def _collect_rss(
     session: requests.Session,
     src: dict[str, Any],
@@ -141,6 +166,8 @@ def _collect_rss(
     keywords = [str(k).lower() for k in (src.get("keywords") or [])]
     exclude_keywords = [str(k).lower() for k in (src.get("exclude_keywords") or [])]
     skip_shorts = bool(src.get("skip_shorts", "youtube.com/feeds" in src.get("url", "")))
+    is_gh_releases = "releases.atom" in src.get("url", "").lower()
+    is_status_feed = src.get("id") == "openai-status" or "status." in src.get("url", "").lower()
     items: list[RawItem] = []
     for entry in parsed.entries:
         link = entry.get("link", "")
@@ -159,6 +186,10 @@ def _collect_rss(
                 head = head.rsplit(" ", 1)[0]
             title = f"{head}…" if len(snippet) > 110 else head
         if not title:
+            continue
+        if is_gh_releases and is_prerelease_tag(title):
+            continue
+        if is_status_feed and is_minor_status_incident(title, snippet):
             continue
         if keywords or exclude_keywords:
             hay = f"{title} {snippet}".lower()
