@@ -123,7 +123,7 @@ def _prune_stale_forum_noise(items: list[dict[str, Any]], sources: list[dict[str
         # Drop cached prerelease/nightly GitHub releases and minor support-desk status blips.
         if "releases" in src_name.lower() and is_prerelease_tag(str(it.get("title") or "")):
             continue
-        if src_name == "OpenAI Status" and is_minor_status_incident(
+        if src_name in _OFFICIAL_ALERT_SOURCES and is_minor_status_incident(
             str(it.get("title") or ""), str(it.get("snippet") or "")
         ):
             continue

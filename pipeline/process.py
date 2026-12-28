@@ -148,13 +148,13 @@ def dedupe_and_score(
             candidate_id = item_id_from_url(canonical)
             if candidate_id in by_id:
                 item_id = candidate_id
-            else:
+            elif raw.category != "alerts":
                 for existing_id, existing_item in by_id.items():
                     if titles_are_similar(clean_title, existing_item["title"]):
                         item_id = existing_id
                         break
-                if item_id is None:
-                    item_id = candidate_id
+            if item_id is None:
+                item_id = candidate_id
 
         if arxiv_id:
             arxiv_to_id[arxiv_id] = item_id

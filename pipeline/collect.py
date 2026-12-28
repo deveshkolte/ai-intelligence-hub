@@ -135,6 +135,9 @@ _MINOR_STATUS_PHRASES = (
     "help center",
     "billing portal",
     "status page",
+    "unable to make purchases",
+    "make purchases in the",
+    "scheduled site maintenance",
 )
 
 
@@ -573,7 +576,7 @@ def _collect_deprecation_page(
             status = "new" if old is None else "updated"
             title = f"{src['name']}: {entry['model']} ({status}, {entry['date']})"
             snippet = f"Model: {entry['model']}. Date: {entry['date']}. Replacement: {entry['replacement']}."
-            entry_url = f"{src['url']}#{hashlib.sha256(key.encode('utf-8')).hexdigest()[:10]}"
+            entry_url = f"{src['url']}?aih_dep={hashlib.sha256(key.encode('utf-8')).hexdigest()[:10]}"
             items.append(
                 RawItem(
                     title=title,
@@ -616,7 +619,7 @@ def _collect_deprecation_page(
             f"Model: {entry['model']}. Shutdown date: {entry['date']}. "
             f"Replacement: {repl}."
         )
-        entry_url = f"{src['url']}#dep-{hashlib.sha256(key.encode('utf-8')).hexdigest()[:10]}"
+        entry_url = f"{src['url']}?aih_dep={hashlib.sha256(key.encode('utf-8')).hexdigest()[:10]}"
         items.append(
             RawItem(
                 title=title[:140],

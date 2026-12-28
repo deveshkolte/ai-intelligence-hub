@@ -59,3 +59,36 @@ def test_official_alert_sources_include_live_status_feeds():
         "GitHub Status",
     ):
         assert name in _OFFICIAL_ALERT_SOURCES
+
+
+def test_distinct_deprecation_alerts_are_not_merged():
+    from pipeline.collect import RawItem, is_minor_status_incident
+    from pipeline.process import dedupe_and_score
+
+    now_iso = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    raw = [
+        RawItem(
+            title="tts-1 (retires in 8d · Jan 6, 2027)",
+            url="https://platform.openai.com/docs/deprecations?aih_dep=1111111111",
+            source="OpenAI Deprecations",
+            source_id="openai-deprecations",
+            category="alerts",
+            weight=5,
+            published_at=now_iso,
+            snippet="Model: tts-1.",
+        ),
+        RawItem(
+            title="tts-1-hd (retires in 8d · Jan 6, 2027)",
+            url="https://platform.openai.com/docs/deprecations?aih_dep=2222222222",
+            source="OpenAI Deprecations",
+            source_id="openai-deprecations",
+            category="alerts",
+            weight=5,
+            published_at=now_iso,
+            snippet="Model: tts-1-hd.",
+        ),
+    ]
+    items = dedupe_and_score(raw, [])
+    assert len(items) == 2
+    assert is_minor_status_incident("Some users unable to make purchases in the Claude iOS app")
+    assert is_minor_status_incident("Scheduled site maintenance")
