@@ -49,6 +49,7 @@ export const FeedItemSchema = z.object({
   why_it_matters: z.string().nullable(),
   term: z.string().nullable(),
   snippet: z.string().nullable().optional(),
+  source_weight: z.number().int().min(1).max(5).optional(),
 });
 
 export const FeedSchema = z.object({
