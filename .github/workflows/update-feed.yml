@@ -43,6 +43,14 @@ jobs:
       - name: Run unit tests
         run: pytest
 
+      - name: Set up Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: Run app ranking unit tests
+        run: node --test app/lib/ranking.test.ts
+
       - name: Restore previous state from data branch
         id: restore
         run: |
@@ -101,8 +109,13 @@ jobs:
           cp "$tmpdir/feed.json" feed.json
           git add state.json feed.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore(data): update feed.json and state.json"
-            git push origin data
+            if git rev-parse --verify HEAD >/dev/null 2>&1; then
+              git commit --amend --no-edit -m "chore(data): update feed.json and state.json"
+              git push --force-with-lease origin data
+            else
+              git commit -m "chore(data): update feed.json and state.json"
+              git push origin data
+            fi
           fi
 
       - name: Upload Pages artifact
