@@ -191,6 +191,17 @@ def _prune_stale_forum_noise(items: list[dict[str, Any]], sources: list[dict[str
                 cleaned_sn, _ = extract_youtube_knowledge(raw_sn.replace(" | ", "\n"))
                 it["snippet"] = cleaned_sn or raw_sn
                 it["_snippet"] = it["snippet"]
+        # Retro-cap cached commentary podcasts at 7.5.
+        if any(p in src_name.lower() for p in ("ai daily brief", "hard fork", "dwarkesh", "lex fridman", "machine learning street talk")):
+            if it.get("ai_score") is not None and float(it["ai_score"]) > 7.5:
+                it["ai_score"] = 7.5
+        # Upgrade lingering HF Trending Models stub snippets in cache.
+        if src_name == "Hugging Face Trending Models":
+            old_sn = str(it.get("snippet") or "")
+            if old_sn.startswith("Task:"):
+                it["title"] = str(it.get("title") or "").replace("Trending model:", "Trending open-weight model:")
+                it["snippet"] = old_sn.replace("Task:", "Open-weight").replace(". Likes:", " model trending on Hugging Face (").replace(", downloads:", " likes ·").rstrip(".") + " downloads)."
+                it["_snippet"] = it["snippet"]
         # Prefix legacy bare build tags like "b13734" or "foundry-sdk-v1.2.3" in cached items.
         if it.get("title") and src_name:
             it["title"] = normalize_release_title(str(it["title"]), src_name)

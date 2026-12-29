@@ -30,6 +30,18 @@ def test_clean_rss_boilerplate_removes_junk():
         "Real summary here. The post Foo Bar appeared first on MarkTechPost.",
         "MarkTechPost",
     ) == "Real summary here."
+    assert clean_rss_boilerplate(
+        "Real summary. The post Meet Orion appeared first on",
+        "MarkTechPost",
+    ) == "Real summary."
+
+
+def test_podcast_scores_capped_at_7_5():
+    from pipeline.summarize import _apply_validated_score
+
+    it = {"title": "Claude Opus 5.6 recap", "source": "The AI Daily Brief", "category": "models"}
+    _apply_validated_score(it, (10.0, "models"), "snippet")
+    assert it["ai_score"] == 7.5
 
 
 def test_clean_follow_builders_strips_tco():

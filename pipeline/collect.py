@@ -176,11 +176,11 @@ def is_minor_status_incident(title: str, snippet: str = "") -> bool:
 _YT_URL_RE = re.compile(r"https?://[^\s<>\"')\]\[]+", re.IGNORECASE)
 _YT_PROMO_LINE_RE = re.compile(
     r"(?:patreon|sponsored by|brought to you by|sponsorship|brand inquiries|business inquiries|"
-    r"follow me|subscribe to|free pdf|free playbook|free guide|free credits|try leading|"
-    r"launch your own|download\s+.+\s+for free|try cloudroom|^cloudroom\s*:|join the\s+|"
-    r"ai advantage club|join my|my links|my skills|connect with me|instagram:|linkedin:|"
-    r"twitter:|tiktok:|newsletter:|affiliate|discount code|use code|coupon|merch|"
-    r"buy me a coffee|waitlist|^[_=\-━─]{4,})",
+    r"follow me|subscribe\s+if|subscribe to|free pdf|free playbook|free guide|free credits|"
+    r"try leading|launch your own|download\s+.+\s+for free|try cloudroom|cloudroom\.dev/try|"
+    r"^cloudroom\s*:|join the\s+|ai advantage club|join my|my links|my skills|connect with me|"
+    r"instagram:|linkedin:|twitter:|tiktok:|newsletter:|affiliate|discount code|use code|"
+    r"coupon|merch|buy me a coffee|waitlist|^[_=\-━─]{4,})",
     re.IGNORECASE,
 )
 _YT_PROMO_HOST_RE = re.compile(
@@ -231,7 +231,7 @@ def extract_youtube_knowledge(raw_desc: str) -> tuple[str, list[str]]:
     return snippet, links
 
 
-_WP_FOOTER_RE = re.compile(r"\s*The post\s+.+?\s+appeared first on\s+.+?(?:\.)?\s*$", re.IGNORECASE)
+_WP_FOOTER_RE = re.compile(r"\s*The post\s+.+?\s+appeared first on\b.*$", re.IGNORECASE)
 _TCO_URL_RE = re.compile(r"\s*https?://t\.co/[A-Za-z0-9]+\s*", re.IGNORECASE)
 _BILINGUAL_EN_PAREN_RE = re.compile(r"[（(]\s*([A-Za-z0-9][^）)]{4,140})\s*[）)]")
 
@@ -765,6 +765,7 @@ def _collect_deprecation_page(
             f"Replacement: {repl}."
         )
         entry_url = f"{src['url']}?aih_dep={hashlib.sha256(key.encode('utf-8')).hexdigest()[:10]}"
+        pub_iso = dep_dt.isoformat().replace("+00:00", "Z") if dep_dt < now_dt else _now_iso()
         items.append(
             RawItem(
                 title=title[:140],
@@ -773,7 +774,7 @@ def _collect_deprecation_page(
                 source_id=src["id"],
                 category="alerts",
                 weight=int(src.get("weight", 5)),
-                published_at=_now_iso(),
+                published_at=pub_iso,
                 snippet=snippet[:280],
             )
         )

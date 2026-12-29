@@ -296,6 +296,9 @@ def merge_with_cache(
                 existing["title"] = item["title"]
                 existing["snippet"] = item["snippet"]
                 existing["_snippet"] = item.get("_snippet", item["snippet"])
+            # For already-retired deprecation rows, preserve the real earlier retirement date.
+            if item.get("category") == "alerts" and _parse_dt(item.get("published_at", "")) < _parse_dt(existing.get("published_at", "")):
+                existing["published_at"] = item["published_at"]
             # Upgrade previously 280-char-truncated YouTube snippets when fuller chapters arrive.
             elif (
                 str(existing.get("source", "")).lower().startswith("youtube")

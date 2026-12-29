@@ -298,6 +298,10 @@ def _apply_validated_score(
     # Cap YouTube roundup/commentary titles at 7.0 so clickbait doesn't outrank primary papers/launches.
     if source_text.startswith("youtube") and ai_score > 7.0:
         ai_score = 7.0
+    # Cap commentary podcasts at 7.5 so recaps never outrank frontier launches/papers.
+    if any(p in source_text for p in ("ai daily brief", "hard fork", "dwarkesh", "lex fridman", "machine learning street talk")):
+        if ai_score > 7.5:
+            ai_score = 7.5
     item["ai_score"], item["category"] = ai_score, cat
 
 
