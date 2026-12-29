@@ -152,6 +152,52 @@ def is_minor_status_incident(title: str, snippet: str = "") -> bool:
     return any(phrase in hay for phrase in _MINOR_STATUS_PHRASES)
 
 
+_YT_URL_RE = re.compile(r"https?://[^\s<>\"')\]]+", re.IGNORECASE)
+_YT_PROMO_LINE_RE = re.compile(
+    r"(?:patreon|sponsorship|brand inquiries|business inquiries|follow me|subscribe to|free pdf|"
+    r"join my|my links|connect with me|instagram:|linkedin:|twitter:|tiktok:|newsletter:|"
+    r"affiliate|discount code|use code|merch|buy me a coffee|^[_=\-━─]{4,})",
+    re.IGNORECASE,
+)
+_YT_PROMO_HOST_RE = re.compile(
+    r"(?:patreon\.com|instagram\.com|tiktok\.com|linkedin\.com|twitter\.com|x\.com|"
+    r"facebook\.com|discord\.gg|discord\.com|beehiiv\.com|stan\.store|bit\.ly|linktr\.ee|"
+    r"skool\.com|ko-fi\.com|buymeacoffee\.com|youtube\.com|youtu\.be|t\.me)",
+    re.IGNORECASE,
+)
+
+
+def extract_youtube_knowledge(raw_desc: str) -> tuple[str, list[str]]:
+    """Extract clean summary/chapters + non-promo primary source URLs from YouTube descriptions."""
+    if not raw_desc:
+        return "", []
+    text = raw_desc.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+    links: list[str] = []
+    for match in _YT_URL_RE.findall(text):
+        cleaned_url = match.rstrip(".,;:!?")
+        if not is_safe_http_url(cleaned_url):
+            continue
+        if _YT_PROMO_HOST_RE.search(cleaned_url):
+            continue
+        if cleaned_url not in links:
+            links.append(cleaned_url)
+        if len(links) >= 6:
+            break
+
+    kept_lines: list[str] = []
+    for line in text.splitlines():
+        s = strip_html(line).strip()
+        if not s:
+            continue
+        if _YT_PROMO_LINE_RE.search(s):
+            continue
+        if re.fullmatch(r"https?://\S+", s):
+            continue
+        kept_lines.append(s)
+    snippet = " | ".join(kept_lines)[:600]
+    return snippet, links
+
+
 def _collect_rss(
     session: requests.Session,
     src: dict[str, Any],
@@ -168,7 +214,8 @@ def _collect_rss(
     max_items = int(src.get("max_items", 20))
     keywords = [str(k).lower() for k in (src.get("keywords") or [])]
     exclude_keywords = [str(k).lower() for k in (src.get("exclude_keywords") or [])]
-    skip_shorts = bool(src.get("skip_shorts", "youtube.com/feeds" in src.get("url", "")))
+    is_youtube = "youtube.com/feeds" in src.get("url", "")
+    skip_shorts = bool(src.get("skip_shorts", is_youtube))
     is_gh_releases = "releases.atom" in src.get("url", "").lower()
     skip_prereleases = bool(src.get("skip_prereleases", is_gh_releases))
     is_status_feed = src.get("id") == "openai-status" or "status." in src.get("url", "").lower()
@@ -179,9 +226,12 @@ def _collect_rss(
             continue
         if skip_shorts and "/shorts/" in link.lower():
             continue
-        snippet = strip_html(
-            entry.get("summary") or entry.get("description") or ""
-        )[:500]
+        raw_summary = entry.get("summary") or entry.get("description") or ""
+        other_links: list[str] = []
+        if is_youtube:
+            snippet, other_links = extract_youtube_knowledge(raw_summary)
+        else:
+            snippet = strip_html(raw_summary)[:500]
         title = strip_html(entry.get("title", ""))
         # Bluesky native RSS omits <title>; derive a clean headline from summary text.
         if not title and snippet:
@@ -217,6 +267,7 @@ def _collect_rss(
                 weight=int(src.get("weight", 3)),
                 published_at=ts,
                 snippet=snippet,
+                other_links=other_links,
             )
         )
     # Sort newest-first before slicing so oldest-first feeds still surface latest posts.

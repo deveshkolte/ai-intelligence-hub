@@ -913,6 +913,117 @@ sources:
     max_age_days: 14
     enabled: true
 
+  # Top 10 verified active AI-update YouTube channels (all resolved & tested Dec 29, 2026)
+  - id: yt-vaibhav-sisinty
+    name: YouTube — Vaibhav Sisinty
+    type: rss
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UClXAalunTPaX1YV185DWUeg"
+    category: tools
+    weight: 3
+    max_items: 5
+    max_age_days: 14
+    skip_shorts: true
+    enabled: true
+
+  - id: yt-matt-wolfe
+    name: YouTube — Matt Wolfe
+    type: rss
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UChpleBmo18P08aKCIgti38g"
+    category: tools
+    weight: 3
+    max_items: 5
+    max_age_days: 14
+    skip_shorts: true
+    enabled: true
+
+  - id: yt-wes-roth
+    name: YouTube — Wes Roth
+    type: rss
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCqcbQf6yw5KzRoDDcZ_wBSw"
+    category: models
+    weight: 3
+    max_items: 5
+    max_age_days: 14
+    skip_shorts: true
+    enabled: true
+
+  - id: yt-david-ondrej
+    name: YouTube — David Ondrej
+    type: rss
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCPGrgwfbkjTIgPoOh2q1BAg"
+    category: agents
+    weight: 3
+    max_items: 5
+    max_age_days: 14
+    skip_shorts: true
+    enabled: true
+
+  - id: yt-latent-space
+    name: YouTube — Latent Space
+    type: rss
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCxBcwypKK-W3GHd_RZ9FZrQ"
+    category: agents
+    weight: 4
+    max_items: 5
+    max_age_days: 14
+    skip_shorts: true
+    enabled: true
+
+  - id: yt-nate-herk
+    name: YouTube — Nate Herk
+    type: rss
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC2ojq-nuP8ceeHqiroeKhBA"
+    category: agents
+    weight: 3
+    max_items: 5
+    max_age_days: 14
+    skip_shorts: true
+    enabled: true
+
+  - id: yt-ai-advantage
+    name: YouTube — The AI Advantage
+    type: rss
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCHhYXsLBEVVnbvsq57n1MTQ"
+    category: tools
+    weight: 3
+    max_items: 5
+    max_age_days: 14
+    skip_shorts: true
+    enabled: true
+
+  - id: yt-cole-medin
+    name: YouTube — Cole Medin
+    type: rss
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCMwVTLZIRRUyyVrkjDpn4pA"
+    category: agents
+    weight: 3
+    max_items: 5
+    max_age_days: 14
+    skip_shorts: true
+    enabled: true
+
+  - id: yt-ai-explained
+    name: YouTube — AI Explained
+    type: rss
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw"
+    category: research
+    weight: 4
+    max_items: 5
+    max_age_days: 21
+    skip_shorts: true
+    enabled: true
+
+  - id: yt-universe-of-ai
+    name: YouTube — Universe of AI
+    type: rss
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCYwLV1gDwzGbg7jXQ52bVnQ"
+    category: models
+    weight: 3
+    max_items: 5
+    max_age_days: 14
+    skip_shorts: true
+    enabled: true
+
   # Optional X (Twitter) collector via Altimis/Scweet (MIT, v5.9.0+).
   # Requires burner account auth_token in secret X_AUTH_TOKEN or X_COOKIES ("auth_token=...").
   # Skips cleanly when unset so the rest of the feed never fails.
