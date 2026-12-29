@@ -1099,6 +1099,215 @@ sources:
     max_age_days: 21
     enabled: true
 
+  # Top 20 verified authentic AI news, research, and engineering websites (HTTP 200 Dec 14–29, 2026)
+  - id: siliconangle-ai
+    name: SiliconANGLE AI
+    type: rss
+    url: "https://siliconangle.com/category/ai/feed/"
+    category: business
+    weight: 4
+    max_items: 8
+    max_age_days: 5
+    enabled: true
+
+  - id: the-information
+    name: The Information
+    type: rss
+    url: "https://www.theinformation.com/feed"
+    category: business
+    weight: 4
+    keywords: ["ai", "llm", "openai", "anthropic", "google", "meta", "nvidia", "deepseek", "model", "agent", "chip", "gpu", "robotics"]
+    max_items: 6
+    max_age_days: 5
+    enabled: true
+
+  - id: ieee-spectrum-ai
+    name: IEEE Spectrum AI
+    type: rss
+    url: "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss"
+    category: research
+    weight: 4
+    max_items: 6
+    max_age_days: 7
+    enabled: true
+
+  - id: towards-data-science
+    name: Towards Data Science
+    type: rss
+    url: "https://towardsdatascience.com/feed"
+    category: tools
+    weight: 3
+    keywords: ["ai", "llm", "rag", "agent", "transformer", "model", "benchmark", "eval", "fine-tun", "inference", "mcp", "embedding", "prompt"]
+    max_items: 6
+    max_age_days: 5
+    enabled: true
+
+  - id: kdnuggets
+    name: KDnuggets
+    type: rss
+    url: "https://www.kdnuggets.com/feed"
+    category: tools
+    weight: 3
+    keywords: ["ai", "llm", "rag", "agent", "open-source", "model", "benchmark", "eval", "mcp", "inference", "fine-tun"]
+    max_items: 5
+    max_age_days: 5
+    enabled: true
+
+  - id: analytics-vidhya
+    name: Analytics Vidhya
+    type: rss
+    url: "https://www.analyticsvidhya.com/feed/"
+    category: tools
+    weight: 3
+    keywords: ["ai", "llm", "rag", "agent", "hugging face", "model", "benchmark", "openai", "anthropic", "gemini", "deepseek", "qwen"]
+    max_items: 5
+    max_age_days: 5
+    enabled: true
+
+  - id: vercel-blog
+    name: Vercel AI & Engineering
+    type: rss
+    url: "https://vercel.com/atom"
+    category: agents
+    weight: 3
+    keywords: ["ai", "llm", "agent", "gateway", "sdk", "model", "mcp", "workflow", "v0", "sandbox"]
+    max_items: 5
+    max_age_days: 14
+    enabled: true
+
+  - id: infoq-ai-ml
+    name: InfoQ AI/ML
+    type: rss
+    url: "https://feed.infoq.com/ai-ml-data-eng/"
+    category: tools
+    weight: 4
+    max_items: 6
+    max_age_days: 7
+    enabled: true
+
+  - id: mit-news-ai
+    name: MIT News AI
+    type: rss
+    url: "https://news.mit.edu/rss/topic/artificial-intelligence2"
+    category: research
+    weight: 3
+    keywords: ["ai", "artificial intelligence", "machine learning", "neural", "model", "llm", "robotics", "algorithm"]
+    max_items: 5
+    max_age_days: 14
+    enabled: true
+
+  - id: cloudflare-blog-ai
+    name: Cloudflare Blog (AI)
+    type: rss
+    url: "https://blog.cloudflare.com/rss/"
+    category: tools
+    weight: 3
+    keywords: ["ai", "llm", "model", "agent", "inference", "prefill", "gpu", "workers ai", "mcp", "open-weight"]
+    max_items: 5
+    max_age_days: 14
+    enabled: true
+
+  - id: databricks-blog-ai
+    name: Databricks Blog (AI)
+    type: rss
+    url: "https://www.databricks.com/feed"
+    category: business
+    weight: 3
+    keywords: ["ai", "llm", "agent", "model", "rag", "eval", "inference", "mlflow", "benchmark"]
+    max_items: 5
+    max_age_days: 14
+    enabled: true
+
+  - id: modal-blog
+    name: Modal Blog
+    type: rss
+    url: "https://modal.com/blog/atom.xml"
+    category: tools
+    weight: 3
+    max_items: 5
+    max_age_days: 21
+    enabled: true
+
+  - id: epoch-ai
+    name: Epoch AI
+    type: rss
+    url: "https://epoch.ai/atom.xml"
+    category: research
+    weight: 4
+    max_items: 5
+    max_age_days: 21
+    enabled: true
+
+  - id: apple-ml-research
+    name: Apple ML Research
+    type: rss
+    url: "https://machinelearning.apple.com/rss.xml"
+    category: research
+    weight: 4
+    max_items: 5
+    max_age_days: 30
+    enabled: true
+
+  - id: bair-blog
+    name: BAIR Blog (UC Berkeley)
+    type: rss
+    url: "https://bair.berkeley.edu/blog/feed.xml"
+    category: research
+    weight: 4
+    max_items: 5
+    max_age_days: 30
+    enabled: true
+
+  - id: google-cloud-ai
+    name: Google Cloud AI Blog
+    type: rss
+    url: "https://cloudblog.withgoogle.com/products/ai-machine-learning/rss/"
+    category: tools
+    weight: 3
+    max_items: 6
+    max_age_days: 14
+    enabled: true
+
+  - id: pytorch-blog
+    name: PyTorch Blog
+    type: rss
+    url: "https://pytorch.org/blog/feed.xml"
+    category: open-source
+    weight: 4
+    max_items: 5
+    max_age_days: 21
+    enabled: true
+
+  - id: elevenlabs-changelog
+    name: ElevenLabs Changelog
+    type: rss
+    url: "https://elevenlabs.io/docs/changelog.rss"
+    category: models
+    weight: 3
+    max_items: 5
+    max_age_days: 21
+    enabled: true
+
+  - id: hamel-husain
+    name: Hamel Husain (Evals)
+    type: rss
+    url: "https://hamel.dev/index.xml"
+    category: agents
+    weight: 4
+    max_items: 4
+    max_age_days: 30
+    enabled: true
+
+  - id: microsoft-research
+    name: Microsoft Research
+    type: rss
+    url: "https://www.microsoft.com/en-us/research/feed/"
+    category: research
+    weight: 4
+    max_items: 5
+    max_age_days: 30
+    enabled: true
+
   # Optional X (Twitter) collector via Altimis/Scweet (MIT, v5.9.0+).
   # Requires burner account auth_token in secret X_AUTH_TOKEN or X_COOKIES ("auth_token=...").
   # Skips cleanly when unset so the rest of the feed never fails.

@@ -5,7 +5,7 @@
 [![Tests](https://img.shields.io/badge/tests-74%20pytest%20%7C%206%20node-brightgreen.svg)](tests/)
 [![Feed](https://img.shields.io/badge/feed.json-Schema%20v1-D304C7.svg)](https://deveshkolte.github.io/ai-intelligence-hub/feed.json)
 
-A free, zero-server **AI news aggregator, LLM triage pipeline, and Expo Android reader app**. Collects from **83 zero-auth sources** (official AI labs, daily news outlets, GitHub Releases, arXiv, Hugging Face, Hacker News, Lobsters, Bluesky, 12 active AI YouTube channels + 5 CDN-backed AI podcasts, real-time AI status feeds, and model deprecation pages), deduplicates across 4 layers, batch-scores under per-provider free-tier daily budgets (**Groq `80/day` + OpenRouter `40/day`**), and publishes a static Schema v1 `feed.json` on GitHub Pages.
+A free, zero-server **AI news aggregator, LLM triage pipeline, and Expo Android reader app**. Collects from **103 zero-auth sources** (official AI labs including OpenAI/DeepMind/Anthropic/Apple ML/Microsoft Research/BAIR/Epoch AI, daily tech news, GitHub Releases, arXiv, Hugging Face, Hacker News, Lobsters, Bluesky, 12 AI YouTube channels + 5 CDN-backed podcasts, 7 live AI status feeds, and structured deprecation tables), deduplicates across 4 layers, batch-scores under per-provider free-tier daily budgets (**Groq `80/day` + OpenRouter `40/day`**), and publishes a static Schema v1 `feed.json` on GitHub Pages.
 
 > **No server. No database. No login. No paid APIs.**
 
@@ -27,7 +27,7 @@ A free, zero-server **AI news aggregator, LLM triage pipeline, and Expo Android 
 ## Architecture
 
 ```text
-83 Zero-Auth Sources (Labs, News, YouTube, Podcasts, Releases, arXiv, HF, HN, Lobsters, Bluesky, Status, Deprecations)
+103 Zero-Auth Sources (Labs, News, Engineering, YouTube, Podcasts, Releases, arXiv, HF, HN, Status, Deprecations)
         │
         ▼
   pipeline/collect.py     (timeouts, retries, Bluesky title synthesis, YouTube Shorts filter,
