@@ -3,6 +3,15 @@
     "name": "AI Intelligence Hub",
     "slug": "ai-intelligence-hub",
     "version": "0.1.0",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "enabled": true,
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/9a99f84c-23fd-46d5-b481-81065e7142da"
+    },
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "aihub",
@@ -45,6 +54,17 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "9a99f84c-23fd-46d5-b481-81065e7142da"
+      }
+    },
+    "owner": "devesh.kolte"
   }
 }

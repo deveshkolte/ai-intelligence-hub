@@ -11,9 +11,11 @@ import {
 import { FlashList } from '@shopify/flash-list';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
+import Constants from 'expo-constants';
 import { useFeed } from '@/lib/FeedContext';
 import { setDailyMorningReminder } from '@/lib/notifications';
 import { LearnedTerm, pickWeeklyDigest } from '@/lib/personalization';
+import { checkAndFetchOtaUpdate, reloadForOtaUpdate } from '@/lib/updater';
 import { formatRelativeTime } from '@/lib/schema';
 import { DS } from '@/lib/theme';
 import { ItemCard } from '@/components/ItemCard';
@@ -132,6 +134,7 @@ export default function LibraryScreen() {
   } = useFeed();
   const [tab, setTab] = useState<LibraryTab>('SAVED');
   const [reminderBusy, setReminderBusy] = useState(false);
+  const [updateBusy, setUpdateBusy] = useState(false);
 
   const savedItems = useMemo(
     () => (feed?.items ?? []).filter((item) => bookmarks.has(item.id)),
@@ -215,6 +218,22 @@ export default function LibraryScreen() {
       Alert.alert('Daily Reminder', res.message);
     }
     setReminderBusy(false);
+  };
+
+  const handleCheckUpdate = async () => {
+    if (updateBusy) return;
+    setUpdateBusy(true);
+    void Haptics.selectionAsync();
+    const res = await checkAndFetchOtaUpdate();
+    setUpdateBusy(false);
+    if (res.status === 'updated') {
+      Alert.alert('Update ready', res.message, [
+        { text: 'Later', style: 'cancel' },
+        { text: 'Restart now', onPress: () => void reloadForOtaUpdate() },
+      ]);
+    } else {
+      Alert.alert('App Update', res.message);
+    }
   };
 
   if (loading && !feed) return <LoadingView />;
@@ -337,6 +356,26 @@ export default function LibraryScreen() {
                 ]}
               >
                 {prefs.morningReminder ? 'ON' : 'OFF'}
+              </Text>
+            </Pressable>
+          </View>
+
+          <View style={styles.reminderRow}>
+            <View style={styles.reminderCopy}>
+              <Text style={styles.reminderTitle}>App Updates (OTA)</Text>
+              <Text style={styles.reminderSub}>
+                v{Constants.expoConfig?.version ?? '0.1.0'} · Pull JS/UI updates without reinstalling APK.
+              </Text>
+            </View>
+            <Pressable
+              onPress={handleCheckUpdate}
+              disabled={updateBusy}
+              style={styles.reminderBtn}
+              accessibilityRole="button"
+              accessibilityLabel="Check for app update"
+            >
+              <Text style={styles.reminderBtnText}>
+                {updateBusy ? '...' : 'CHECK'}
               </Text>
             </Pressable>
           </View>

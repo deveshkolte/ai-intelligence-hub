@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Tabs, useRouter } from 'expo-router';
 import { useFeed } from '@/lib/FeedContext';
 import { DS } from '@/lib/theme';
+import { UpdateBanner } from '@/components/UpdateBanner';
 
 function HealthChromeButton() {
   const router = useRouter();
@@ -40,7 +41,8 @@ export default function TabLayout() {
   ).length;
 
   return (
-    <Tabs
+    <View style={styles.tabWrap}>
+      <Tabs
       screenOptions={{
         headerStyle: {
           backgroundColor: DS.canvas,
@@ -142,11 +144,17 @@ export default function TabLayout() {
           ),
         }}
       />
-    </Tabs>
+      </Tabs>
+      <UpdateBanner />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  tabWrap: {
+    flex: 1,
+    backgroundColor: DS.canvas,
+  },
   healthBtn: {
     flexDirection: 'row',
     alignItems: 'center',
