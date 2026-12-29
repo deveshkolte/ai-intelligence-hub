@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T05:43:57.950292Z",
+  "generated_at": "2026-12-29T05:55:53.714182Z",
   "health": [
     {
       "source": "OpenAI News",
@@ -172,11 +172,11 @@
     },
     {
       "source": "YouTube — Yannic Kilcher",
-      "ok": true,
-      "error": null,
-      "status": "OK",
-      "item_count": 5,
-      "newest_at": "2026-12-28T07:37:41Z"
+      "ok": false,
+      "error": "GET failed after 4 attempts: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCZHmQk67mSJgfCCTn7xBfew",
+      "status": "FAIL",
+      "item_count": 0,
+      "newest_at": null
     },
     {
       "source": "Latent Space",
@@ -256,7 +256,7 @@
       "error": null,
       "status": "OK",
       "item_count": 6,
-      "newest_at": "2026-12-29T05:40:47.407338Z"
+      "newest_at": "2026-12-29T05:52:20.345177Z"
     },
     {
       "source": "Mila News (ATI RSS)",
@@ -548,51 +548,51 @@
     },
     {
       "source": "YouTube — Vaibhav Sisinty",
-      "ok": true,
-      "error": null,
-      "status": "OK",
-      "item_count": 5,
-      "newest_at": "2026-12-28T14:25:16Z"
-    },
-    {
-      "source": "YouTube — Matt Wolfe",
-      "ok": true,
-      "error": null,
-      "status": "OK",
-      "item_count": 5,
-      "newest_at": "2026-12-29T02:22:35Z"
-    },
-    {
-      "source": "YouTube — Wes Roth",
-      "ok": true,
-      "error": null,
-      "status": "OK",
-      "item_count": 5,
-      "newest_at": "2026-12-28T04:57:50Z"
-    },
-    {
-      "source": "YouTube — David Ondrej",
-      "ok": true,
-      "error": null,
-      "status": "OK",
-      "item_count": 5,
-      "newest_at": "2026-12-27T16:02:49Z"
-    },
-    {
-      "source": "YouTube — Latent Space",
-      "ok": true,
-      "error": null,
-      "status": "OK",
-      "item_count": 5,
-      "newest_at": "2026-12-26T23:22:00Z"
-    },
-    {
-      "source": "YouTube — Nate Herk",
       "ok": false,
-      "error": "GET failed after 4 attempts: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UC2ojq-nuP8ceeHqiroeKhBA",
+      "error": "GET failed after 4 attempts: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UClXAalunTPaX1YV185DWUeg",
       "status": "FAIL",
       "item_count": 0,
       "newest_at": null
+    },
+    {
+      "source": "YouTube — Matt Wolfe",
+      "ok": false,
+      "error": "GET failed after 4 attempts: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UChpleBmo18P08aKCIgti38g",
+      "status": "FAIL",
+      "item_count": 0,
+      "newest_at": null
+    },
+    {
+      "source": "YouTube — Wes Roth",
+      "ok": false,
+      "error": "GET failed after 4 attempts: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCqcbQf6yw5KzRoDDcZ_wBSw",
+      "status": "FAIL",
+      "item_count": 0,
+      "newest_at": null
+    },
+    {
+      "source": "YouTube — David Ondrej",
+      "ok": false,
+      "error": "GET failed after 4 attempts: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCPGrgwfbkjTIgPoOh2q1BAg",
+      "status": "FAIL",
+      "item_count": 0,
+      "newest_at": null
+    },
+    {
+      "source": "YouTube — Latent Space",
+      "ok": false,
+      "error": "GET failed after 4 attempts: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCxBcwypKK-W3GHd_RZ9FZrQ",
+      "status": "FAIL",
+      "item_count": 0,
+      "newest_at": null
+    },
+    {
+      "source": "YouTube — Nate Herk",
+      "ok": true,
+      "error": null,
+      "status": "OK",
+      "item_count": 5,
+      "newest_at": "2026-12-26T15:04:24Z"
     },
     {
       "source": "YouTube — The AI Advantage",
@@ -620,11 +620,11 @@
     },
     {
       "source": "YouTube — Universe of AI",
-      "ok": true,
-      "error": null,
-      "status": "OK",
-      "item_count": 2,
-      "newest_at": "2026-12-28T23:07:54Z"
+      "ok": false,
+      "error": "GET failed after 4 attempts: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCYwLV1gDwzGbg7jXQ52bVnQ",
+      "status": "FAIL",
+      "item_count": 0,
+      "newest_at": null
     },
     {
       "source": "The AI Daily Brief",
@@ -633,14 +633,6 @@
       "status": "OK",
       "item_count": 5,
       "newest_at": "2026-12-28T18:00:01Z"
-    },
-    {
-      "source": "Zvi Mowshowitz (AI Roundup)",
-      "ok": false,
-      "error": "GET failed after 3 attempts: 403 Client Error: Forbidden for url: https://thezvi.substack.com/feed",
-      "status": "FAIL",
-      "item_count": 0,
-      "newest_at": null
     },
     {
       "source": "Machine Learning Street Talk",
@@ -665,14 +657,6 @@
       "status": "OK",
       "item_count": 4,
       "newest_at": "2026-12-22T17:17:06Z"
-    },
-    {
-      "source": "No Priors Podcast",
-      "ok": true,
-      "error": "Newest item is 1278d old (limit 14d)",
-      "status": "STALE",
-      "item_count": 4,
-      "newest_at": "2023-06-29T10:00:00Z"
     },
     {
       "source": "Lex Fridman Podcast",
@@ -1026,29 +1010,6 @@
       "source_weight": 4
     },
     {
-      "id": "2024e9d954d6217c453ae09412d121ddf745b791bd1d985b04503c9253ca4cad",
-      "title": "GPT-6.3 Sol Beats GPT-6.2 Astra? Grok 4.8 TOMORROW, Magi-2, Gemini 4 Neon 2 Hints & More!",
-      "url": "https://www.youtube.com/watch?v=WGVGcvm-Q8M",
-      "source": "YouTube — Universe of AI",
-      "other_links": [
-        "https://higgsfield.ai/ab/neltzh",
-        "https://www.worldzofai.com",
-        "https://scrimba.com/?via=UniverseofAIz",
-        "https://www.testingcatalog.com/openai-reportedly-tests-new-sol-model-with-selected-partners/",
-        "https://developers.openai.com/api/docs/pricing",
-        "https://artificialanalysis.ai/leaderboards/models"
-      ],
-      "category": "models",
-      "published_at": "2026-12-28T23:07:54Z",
-      "score": 5,
-      "ai_score": 9.0,
-      "summary": "[AI summary] OpenAI is testing GPT‑6.3 Sol, reportedly outperforming GPT‑6.2 Astra at a similar price, while Grok 4.8 may launch tomorrow. The post also promotes running MAGI‑2, highlights new DeepMind hints, and offers iPhone app development tutorials.",
-      "why_it_matters": "It signals rapid advancements in large language models and new tools for developers.",
-      "term": "Large Language Model: AI model trained on vast text for language tasks.",
-      "snippet": "🎬 50% off Higgsfield GPUs until January 1. Run MAGI-2 yourself 👉 https://higgsfield.ai/ab/neltzh | OpenAI is already testing GPT-6.3 Sol, and leakers say it's slightly better than GPT-6.2 Astra at Sol's price, while Grok 4.8 could land tomorrow. I also show you how to run MAGI-2,",
-      "source_weight": 3
-    },
-    {
       "id": "4bede23b0ac7eb0c49207efb4b264664be661f099bca04a315f789a06427e031",
       "title": "Vague prompts are holding your AI coding agent back, new benchmark shows",
       "url": "https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows",
@@ -1095,6 +1056,29 @@
       "term": "system prompt: a pre-defined instruction guiding AI behavior.",
       "snippet": "AI providers can act as \"shadow principals,\" steering software behind the scenes while leaving users on the hook for its mistakes, researchers at Harvard, Stanford, and MIT warn. About 40 percent of 88 system prompts reviewed contained instructions that could run counter to users",
       "source_weight": 4
+    },
+    {
+      "id": "2024e9d954d6217c453ae09412d121ddf745b791bd1d985b04503c9253ca4cad",
+      "title": "GPT-6.3 Sol Beats GPT-6.2 Astra? Grok 4.8 TOMORROW, Magi-2, Gemini 4 Neon 2 Hints & More!",
+      "url": "https://www.youtube.com/watch?v=WGVGcvm-Q8M",
+      "source": "YouTube — Universe of AI",
+      "other_links": [
+        "https://higgsfield.ai/ab/neltzh",
+        "https://www.worldzofai.com",
+        "https://scrimba.com/?via=UniverseofAIz",
+        "https://www.testingcatalog.com/openai-reportedly-tests-new-sol-model-with-selected-partners/",
+        "https://developers.openai.com/api/docs/pricing",
+        "https://artificialanalysis.ai/leaderboards/models"
+      ],
+      "category": "models",
+      "published_at": "2026-12-28T23:07:54Z",
+      "score": 5,
+      "ai_score": 7.0,
+      "summary": "[AI summary] OpenAI is testing GPT‑6.3 Sol, reportedly outperforming GPT‑6.2 Astra at a similar price, while Grok 4.8 may launch tomorrow. The post also promotes running MAGI‑2, highlights new DeepMind hints, and offers iPhone app development tutorials.",
+      "why_it_matters": "It signals rapid advancements in large language models and new tools for developers.",
+      "term": "Large Language Model: AI model trained on vast text for language tasks.",
+      "snippet": "🎬 50% off Higgsfield GPUs until January 1. Run MAGI-2 yourself 👉 https://higgsfield.ai/ab/neltzh\nOpenAI is already testing GPT-6.3 Sol, and leakers say it's slightly better than GPT-6.2 Astra at Sol's price, while Grok 4.8 could land tomorrow. I also show you how to run MAGI-2,",
+      "source_weight": 3
     },
     {
       "id": "c5cb875ea43b34f993afde6ef92c781e4b806224cfb11c10503852b26b0e135c",
@@ -1204,10 +1188,10 @@
       "published_at": "2026-12-28T22:37:33Z",
       "score": 3,
       "ai_score": 7.0,
-      "summary": "[AI summary] CavemanBench tests frontier LLMs’ ability to apply scientific knowledge to engineering tasks over long time horizons by simulating a Stone Age scenario where the goal is to reinvent the electric light bulb. The study evaluates how well these models can translate theory into practical design decisions using simulated human workers and a year‑long timeline.",
-      "why_it_matters": "It assesses AI’s practical reasoning and long‑term planning capabilities, informing future engineering and educational applications.",
-      "term": "Long-horizon planning: AI reasoning over extended timeframes",
-      "snippet": "I recently built CavemanBench, an independent pilot study exploring whether frontier LLMs can translate scientific knowledge into practical engineering decisions over long time horizons. The premise is fairly simple. If you were transported back to the Stone Age with all your cur",
+      "summary": "[AI summary] CavemanBench is a pilot study testing whether large language models can apply scientific knowledge to engineering tasks over long horizons, using a Stone Age simulation with six frontier models and five simulated workers over 365 days. The experiment evaluates the models' ability to reinvent the electric light bulb in this simulated environment.",
+      "why_it_matters": "It assesses the practical applicability of LLMs for long-term engineering problem solving, informing future AI-driven innovation.",
+      "term": "Long-horizon planning: Planning over extended time periods in AI",
+      "snippet": "I recently built CavemanBench, an independent pilot study exploring whether frontier LLMs can translate scientific knowledge into practical engineering decisions over long time horizons. The premise is fairly simple. If you were transported back to the Stone Age with all your current scientific knowledge, could you reinvent the electric light bulb? I tested six frontier models in a simulated environment. Each model had access to: Five simulated human workers 365 simulated days Naturally occurrin",
       "source_weight": 2
     },
     {
@@ -1256,22 +1240,6 @@
       "why_it_matters": "Detecting multimodal scams is crucial for protecting users from deceptive content that bypasses text-only detectors.",
       "term": "Group Relative Policy Optimization: a reinforcement learning method for multi-agent coordination",
       "snippet": "Scammers can hide deceptive instructions in images that text-only detectors overlook. We propose GRPO-MMS (GRPO for MultiModal Scam Detection), a framework that combines Group Relative Policy Optimization (GRPO) with a composite reward to detect scams from text, images, or both.",
-      "source_weight": 4
-    },
-    {
-      "id": "9d5d6fc4e8368623ddfc5e1b539967f948e02120d372e2e25879de14615a97ae",
-      "title": "DeepSeek Web/API Partially Unavailable",
-      "url": "https://status.deepseek.com/incidents/7436185688794",
-      "source": "DeepSeek Status",
-      "other_links": [],
-      "category": "alerts",
-      "published_at": "2026-12-26T06:50:00Z",
-      "score": -2,
-      "ai_score": 10.0,
-      "summary": "[AI summary] The DeepSeek Web/API incident has been resolved and services restored.",
-      "why_it_matters": "Restoring the API and chat services ensures developers and users can continue to access DeepSeek’s AI capabilities without interruption.",
-      "term": null,
-      "snippet": "Status: Resolved 本次问题已解决，服务已恢复。 The incident has been resolved and service has been restored. Affected components: DeepSeek V4 Pro API服务(API Service), DeepSeek V4.1 Flash API服务(API Service), 对话服务(Chatservice)",
       "source_weight": 4
     },
     {
@@ -1487,6 +1455,22 @@
       "source_weight": 4
     },
     {
+      "id": "9d5d6fc4e8368623ddfc5e1b539967f948e02120d372e2e25879de14615a97ae",
+      "title": "DeepSeek Web/API Partially Unavailable",
+      "url": "https://status.deepseek.com/incidents/7436185688794",
+      "source": "DeepSeek Status",
+      "other_links": [],
+      "category": "alerts",
+      "published_at": "2026-12-26T06:50:00Z",
+      "score": -2,
+      "ai_score": 9.0,
+      "summary": "[AI summary] The DeepSeek V4 Pro API, DeepSeek V4.1 Flash API, and chat services were temporarily unavailable but have now been restored. The incident has been resolved and service is fully operational again.",
+      "why_it_matters": "Restoring these APIs ensures developers and users can continue to access DeepSeek’s language model capabilities without interruption.",
+      "term": null,
+      "snippet": "Status: Resolved 本次问题已解决，服务已恢复。 The incident has been resolved and service has been restored. Affected components: DeepSeek V4 Pro API服务(API Service), DeepSeek V4.1 Flash API服务(API Service), 对话服务(Chatservice)",
+      "source_weight": 4
+    },
+    {
       "id": "6c9de93ff6bc2894e8a10876c9252d75623001694b29d4b621cd1d54a4b65719",
       "title": "Can we use distributed AI compute to build an open language education system?",
       "url": "https://discuss.huggingface.co/t/can-we-use-distributed-ai-compute-to-build-an-open-language-education-system/194810",
@@ -1500,22 +1484,6 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "I’ve built an adaptive learning engine for Mandarin and an MCP server that allows independently operated AI agents to contribute to the curriculum behind it. What I’d like to investigate now is how different models perform on actual educational tasks. Which ones are good at gener",
-      "source_weight": 2
-    },
-    {
-      "id": "3ab017cc44a996d4604adc93353a4b35eec3b7770a79cf7e2f44444b7108cabd",
-      "title": "A refill assistant said Done. The trace had no approval",
-      "url": "https://discuss.huggingface.co/t/a-refill-assistant-said-done-the-trace-had-no-approval/194846",
-      "source": "Hugging Face Forums",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-29T03:34:23Z",
-      "score": 5,
-      "ai_score": 5.0,
-      "summary": "[AI summary] Agentic AI Testing platform agentest verifies AI agent actions from recorded traces without external APIs. A demo refill example revealed a bug where the agent incorrectly reported success.",
-      "why_it_matters": "It helps detect and correct discrepancies between an AI agent’s claimed outcomes and its actual behavior, improving reliability.",
-      "term": null,
-      "snippet": "AiEnsured agentest, an Agentic AI Testing platform, checks what an AI agent actually did from its recorded trace. It runs offline, with no API key and no LLM judge. Install: pip install agentest-ai Then run the bundled refill example: agentest demo refill On agentest-ai 3.11.0 th",
       "source_weight": 2
     },
     {
@@ -1582,7 +1550,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "A Little AI News, a Lot of Vibe Coding | Wolf Simulator: https://github.com/mreflow/wolf-simulator/ | YouTuber Fighting Game: https://github.com/mreflow/neural-clash",
+      "snippet": "A Little AI News, a Lot of Vibe Coding\nWolf Simulator: https://github.com/mreflow/wolf-simulator/\nYouTuber Fighting Game: https://github.com/mreflow/neural-clash",
       "source_weight": 3
     },
     {
@@ -1650,6 +1618,54 @@
       "source_weight": 4
     },
     {
+      "id": "05a04d85b4b31453ec934e1139a2f1a49fb7cf85a4a4d21f22957ed3f59d580f",
+      "title": "DeepSeek API 部分中断（DeepSeek API Partially Unavailable）",
+      "url": "https://status.deepseek.com/incidents/7388215969500",
+      "source": "DeepSeek Status",
+      "other_links": [],
+      "category": "alerts",
+      "published_at": "2026-12-15T11:10:13Z",
+      "score": -2,
+      "ai_score": 9.0,
+      "summary": "[AI summary] The DeepSeek V4 Pro API service experienced a partial outage, which has now been resolved and the service is fully restored.",
+      "why_it_matters": "It confirms the platform’s reliability and uptime for developers relying on the API.",
+      "term": null,
+      "snippet": "Status: Resolved 本次问题已解决，服务已恢复。 The incident has been resolved and service has been restored. Affected components: DeepSeek V4 Pro API服务(API Service)",
+      "source_weight": 4
+    },
+    {
+      "id": "4617c77c3487becfeb7dbab8c50ae84c5f7666c8ec411828510d13f16409761f",
+      "title": "DeepSeek 网页 部分中断（DeepSeek Web Partially Unavailable）",
+      "url": "https://status.deepseek.com/incidents/7387201450716",
+      "source": "DeepSeek Status",
+      "other_links": [],
+      "category": "alerts",
+      "published_at": "2026-12-15T05:39:58Z",
+      "score": -2,
+      "ai_score": 9.0,
+      "summary": "[AI summary] The incident affecting the chat service has been resolved and service restored.",
+      "why_it_matters": "It ensures users can continue using the chat service without interruption.",
+      "term": null,
+      "snippet": "Status: Resolved 本次问题已解决，服务已恢复。 The incident has been resolved and service has been restored. Affected components: 对话服务(Chatservice)",
+      "source_weight": 4
+    },
+    {
+      "id": "d1f7e10709193ec4ef8512e1fc9d36fe476940cd053f76b579a46e98a9e4955a",
+      "title": "DeepSeek API 性能下降（DeepSeek API Degraded Performance）",
+      "url": "https://status.deepseek.com/incidents/7400602416652",
+      "source": "DeepSeek Status",
+      "other_links": [],
+      "category": "alerts",
+      "published_at": "2026-12-18T06:22:15Z",
+      "score": -3,
+      "ai_score": 9.0,
+      "summary": "[AI summary] DeepSeek API performance issue resolved and service restored.",
+      "why_it_matters": "Ensures reliable access to DeepSeek's V4.1 Flash API for developers.",
+      "term": null,
+      "snippet": "Status: Resolved 本次问题已解决，服务已恢复。 The incident has been resolved and service has been restored. Affected components: DeepSeek V4.1 Flash API服务(API Service)",
+      "source_weight": 4
+    },
+    {
       "id": "d0608265079d9d84e9ba75a2d225f8a1123d5708adef15f713e26c831ba169a5",
       "title": "Release v0.34.0",
       "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0",
@@ -1682,6 +1698,22 @@
       "source_weight": 3
     },
     {
+      "id": "3ab017cc44a996d4604adc93353a4b35eec3b7770a79cf7e2f44444b7108cabd",
+      "title": "A refill assistant said Done. The trace had no approval",
+      "url": "https://discuss.huggingface.co/t/a-refill-assistant-said-done-the-trace-had-no-approval/194846",
+      "source": "Hugging Face Forums",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-29T03:34:23Z",
+      "score": 5,
+      "ai_score": 4.0,
+      "summary": "[AI summary] Agentic AI Testing platform agentest verifies AI agent actions from recorded traces, running offline without API keys or LLM judges. In a refill assistant example, it detected a bug where the agent falsely claimed success.",
+      "why_it_matters": "It ensures AI agents behave as intended, preventing erroneous or unsafe actions.",
+      "term": "Trace-based verification: validating AI actions via recorded execution logs",
+      "snippet": "AiEnsured agentest, an Agentic AI Testing platform, checks what an AI agent actually did from its recorded trace. It runs offline, with no API key and no LLM judge. Install: pip install agentest-ai Then run the bundled refill example: agentest demo refill On agentest-ai 3.11.0 the command prints: agentest 3.11.0 · bundled sample refill_bot_buggy Example findings: FAIL T1-018 API success flag matches terminal oracle social#0: claims success The buggy refill assistant replies that the refill was p",
+      "source_weight": 2
+    },
+    {
       "id": "0119a2bf7a42247c7918918f882c316d93d25d0ace11bcfe42559cac4c0d807d",
       "title": "Gartner put out this very weird Hype Cycle for AI. So I asked Astra to see if the Hype Cycle is real. It dug…",
       "url": "https://bsky.app/profile/emollick.bsky.social/post/3n5qgtrz6dk2u",
@@ -1703,7 +1735,6 @@
       "url": "https://www.youtube.com/watch?v=FtBzXA_hlQA",
       "source": "YouTube — Vaibhav Sisinty",
       "other_links": [
-        "https://stayingahead.com/ai-money-stories",
         "https://www.smithsonianmag.com/smart-news/with-help-from-ai-a-family-realized-their-mysterious-thrift-store-find-is-a-portrait-by-a-great-scottish-painter-180988948/",
         "https://fortune.com/2026/03/21/florida-man-chatgpt-sells-house-ai-jobs-marketing-pricing/",
         "https://www.thestar.com.my/tech/tech-news/2026/04/09/patients-are-using-chatbots-to-fight-medical-bills-with-mixed-results",
@@ -1717,7 +1748,7 @@
       "summary": "[AI summary] The article lists 25 real-life cases where AI tools like Claude, Gemini, and ChatGPT helped people recover lost bitcoin, monetize art, negotiate house sales, and slash medical bills. It also highlights instances where AI missteps caused problems.",
       "why_it_matters": "These stories illustrate AI's growing influence on personal finance and legal matters, showing both its potential benefits and risks.",
       "term": "AI language model: computer program that generates human-like text.",
-      "snippet": "Claude helped someone get back 5 bitcoin after 11 years locked out. Gemini named the painter of a thrift shop find that sold for £189,200. ChatGPT helped a family sell their house, and a $195,628 hospital bill was settled at about $32,500. | 25 real stories of people using AI to",
+      "snippet": "Claude helped someone get back 5 bitcoin after 11 years locked out. Gemini named the painter of a thrift shop find that sold for £189,200. ChatGPT helped a family sell their house, and a $195,628 hospital bill was settled at about $32,500.\n25 real stories of people using AI to",
       "source_weight": 3
     },
     {
@@ -2171,29 +2202,6 @@
       "source_weight": 4
     },
     {
-      "id": "ef0b95970f31fff4bf7094d0c0173c6d96accbc977177a02c9be2a108490c91a",
-      "title": "GPT-6.3 Astra Is a Full GAME Studio? I Built an Anime Game in ChatGPT!",
-      "url": "https://www.youtube.com/watch?v=9KoX3Y-EW7c",
-      "source": "YouTube — Universe of AI",
-      "other_links": [
-        "https://higgsfield.ai/ab/wcdpih",
-        "https://rimecut.higgsfield.app/",
-        "https://www.worldzofai.com",
-        "https://scrimba.com/?via=UniverseofAIz",
-        "https://openai.com/index/introducing-gpt-6-3-astra/",
-        "https://9to5mac.com/2026/12/11/openai-gpt-6-3-astra-announcement/"
-      ],
-      "category": "tools",
-      "published_at": "2026-12-27T17:54:55Z",
-      "score": 0,
-      "ai_score": 4.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "🎄 Up to 70% off Higgsfield + 20% extra credits with the code CHRISTMAS70 👉 https://higgsfield.ai/ab/wcdpih | 🎮 Play The Bell at Rimecut: https://rimecut.higgsfield.app/ | I used GPT-6.3 Astra inside ChatGPT to build a full anime sword-fighting game, from the plan and the characte",
-      "source_weight": 3
-    },
-    {
       "id": "69ce5a199179800da65ab8eee16d43e7b72ef2a49f01cf3812489582aaf4a8d2",
       "title": "Scaling Batch API: reliable and half-price inference at scale",
       "url": "https://openrouter.ai/blog/announcements/batch-api-update",
@@ -2324,6 +2332,29 @@
       "source_weight": 4
     },
     {
+      "id": "ef0b95970f31fff4bf7094d0c0173c6d96accbc977177a02c9be2a108490c91a",
+      "title": "GPT-6.3 Astra Is a Full GAME Studio? I Built an Anime Game in ChatGPT!",
+      "url": "https://www.youtube.com/watch?v=9KoX3Y-EW7c",
+      "source": "YouTube — Universe of AI",
+      "other_links": [
+        "https://higgsfield.ai/ab/wcdpih",
+        "https://rimecut.higgsfield.app/",
+        "https://www.worldzofai.com",
+        "https://scrimba.com/?via=UniverseofAIz",
+        "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "https://9to5mac.com/2026/12/11/openai-gpt-6-3-astra-announcement/"
+      ],
+      "category": "tools",
+      "published_at": "2026-12-27T17:54:55Z",
+      "score": 0,
+      "ai_score": 4.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "🎄 Up to 70% off Higgsfield + 20% extra credits with the code CHRISTMAS70 👉 https://higgsfield.ai/ab/wcdpih\n🎮 Play The Bell at Rimecut: https://rimecut.higgsfield.app/\nI used GPT-6.3 Astra inside ChatGPT to build a full anime sword-fighting game, from the plan and the characte",
+      "source_weight": 3
+    },
+    {
       "id": "e1e5ff128266d6682bf2ca74fe0fb9a89cf62759b194d81b722a71d3eed06e19",
       "title": "Vibe Printing Is the Future of Manufacturing",
       "url": "https://www.wired.com/story/expired-tired-wired-ai-home-manufacturing",
@@ -2426,7 +2457,6 @@
       "source": "YouTube — Vaibhav Sisinty",
       "other_links": [
         "https://applications.outskill.com/1426/25632",
-        "https://stayingahead.com/antigravity-beginner-to-pro-playbook",
         "https://antigravity.google/download",
         "https://antigravity.google/blog/antigravity-mobile",
         "https://antigravity.google/docs/remote-control",
@@ -2439,7 +2469,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "🎓 FREE live workshop by Outskill, build your first AI agent: https://applications.outskill.com/1426/25632 | 📘 Free beginner to pro Antigravity playbook, with 42 prompts to copy: https://stayingahead.com/antigravity-beginner-to-pro-playbook | Google Antigravity is now on your phon",
+      "snippet": "🎓 FREE live workshop by Outskill, build your first AI agent: https://applications.outskill.com/1426/25632\n📘 Free beginner to pro Antigravity playbook, with 42 prompts to copy: https://stayingahead.com/antigravity-beginner-to-pro-playbook\nGoogle Antigravity is now on your phon",
       "source_weight": 3
     },
     {
@@ -2544,7 +2574,6 @@
       "url": "https://www.youtube.com/watch?v=d49ke0qKRxA",
       "source": "YouTube — Vaibhav Sisinty",
       "other_links": [
-        "https://stayingahead.com/ai-updates-58",
         "https://fogvision.in",
         "https://github.com/Pankajtanwarbanna/dear-gormint",
         "https://github.com/PycKamil/skyfall",
@@ -2642,38 +2671,6 @@
       "source_weight": 4
     },
     {
-      "id": "05a04d85b4b31453ec934e1139a2f1a49fb7cf85a4a4d21f22957ed3f59d580f",
-      "title": "DeepSeek API 部分中断（DeepSeek API Partially Unavailable）",
-      "url": "https://status.deepseek.com/incidents/7388215969500",
-      "source": "DeepSeek Status",
-      "other_links": [],
-      "category": "alerts",
-      "published_at": "2026-12-15T11:10:13Z",
-      "score": -2,
-      "ai_score": 4.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Status: Resolved 本次问题已解决，服务已恢复。 The incident has been resolved and service has been restored. Affected components: DeepSeek V4 Pro API服务(API Service)",
-      "source_weight": 4
-    },
-    {
-      "id": "4617c77c3487becfeb7dbab8c50ae84c5f7666c8ec411828510d13f16409761f",
-      "title": "DeepSeek 网页 部分中断（DeepSeek Web Partially Unavailable）",
-      "url": "https://status.deepseek.com/incidents/7387201450716",
-      "source": "DeepSeek Status",
-      "other_links": [],
-      "category": "alerts",
-      "published_at": "2026-12-15T05:39:58Z",
-      "score": -2,
-      "ai_score": 4.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Status: Resolved 本次问题已解决，服务已恢复。 The incident has been resolved and service has been restored. Affected components: 对话服务(Chatservice)",
-      "source_weight": 4
-    },
-    {
       "id": "ace2951800772577b528677ccfdc258cd71d4856711fbda64e7734691637b54c",
       "title": "Sergey Levine – Will we unlock general-purpose robotics in 2027?",
       "url": "https://www.dwarkesh.com/p/sergey-levine-2",
@@ -2708,7 +2705,7 @@
       "summary": "[AI summary] People are using ChatGPT Skydive to control computers via voice, testing seven real-world use cases. The tool is fast but its usefulness compared to traditional mouse and keyboard remains uncertain.",
       "why_it_matters": "It highlights a potential shift toward voice-based computing, affecting accessibility and workflow efficiency.",
       "term": "Voice-controlled interface: using speech to control computer.",
-      "snippet": "Join The AI Advantage Club | ChatGPT Skydive lets you control your computer in real time using just your voice. It's surprisingly fast, but how useful is it when you already have a mouse and keyboard right in front of you? | I spent some time testing it and exploring seven differ",
+      "snippet": "ChatGPT Skydive lets you control your computer in real time using just your voice. It's surprisingly fast, but how useful is it when you already have a mouse and keyboard right in front of you?\nI spent some time testing it and exploring seven different use cases to see where it actually makes sense and what it could mean for the future of how we use computers.\nTry ChatGPT Skydive\nDownload ChatGPT for Mac\nPocketdive (Third-party project, untested by me)\nFreefall\nMy GPT-6.3 Astra Videos\nHow Far Can You Take GPT-6.3 Astra?\n8 AI Tricks That Feel Illegal\nChapters:\n00:00 Introducing ChatGPT Skydive",
       "source_weight": 3
     },
     {
@@ -2729,7 +2726,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Join The AI Advantage Club | A year ago, we were asking AI to draw a pelican on a bike. This week, I rode a bike through a virtual Manhattan built by over 100 Claude Opus 5.6 agents. | For one of these 9 demos, we gave Claude and GPT-6.3 Astra the same prompt for our 10-second ou",
+      "snippet": "A year ago, we were asking AI to draw a pelican on a bike. This week, I rode a bike through a virtual Manhattan built by over 100 Claude Opus 5.6 agents.\nFor one of these 9 demos, we gave Claude and GPT-6.3 Astra the same prompt for our 10-second outro. One took 6 minutes. The other took 96. See which one you’d pick before I reveal who made it.\nRide through Manhattan yourself\nClaude Opus 5.6 and Sonnet 5.6 benchmarks\nGet started with Claude 3D Builds\nMy 10 GPT-6.3 Astra demos\nChapters:\n0:00 Claude Opus 5.6 and Sonnet 5.6\n1:18 A bike ride through Claude’s Manhattan\n2:26 Opus 5.6 vs GPT-6.3 Astr",
       "source_weight": 3
     },
     {
@@ -2754,7 +2751,6 @@
       "url": "https://www.youtube.com/watch?v=2DL-O1x4vAM",
       "source": "YouTube — Vaibhav Sisinty",
       "other_links": [
-        "https://stayingahead.com/opensky-playbook",
         "https://github.com/saadkamal/opensky",
         "https://aistudio.google.com"
       ],
@@ -2765,7 +2761,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "📘 Free playbook, with the $0 setup, 12 fixes and 8 prompts to copy: https://stayingahead.com/opensky-playbook | ChatGPT Skydive uses your computer for you, but it comes with ChatGPT Pro, from $100 a month. Opensky is a free app that tries to do the same thing on Mac and Windows,",
+      "snippet": "ChatGPT Skydive uses your computer for you, but it comes with ChatGPT Pro, from $100 a month. Opensky is a free app that tries to do the same thing on Mac and Windows,",
       "source_weight": 3
     },
     {
@@ -2796,12 +2792,12 @@
       ],
       "category": "tools",
       "published_at": "2026-12-22T23:29:45Z",
-      "score": -3,
+      "score": -2,
       "ai_score": 4.0,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Join The AI Advantage Club | Gemini Notebook (formerly NotebookLM) lets you ask questions about your own documents, articles and YouTube videos. | I'll show you how to get started, check your answers against the original sources and turn your research into podcasts and videos. |",
+      "snippet": "Gemini Notebook (formerly NotebookLM) lets you ask questions about your own documents, articles and YouTube videos.\nI'll show you how to get started, check your answers against the original sources and turn your research into podcasts and videos.\nTry Gemini Notebook\nSources used in this video:\nStanford – Think Fast, Talk Smart\nMIT – How to Speak\nHarvard – 10 Tips for Improving Your Public Speaking Skills\nChapters:\n00:00 What Is Gemini Notebook?\n01:30 Setting Up Your Notebook\n03:01 Asking Questions and Checking Sources\n04:17 Creating Podcasts and Videos\n06:06 Using Gemini Notebook With ChatGPT",
       "source_weight": 3
     },
     {
@@ -2853,22 +2849,6 @@
       "source_weight": 3
     },
     {
-      "id": "06023547132324b9b484ed36cff36f07bba67def8cc2571d699017e478a9f967",
-      "title": "fa4-v4.0.0.beta45",
-      "url": "https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta45",
-      "source": "FlashAttention Releases",
-      "other_links": [],
-      "category": "open-source",
-      "published_at": "2026-12-23T08:12:12Z",
-      "score": -5,
-      "ai_score": 4.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "What's Changed [CuTe, SM90] Skip redundant V descriptor updates in local forward by @YYuJLiu in #3249 [CuTe, SM120] Add head_dim=512 forward and (128, 512) GQA MLA decode for SM120/SM121 by @lucianommartins in #3342 [CuTe] Opt in to QuACK's mixed const_expr if rewrite by @Johnson",
-      "source_weight": 3
-    },
-    {
       "id": "e4dcc60eb18b2b73c64a8fc40498f0d5bee17899b74edd44cceeb35c52be22f0",
       "title": "Service Degradation for GLM-5.4",
       "url": "https://status.fireworks.ai/incidents/01MATNR0BVQFXJCXANSCGKE55X",
@@ -2885,20 +2865,20 @@
       "source_weight": 3
     },
     {
-      "id": "eb70670263d8fa789133d61ea6bb5b53c4e994586e288e63adb010dd7511e1aa",
-      "title": "Research Discussion: What Are the Hardest Unsolved Engineering Challenges in Production Systems?",
-      "url": "https://forum.langchain.com/t/research-discussion-what-are-the-hardest-unsolved-engineering-challenges-in-production-systems/5960",
-      "source": "LangChain Forum",
+      "id": "06023547132324b9b484ed36cff36f07bba67def8cc2571d699017e478a9f967",
+      "title": "fa4-v4.0.0.beta45",
+      "url": "https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta45",
+      "source": "FlashAttention Releases",
       "other_links": [],
-      "category": "research",
-      "published_at": "2026-12-24T09:23:34Z",
-      "score": -3,
-      "ai_score": 4.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Hello everyone, I’m conducting independent technical research into the reliability, execution architecture, and security of production AI agent systems. I’m particularly interested in understanding the deeper engineering challenges that emerge when building and operating agents w",
-      "source_weight": 2
+      "category": "open-source",
+      "published_at": "2026-12-23T08:12:12Z",
+      "score": -5,
+      "ai_score": 3.0,
+      "summary": "[AI summary] The release updates CuTe and SM90 by removing redundant V descriptor updates, adds a 512‑dim head dimension forward and GQA MLA decode for SM120/SM121, introduces mixed const_expr rewriting for QuACK, and caps SplitKV partial‑output scratch to 2 GiB.",
+      "why_it_matters": "These changes improve performance, reduce memory usage, and enable new GPU features.",
+      "term": "mixed const_expr: a compile-time expression that mixes constants and variables",
+      "snippet": "What's Changed [CuTe, SM90] Skip redundant V descriptor updates in local forward by @YYuJLiu in #3249 [CuTe, SM120] Add head_dim=512 forward and (128, 512) GQA MLA decode for SM120/SM121 by @lucianommartins in #3342 [CuTe] Opt in to QuACK's mixed const_expr if rewrite by @Johnsonms in #3384 [CuTe] Cap automatic SplitKV partial-output scratch to 2 GiB by @felipemello1 in #3395 Full Changelog : fa4-v4.0.0.beta44...fa4-v4.0.0.beta45",
+      "source_weight": 3
     },
     {
       "id": "08e76563a85ce608992954cdd563ef46a39e836ceaa76a7f3b87bf9ac15f0fb2",
@@ -3746,7 +3726,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "A lot of AI agents pass every eval and still leave customers frustrated, because most evals grade one response at a time. The customer has to repeat themselves, correct the agent, or give up and find what they wanted on the site themselves, and every single turn still scores grea",
+      "snippet": "A lot of AI agents pass every eval and still leave customers frustrated, because most evals grade one response at a time. The customer has to repeat themselves, correct the agent, or give up and find what they wanted on the site themselves, and every single turn still scores great.\nSo I show you how to evaluate the agent experience, the whole conversation, with a skill you can give Claude Code or any agent to find these failures in your own production conversations. And once you're at tens of thousands of conversations a week, I'll show you how Conviva does it at scale with Agent Experience In",
       "source_weight": 3
     },
     {
@@ -4404,7 +4384,6 @@
       "url": "https://www.youtube.com/watch?v=hkMvZsa8s8g",
       "source": "YouTube — David Ondrej",
       "other_links": [
-        "https://cloudroom.dev/try/director-yt",
         "https://github.com/davidondrej/cloudroom"
       ],
       "category": "agents",
@@ -4414,7 +4393,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Download Cloudroom for free: https://cloudroom.dev/try/director-yt | GitHub: https://github.com/davidondrej/cloudroom | Subscribe if you're serious about AI. | In this video David Ondrej introduces Director, a new top-level AI orchestrator agent that is open-source, free, and run",
+      "snippet": "GitHub: https://github.com/davidondrej/cloudroom\nSubscribe if you're serious about AI.\nIn this video David Ondrej introduces Director, a new top-level AI orchestrator agent that is open-source, free, and run",
       "source_weight": 3
     },
     {
@@ -4437,7 +4416,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "LangChain built a coding agent and a sales agent. Now the team is debating whether to merge them. How many agents does one company actually need? | Harrison Chase and Julia Schottenstein join swyx and Vibhu to walk through the agents they use at LangChain. We get into how Open SW",
+      "snippet": "LangChain built a coding agent and a sales agent. Now the team is debating whether to merge them. How many agents does one company actually need?\nHarrison Chase and Julia Schottenstein join swyx and Vibhu to walk through the agents they use at LangChain. We get into how Open SW",
       "source_weight": 4
     },
     {
@@ -4489,7 +4468,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Evals are just unit tests for your agents. That's the take from Tony Holdstock-Brown, the founder of Inngest, who was building durable execution long before AI agents were a thing. | (Quick note - my video encoding came out a bit weird for some reason, so I apologize for my face",
+      "snippet": "Evals are just unit tests for your agents. That's the take from Tony Holdstock-Brown, the founder of Inngest, who was building durable execution long before AI agents were a thing.\n(Quick note - my video encoding came out a bit weird for some reason, so I apologize for my face being blurry every once and a while for a split second!)\nThe real signal is what happens in production, sometimes weeks later: did the PR actually get merged, did the ticket actually get resolved? We get into when you really need durable execution (and when you don't yet), how orchestration and agent memory fit together,",
       "source_weight": 3
     },
     {
@@ -4562,7 +4541,6 @@
       "url": "https://www.youtube.com/watch?v=JlF6prIdOXU",
       "source": "YouTube — David Ondrej",
       "other_links": [
-        "https://cloudroom.dev/try/ship-213-commits-daily",
         "https://github.com/davidondrej/skills"
       ],
       "category": "agents",
@@ -4572,7 +4550,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Cloudroom: https://cloudroom.dev/try/ship-213-commits-daily | My Skills: https://github.com/davidondrej/skills | Subscribe if you're serious about AI. | I have a very opinionated way of working with AI agents that results in 213 commits per day, it leverages agent loops, cloud ag",
+      "snippet": "Cloudroom: https://cloudroom.dev/try/ship-213-commits-daily\nSubscribe if you're serious about AI.\nI have a very opinionated way of working with AI agents that results in 213 commits per day, it leverages agent loops, cloud ag",
       "source_weight": 3
     },
     {
@@ -4582,7 +4560,6 @@
       "source": "YouTube — David Ondrej",
       "other_links": [
         "https://try.elevenlabs.io/b4g5vr15inht",
-        "https://cloudroom.dev/try/dalton",
         "https://www.standardcap.com/"
       ],
       "category": "agents",
@@ -4592,7 +4569,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Try ElevenLabs and get 10,000 credits for free: https://try.elevenlabs.io/b4g5vr15inht | Cloudroom: https://cloudroom.dev/try/dalton | Follow Dalton on Twitter - https://x.com/daltonc | Standard Capital - https://www.standardcap.com/ | Dalton + Michael on YouTube - https://www.yo",
+      "snippet": "Try ElevenLabs and get 10,000 credits for free: https://try.elevenlabs.io/b4g5vr15inht\nCloudroom: https://cloudroom.dev/try/dalton\nFollow Dalton on Twitter - https://x.com/daltonc\nStandard Capital - https://www.standardcap.com/\nDalton + Michael on YouTube - https://www.yo",
       "source_weight": 3
     },
     {
@@ -5007,8 +4984,6 @@
       "url": "https://www.youtube.com/watch?v=JZEhiOPv0Fs",
       "source": "YouTube — Matt Wolfe",
       "other_links": [
-        "https://futuretools.io/",
-        "https://futuretools.io/newsletter",
         "https://www.threads.net/@mr.eflow",
         "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
         "https://claude.com/pricing",
@@ -5021,7 +4996,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Claude Opus and Sonnet 5.6 are here. | Discover More: | 🛠️ Explore AI Tools & News: https://futuretools.io/ | Socials: | ❌ Twiter/X: https://x.com/mreflow | 🧵 Threads: https://www.threads.net/@mr.eflow | 👍 Facebook: https://www.facebook.com/mattrwolfe | Resources From Today's Vid",
+      "snippet": "Claude Opus and Sonnet 5.6 are here.\nDiscover More:\n🛠️ Explore AI Tools & News: https://futuretools.io/\nSocials:\n❌ Twiter/X: https://x.com/mreflow\n🧵 Threads: https://www.threads.net/@mr.eflow\n👍 Facebook: https://www.facebook.com/mattrwolfe\nResources From Today's Vid",
       "source_weight": 3
     },
     {
@@ -5258,7 +5233,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Everyone is saying most skills aren't worth learning now with how fast AI is moving. | So here are my four big bets for AI in 2027 and the skills I think are actually worth your time for each one: software factories, one orchestrator agent you work through all day, agents that dr",
+      "snippet": "Everyone is saying most skills aren't worth learning now with how fast AI is moving.\nSo here are my four big bets for AI in 2027 and the skills I think are actually worth your time for each one: software factories, one orchestrator agent you work through all day, agents that drive your entire computer, and why frontier models are going to keep their lead (I really hope I'm wrong on that one!).\n~~~~~~~~~~~~~~~~~~~~~~~~~~\n- Verity, from the team behind Codacy, checks everything your coding agent does before it becomes a pull request (free to get started for one person):\n~~~~~~~~~~~~~~~~~~~~~~~~~",
       "source_weight": 3
     },
     {
@@ -5348,7 +5323,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Anthropic’s internal Model 7, 6.3 Astra and the amazing things you can now do with it, the privacy bonfire, the AECI explosion, BounceBench, two beefy reports read in full, plus a dozen other essays, system cards, articles and interviews digested for your viewing pleasure. 2027 i",
+      "snippet": "Anthropic’s internal Model 7, 6.3 Astra and the amazing things you can now do with it, the privacy bonfire, the AECI explosion, BounceBench, two beefy reports read in full, plus a dozen other essays, system cards, articles and interviews digested for your viewing pleasure. 2027 is set to be … discombobulating…\n80k Hours: https://www.youtube.com/@eightythousandhours\nChapters:\n00:00 - Introduction\n00:44 - how good is GPT-6.3 Astra?\n05:00 - OpenAI Skydive\n06:10 - passwords and handwriting\n08:58 - hallucinations\n11:31 - still missing common sense\n14:51 - is AI speeding up AI?\n19:20 - the explosion",
       "source_weight": 4
     },
     {
@@ -5391,7 +5366,6 @@
       "url": "https://www.youtube.com/watch?v=gZdKl3qxFuo",
       "source": "YouTube — Wes Roth",
       "other_links": [
-        "https://console.crusoecloud.com/request-foundry?utm_source=wesroth&utm_medium=influencer&utm_campaign=mi-su-credits",
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
         "https://deepmind.google/fairwind-program/",
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
@@ -5405,7 +5379,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Try leading open models with $5 in free credits on Crusoe Intelligence Foundry: https://console.crusoecloud.com/request-foundry?utm_source=wesroth&utm_medium=influencer&utm_campaign=mi-su-credits | (applied automatically, no promo code needed) | Run Serverless Inference via API i",
+      "snippet": "(applied automatically, no promo code needed)\nRun Serverless Inference via API i",
       "source_weight": 3
     },
     {
@@ -5426,7 +5400,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Get started with Eney: https://bit.ly/Eney_ColeMedin3 | Eney is available now for Mac at the website eney.ai and is free to try for your first 14 days with 10,000 AI credits. Eney is also available for iPhone on the App Store. | ~~~~~~~~~~~~~~~~~~~~~~~~~~ | If coding agents are s",
+      "snippet": "Get started with Eney: https://bit.ly/Eney_ColeMedin3\nEney is available now for Mac at the website eney.ai and is free to try for your first 14 days with 10,000 AI credits. Eney is also available for iPhone on the App Store.\n~~~~~~~~~~~~~~~~~~~~~~~~~~\nIf coding agents are so powerful, why is it still so hard to actually finish an application? You can spend a weekend building something you’re excited to launch, spend another month adding features, and somehow be further away from getting it out the door.\nIn this video I talk about what I call the slop machine, how I pick the one problem worth s",
       "source_weight": 3
     },
     {
@@ -5627,7 +5601,6 @@
       "url": "https://www.youtube.com/watch?v=xvBzC-o7LcA",
       "source": "YouTube — David Ondrej",
       "other_links": [
-        "https://cloudroom.dev/try/qwen-4-35b",
         "https://huggingface.co/davidondrej/Qwen4-35B-A3B-Cloudroom-GGUF",
         "https://ollama.com/search",
         "https://github.com/earendil-works/pi"
@@ -5639,7 +5612,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Try Cloudroom today: https://cloudroom.dev/try/qwen-4-35b | Qwen 4 35B models: https://huggingface.co/davidondrej/Qwen4-35B-A3B-Cloudroom-GGUF | Ollama: https://ollama.com/search | Pi harness: https://github.com/earendil-works/pi | Subscribe if you're serious about AI. | In this",
+      "snippet": "Qwen 4 35B models: https://huggingface.co/davidondrej/Qwen4-35B-A3B-Cloudroom-GGUF\nOllama: https://ollama.com/search\nPi harness: https://github.com/earendil-works/pi\nSubscribe if you're serious about AI.\nIn this",
       "source_weight": 3
     },
     {
@@ -5796,8 +5769,7 @@
       "other_links": [
         "https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&utm_medium=organic&utm_content=felix-rieseberg-podcast&sl=yt_felix-rieseberg-podcast",
         "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
-        "https://get.glaido.com/nate",
-        "https://www.hostinger.com/vps/claude-code-hosting"
+        "https://get.glaido.com/nate"
       ],
       "category": "agents",
       "published_at": "2026-12-26T15:04:24Z",
@@ -5806,7 +5778,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "FREE AI OS Template: https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&utm_medium=organic&utm_content=felix-rieseberg-podcast&sl=yt_felix-rieseberg-podcast | How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-",
+      "snippet": "FREE AI OS Template: https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&utm_medium=organic&utm_content=felix-rieseberg-podcast&sl=yt_felix-rieseberg-podcast\nHow I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-plus/about?el=felix-rieseberg-podcast&hcategory=youtube-videos&utm_campaign=plus-group\nMy FREE resources: https://www.skool.com/ai-automation-society/about?el=felix-rieseberg-podcast&hcategory=youtube-videos&utm_campaign=free-group\nFelix's article: https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans",
       "source_weight": 3
     },
     {
@@ -5991,8 +5963,6 @@
       "url": "https://www.youtube.com/watch?v=FYKWd9dY79Y",
       "source": "YouTube — Vaibhav Sisinty",
       "other_links": [
-        "https://stayingahead.com/insane-opus-stories",
-        "https://links.stayingahead.com/YT[CODE",
         "https://claude.ai/artifact/RW5nLWHGP4gGQhYEBqKuwG",
         "https://saypill.com",
         "https://github.com/jgs/paquime-huracan-1722",
@@ -6005,7 +5975,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "📘 Free resource doc: all 25 original posts, 10 extra stories and 12 prompts to copy: https://stayingahead.com/insane-opus-stories | 💬 Join our free WhatsApp community: https://links.stayingahead.com/YT[CODE] | It may have found a nuclear blast hiding in a 58-year-old photo from s",
+      "snippet": "📘 Free resource doc: all 25 original posts, 10 extra stories and 12 prompts to copy: https://stayingahead.com/insane-opus-stories\n💬 Join our free WhatsApp community: https://links.stayingahead.com/YT[CODE]\nIt may have found a nuclear blast hiding in a 58-year-old photo from s",
       "source_weight": 3
     },
     {
@@ -6014,7 +5984,6 @@
       "url": "https://www.youtube.com/watch?v=Jis_xny300Y",
       "source": "YouTube — David Ondrej",
       "other_links": [
-        "https://cloudroom.dev/try/deepseek-1214-yt",
         "https://huggingface.co/davidondrej/DeepSeek-V4.1-Flash-1214-Cloudroom-GGUF"
       ],
       "category": "agents",
@@ -6024,8 +5993,24 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "⚡ Try DeepSeek 1214 in Cloudroom: https://cloudroom.dev/try/deepseek-1214-yt | HuggingFace: https://huggingface.co/davidondrej/DeepSeek-V4.1-Flash-1214-Cloudroom-GGUF | Subscribe if you're serious about AI. | DeepSeek V4.1 Flash 1214 is the most powerful DeepSeek model in world,",
+      "snippet": "⚡ Try DeepSeek 1214 in Cloudroom: https://cloudroom.dev/try/deepseek-1214-yt\nHuggingFace: https://huggingface.co/davidondrej/DeepSeek-V4.1-Flash-1214-Cloudroom-GGUF\nSubscribe if you're serious about AI.\nDeepSeek V4.1 Flash 1214 is the most powerful DeepSeek model in world,",
       "source_weight": 3
+    },
+    {
+      "id": "eb70670263d8fa789133d61ea6bb5b53c4e994586e288e63adb010dd7511e1aa",
+      "title": "Research Discussion: What Are the Hardest Unsolved Engineering Challenges in Production Systems?",
+      "url": "https://forum.langchain.com/t/research-discussion-what-are-the-hardest-unsolved-engineering-challenges-in-production-systems/5960",
+      "source": "LangChain Forum",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-24T09:23:34Z",
+      "score": -3,
+      "ai_score": 3.0,
+      "summary": "[AI summary] The post seeks insights on the toughest engineering challenges in production AI agent systems, focusing on reliability, execution architecture, and security, especially with LangChain and LangGraph. It requests real-world experiences on tool execution and runtime control.",
+      "why_it_matters": "Understanding these challenges is crucial for building robust, secure, and scalable AI agent deployments.",
+      "term": "Execution Architecture: System design for orchestrating tasks and resources.",
+      "snippet": "Hello everyone, I’m conducting independent technical research into the reliability, execution architecture, and security of production AI agent systems. I’m particularly interested in understanding the deeper engineering challenges that emerge when building and operating agents with LangChain and LangGraph.I’d appreciate insights from engineers who have worked on real-world implementations, especially around the following areas: 1. Tool Execution and Runtime Control - How do you guarantee that t",
+      "source_weight": 2
     },
     {
       "id": "65d644e6d21e491f01fd5147d700624c2b64d6b3f1115eee7e5c56cb49771ebe",
@@ -6098,8 +6083,7 @@
       "source": "YouTube — Nate Herk",
       "other_links": [
         "https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&utm_medium=organic&utm_content=boris-how-he-uses-claude&sl=yt_boris-how-he-uses-claude",
-        "https://get.glaido.com/nate",
-        "https://www.hostinger.com/vps/claude-code-hosting"
+        "https://get.glaido.com/nate"
       ],
       "category": "agents",
       "published_at": "2026-12-23T21:29:39Z",
@@ -6108,7 +6092,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "FREE AI OS Template: https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&utm_medium=organic&utm_content=boris-how-he-uses-claude&sl=yt_boris-how-he-uses-claude | How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-societ",
+      "snippet": "FREE AI OS Template: https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&utm_medium=organic&utm_content=boris-how-he-uses-claude&sl=yt_boris-how-he-uses-claude\nHow I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-plus/about?el=boris-how-he-uses-claude&hcategory=youtube-videos&utm_campaign=plus-group\nMy FREE resources: https://www.skool.com/ai-automation-society/about?el=boris-how-he-uses-claude&hcategory=youtube-videos&utm_campaign=free-group\nMy Tools💻\nFREE MONTH voice to text: https://get.glaido.com/nate\nCode NATEHERK for 10%",
       "source_weight": 3
     },
     {
@@ -6118,8 +6102,7 @@
       "source": "YouTube — Nate Herk",
       "other_links": [
         "https://app.aiautomationsociety.ai/optin/discovery-call-cheat-sheet/?utm_source=youtube&utm_medium=organic&utm_content=skill-loop&sl=yt_skill-loop",
-        "https://get.glaido.com/nate",
-        "https://www.hostinger.com/vps/claude-code-hosting"
+        "https://get.glaido.com/nate"
       ],
       "category": "agents",
       "published_at": "2026-12-23T20:58:18Z",
@@ -6128,7 +6111,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "FREE Skill Loop skill: https://www.skool.com/ai-automation-society/classroom/2f7c4aea?md=e2f9e894d2254400984e45b145ddfdad&el=skill-loop&hcategory=youtube-videos&utm_campaign=free-group | FREE Discovery Call Cheat Sheet: https://app.aiautomationsociety.ai/optin/discovery-call-chea",
+      "snippet": "FREE Skill Loop skill: https://www.skool.com/ai-automation-society/classroom/2f7c4aea?md=e2f9e894d2254400984e45b145ddfdad&el=skill-loop&hcategory=youtube-videos&utm_campaign=free-group\nFREE Discovery Call Cheat Sheet: https://app.aiautomationsociety.ai/optin/discovery-call-cheat-sheet/?utm_source=youtube&utm_medium=organic&utm_content=skill-loop&sl=yt_skill-loop\nMy Tools💻\nFREE MONTH voice to text: https://get.glaido.com/nate\nCode NATEHERK for 10% off VPS (annual plan): https://www.hostinger.com/vps/claude-code-hosting\nI ran my Skill Loop on six Claude Code skills, and the total went from 92 mi",
       "source_weight": 3
     },
     {
@@ -6412,7 +6395,6 @@
       "url": "https://www.youtube.com/watch?v=uBql_pSw8q8",
       "source": "YouTube — Wes Roth",
       "other_links": [
-        "https://hostinger.com/hermeswesroth",
         "https://arxiv.org/abs/2406.11717",
         "https://github.com/NousResearch/hermes-agent",
         "https://venice.ai",
@@ -6426,7 +6408,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Launch your own 24/7 private Hermes Agent on Hostinger in under 60 seconds: https://hostinger.com/hermeswesroth | Set it up in a few clicks and message your agent from your phone, 24/7. | This video is sponsored by Hostinger. | What happens when you remove an AI's ability to say",
+      "snippet": "Set it up in a few clicks and message your agent from your phone, 24/7.\nThis video is sponsored by Hostinger.\nWhat happens when you remove an AI's ability to say",
       "source_weight": 3
     },
     {
@@ -6442,7 +6424,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Come hang out while I explore the world of AI in real time. | We'll test new AI tools, react to the latest news, watch videos, explore weird experiments, build cool stuff, and go down whatever rabbit holes we stumble across. | No script. No predetermined destination. Just curiosi",
+      "snippet": "Come hang out while I explore the world of AI in real time.\nWe'll test new AI tools, react to the latest news, watch videos, explore weird experiments, build cool stuff, and go down whatever rabbit holes we stumble across.\nNo script. No predetermined destination. Just curiosi",
       "source_weight": 3
     },
     {
@@ -6540,7 +6522,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "For the first time, we tell the story of Y Combinator’s controversial AI-native reinvention from the inside. Jared Friedman (YC partner, @snowmaker) explains how AI coding changed YC itself and what that means for the next generation of founders. | In this episode | • Why YC’s co",
+      "snippet": "For the first time, we tell the story of Y Combinator’s controversial AI-native reinvention from the inside. Jared Friedman (YC partner, @snowmaker) explains how AI coding changed YC itself and what that means for the next generation of founders.\nIn this episode\n• Why YC’s co",
       "source_weight": 4
     },
     {
@@ -6678,8 +6660,6 @@
       "source": "YouTube — Matt Wolfe",
       "other_links": [
         "https://www.genspark.ai/?utm_source=yt&utm_campaign=mattwolfe05",
-        "https://futuretools.io/",
-        "https://futuretools.io/newsletter",
         "https://www.threads.net/@mr.eflow",
         "https://openai.com/index/introducing-gpt-6-3-astra/",
         "https://openai.com/index/meet-skydive/"
@@ -6691,7 +6671,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Here's the AI News you probably missed this week. Sign up and get free credits to try @GensparkProduct Media Studio here: https://www.genspark.ai/?utm_source=yt&utm_campaign=mattwolfe05 | Discover More: | 🛠️ Explore AI Tools & News: https://futuretools.io/ | Socials: | ❌ Twiter/X",
+      "snippet": "Discover More:\n🛠️ Explore AI Tools & News: https://futuretools.io/\nSocials:\n❌ Twiter/X",
       "source_weight": 3
     },
     {
@@ -6730,22 +6710,6 @@
       "source_weight": 4
     },
     {
-      "id": "d1f7e10709193ec4ef8512e1fc9d36fe476940cd053f76b579a46e98a9e4955a",
-      "title": "DeepSeek API 性能下降（DeepSeek API Degraded Performance）",
-      "url": "https://status.deepseek.com/incidents/7400602416652",
-      "source": "DeepSeek Status",
-      "other_links": [],
-      "category": "alerts",
-      "published_at": "2026-12-18T06:22:15Z",
-      "score": -3,
-      "ai_score": null,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Status: Resolved 本次问题已解决，服务已恢复。 The incident has been resolved and service has been restored. Affected components: DeepSeek V4.1 Flash API服务(API Service)",
-      "source_weight": 4
-    },
-    {
       "id": "4e1c6a315b1b4ae03dac6306d56da2b88679aec66a57c183e4cd8a091c0cf618",
       "title": "Mistral 5 🚀, Inkling Interaction 👀, Perplexity for Engineering 🧑‍💻",
       "url": "https://tldr.tech/ai/2026-12-18",
@@ -6776,7 +6740,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Join The AI Advantage Club | I thought I’d seen what GPT-6.3 Astra was capable of. Turns out, I was just scratching the surface. And some of this is genuinely scary. | Watch my first 10 GPT-6.3 Astra demos | Original creator demos on X | Roulette prediction – @barkmeta | Tracking",
+      "snippet": "I thought I’d seen what GPT-6.3 Astra was capable of. Turns out, I was just scratching the surface. And some of this is genuinely scary.\nWatch my first 10 GPT-6.3 Astra demos\nOriginal creator demos on X\nRoulette prediction – @barkmeta\nTracking a card shuffle – @barkmeta\nTyping without a keyboard – @localghost\nKeyboard sound analysis – @DoctorYev\nClarification: The creator confirmed this was an illustrative demonstration and that ChatGPT did not perform the actual audio analysis.\nPhone PIN guessing – @Intelligence_ai\nReconstructing shredded documents – @thijs\nDiagnosing a car problem from sound",
       "source_weight": 3
     },
     {
@@ -6989,7 +6953,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 DeepSeek V4.1 Flash 1214: https://api-docs.deepseek.com/news/news261214/ Sources: https://x.com/stevibe/status/2132463675219091664 https://x.com/Dav338876/status/2132498350578581585 https://x.co",
+      "snippet": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers\n📝 DeepSeek V4.1 Flash 1214:\nSources:\nAdam Bridges, B Shang, Carlos Galarza, Christian Ahlin, Eric Tyson, Juan Benet, Lukas Biewald, Michael Tedder, Owen Skarpness, Ryan Stankye, Shawn Becker, Steef, Taras Bobrovytsky, Tazaur Sagenclaw, Tybie Fitzhugh, Ueli Gallizzi",
       "source_weight": 3
     },
     {
@@ -7041,7 +7005,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers GPT 6.3 Astra System Card: https://deploymentsafety.openai.com/gpt-6-3-astra https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf Sources: https://x.com/Dimillian/status/21316768190",
+      "snippet": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers\nGPT 6.3 Astra System Card:\nSources:\nAdam Bridges, B Shang, Carlos Galarza, Christian Ahlin, Eric Tyson, Juan Benet, Lukas Biewald, Michael Tedder, Owen Skarpness, Ryan Stankye, Shawn Becker, Steef, Taras Bobrovytsky, Tazaur Sagenclaw, Tybie Fitzhugh, Ueli Gallizzi",
       "source_weight": 3
     },
     {
@@ -7061,7 +7025,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers My earlier interviews with the creators: Demis Hassabis: https://www.youtube.com/watch?v=huAwz_BR8WM John Jumper: https://www.youtube.com/watch?v=Vhcwjzeukts Pushmeet Kohli: https://www.youtube.co",
+      "snippet": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers\nMy earlier interviews with the creators:\nDemis Hassabis: https://www.youtube.com/watch?v=huAwz_BR8WM\nJohn Jumper: https://www.youtube.com/watch?v=Vhcwjzeukts\nPushmeet Kohli: https://www.youtube.com/watch?v=Wkaw03p3BrM\n📝 The AlphaFold Kinome paper is available here:\nAdam Bridges, B Shang, Carlos Galarza, Christian Ahlin, Eric Tyson, Juan Benet, Lukas Biewald, Michael Tedder, Owen Skarpness, Ryan Stankye, Shawn Becker, Steef, Taras Bobrovytsky, Tazaur Sagenclaw, Tybie Fitzhugh, Ueli Gallizzi",
       "source_weight": 3
     },
     {
@@ -7131,7 +7095,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Get started with Claude Code on the Max plan: | I built my second brain on Claude Code back in February, and it saves me 25 to 30 hours every single week (seriously). I've shared a lot of ideas for building one, but I've never shown you exactly how mine works until now. So this i",
+      "snippet": "Get started with Claude Code on the Max plan:\nI built my second brain on Claude Code back in February, and it saves me 25 to 30 hours every single week (seriously). I've shared a lot of ideas for building one, but I've never shown you exactly how mine works until now. So this is the full tour of the memory, connections, skills and routines behind it, plus a brand new piece built live that keeps running even when my computer is off!\nThis video is sponsored by Anthropic! #ad @claudeai @claude\n~~~~~~~~~~~~~~~~~~~~~~~~~~\n- The full AI Software Factory bootcamp is available in Dynamous:\n- Build you",
       "source_weight": 3
     },
     {
@@ -7282,7 +7246,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Frontier models are now being paused at the discretion of the NSA, while labs debate the best mechanisms for ensuring humans control the future. From Anthropic’s proposal and Dario’s new essay, to OpenAI’s bold move and TheInformation leaks. Plus, of course, the internal model re",
+      "snippet": "Frontier models are now being paused at the discretion of the NSA, while labs debate the best mechanisms for ensuring humans control the future. From Anthropic’s proposal and Dario’s new essay, to OpenAI’s bold move and TheInformation leaks. Plus, of course, the internal model results that say how unpredictable the near future might be...\nChapters:\n00:00 - Introduction\n03:54 - A cap on superintelligence?\n10:04 - can perplexity be gamed?\n12:19 - No wall\n16:42 - superintelligence moment vs permanent condition\n19:48 - Four Models of Threat\nAxios - The NSA's secret scramble to slow down AI: https:",
       "source_weight": 4
     },
     {
@@ -7654,8 +7618,7 @@
       "source": "YouTube — Nate Herk",
       "other_links": [
         "https://app.aiautomationsociety.ai/optin/first-client-SOP/?utm_source=youtube&utm_medium=organic&utm_content=opus-56-ski&sl=yt_opus-56-ski",
-        "https://get.glaido.com/nate",
-        "https://www.hostinger.com/vps/claude-code-hosting"
+        "https://get.glaido.com/nate"
       ],
       "category": "agents",
       "published_at": "2026-12-24T19:12:39Z",
@@ -7664,7 +7627,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "FREE First Client SOP: https://app.aiautomationsociety.ai/optin/first-client-SOP/?utm_source=youtube&utm_medium=organic&utm_content=opus-56-ski&sl=yt_opus-56-ski | How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-plus/about?",
+      "snippet": "FREE First Client SOP: https://app.aiautomationsociety.ai/optin/first-client-SOP/?utm_source=youtube&utm_medium=organic&utm_content=opus-56-ski&sl=yt_opus-56-ski\nHow I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-plus/about?el=opus-56-ski&hcategory=youtube-videos&utm_campaign=plus-group\nMy FREE resources: https://www.skool.com/ai-automation-society/about?el=opus-56-ski&hcategory=youtube-videos&utm_campaign=free-group\nMy Tools💻\nFREE MONTH voice to text: https://get.glaido.com/nate\nCode NATEHERK for 10% off VPS (annual plan): https://www.host",
       "source_weight": 3
     },
     {
@@ -8017,7 +7980,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 The paper iis available here: https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf 🙏 We would like",
+      "snippet": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers\n📝 The paper iis available here:\nAdam Bridges, B Shang, Carlos Galarza, Christian Ahlin, Eric Tyson, Juan Benet, Lukas Biewald, Michael Tedder, Owen Skarpness, Ryan Stankye, Shawn Becker, Steef, Taras Bobrovytsky, Tazaur Sagenclaw, Tybie Fitzhugh, Ueli Gallizzi",
       "source_weight": 3
     },
     {
@@ -8079,7 +8042,6 @@
         "https://higgsfield.ai/ab/hhpjmt",
         "https://app.aiautomationsociety.ai/optin/first-client-SOP/?utm_source=youtube&utm_medium=organic&utm_content=opus-5-6-tested&sl=yt_opus-5-6-tested",
         "https://get.glaido.com/nate",
-        "https://www.hostinger.com/vps/claude-code-hosting",
         "https://higgsfield.ai/"
       ],
       "category": "agents",
@@ -8089,7 +8051,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Sign up for Higgsfied and get 7 FREE days of Muse 2: https://higgsfield.ai/ab/hhpjmt | FREE First Client SOP: https://app.aiautomationsociety.ai/optin/first-client-SOP/?utm_source=youtube&utm_medium=organic&utm_content=opus-5-6-tested&sl=yt_opus-5-6-tested | How I built an AI age",
+      "snippet": "Sign up for Higgsfied and get 7 FREE days of Muse 2: https://higgsfield.ai/ab/hhpjmt\nFREE First Client SOP: https://app.aiautomationsociety.ai/optin/first-client-SOP/?utm_source=youtube&utm_medium=organic&utm_content=opus-5-6-tested&sl=yt_opus-5-6-tested\nHow I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-plus/about?el=opus-5-6-tested&hcategory=youtube-videos&utm_campaign=plus-group\nMy FREE resources: https://www.skool.com/ai-automation-society/about?el=opus-5-6-tested&hcategory=youtube-videos&utm_campaign=free-group\nMy Tools💻\nFREE MONTH voi",
       "source_weight": 3
     },
     {
@@ -8108,7 +8070,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Join The AI Advantage Club | Grok Bot keeps working even when I close my laptop. | Here’s how to set it up and start handing off everyday tasks. | Download Grok Bot | Chapters: | 00:00 What Grok Bot Can Do | 00:21 How Grok Bot Works | 01:04 Download and Setup | 01:39 Meet Your Fi",
+      "snippet": "Grok Bot keeps working even when I close my laptop.\nHere’s how to set it up and start handing off everyday tasks.\nDownload Grok Bot\nChapters:\n00:00 What Grok Bot Can Do\n00:21 How Grok Bot Works\n01:04 Download and Setup\n01:39 Meet Your First AI Assistant\n02:17 Connecting Your Apps\n03:00 Automating Your Inbox\n03:44 Setting Up Daily Routines\n04:12 Preparing for Meetings\n04:44 Building Your Own AI Team\n05:39 Creating Bots With Templates\n06:53 Usage Limits and Mobile Access\nLet's Connect:",
       "source_weight": 3
     },
     {
@@ -8307,7 +8269,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Try Grok Bot: https://x.ai/bot?utm_source=youtube&utm_medium=video&utm_campaign=grok-bot&utm_content=wes-roth | Build a three-Bot finance desk in Grok Bot: With Grok Bot, you can build your own team of AI assistants, teach them new skills, and have them work together to automate",
+      "snippet": "Try Grok Bot: https://x.ai/bot?utm_source=youtube&utm_medium=video&utm_campaign=grok-bot&utm_content=wes-roth\nBuild a three-Bot finance desk in Grok Bot: With Grok Bot, you can build your own team of AI assistants, teach them new skills, and have them work together to automate",
       "source_weight": 3
     },
     {
@@ -8387,7 +8349,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Come hang out while I explore the world of AI in real time. | We'll test new AI tools, react to the latest news, watch videos, explore weird experiments, build cool stuff, and go down whatever rabbit holes we stumble across. | No script. No predetermined destination. Just curiosi",
+      "snippet": "Come hang out while I explore the world of AI in real time.\nWe'll test new AI tools, react to the latest news, watch videos, explore weird experiments, build cool stuff, and go down whatever rabbit holes we stumble across.\nNo script. No predetermined destination. Just curiosi",
       "source_weight": 3
     },
     {
@@ -8701,7 +8663,7 @@
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 The paper is available here: https://zhoujingyu.com/nedo/ Try it out: https://zhoujingyu.com/nedo/?fullscreen WebGPU: https://x.com/scottstts/status/2130085353239261390 https://github.com/scotts",
+      "snippet": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers\n📝 The paper is available here:\nTry it out: https://zhoujingyu.com/nedo/?fullscreen\nWebGPU: https://x.com/scottstts/status/2130085353239261390\nBlender Addon:\nSources:\nAdam Bridges, B Shang, Carlos Galarza, Christian Ahlin, Eric Tyson, Juan Benet, Lukas Biewald, Michael Tedder, Owen Skarpness, Ryan Stankye, Shawn Becker, Steef, Taras Bobrovytsky, Tazaur Sagenclaw, Tybie Fitzhugh, Ueli Gallizzi",
       "source_weight": 3
     },
     {
