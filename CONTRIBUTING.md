@@ -4,7 +4,7 @@ Thanks for helping keep this aggregator lean, honest, and free.
 
 ## Rules
 1. **No paid APIs or mandatory servers.** Everything must run on GitHub Actions + GitHub Pages free tiers.
-2. **Verify every feed URL first.** Before adding a source to `pipeline/sources.yaml`, run `python -m pipeline.check_sources` (or `curl -I`) and confirm HTTP `200`, fresh timestamps, and low overlap.
+2. **Verify every feed URL first.** Before adding a source to `pipeline/sources.yaml`, probe the URL (e.g., `curl -I`) and confirm HTTP `200`, fresh timestamps, and low overlap.
 3. **Never add heavy core dependencies.** Core `requirements.txt` stays minimal (`feedparser`, `requests`, `pyyaml`). Optional scrapers belong under `[project.optional-dependencies]` in `pyproject.toml`.
 4. **Never commit secrets or cookies.** API keys belong strictly in `.env` (gitignored) or GitHub Actions Secrets.
 5. **Feed schema rule.** Any new field emitted by `pipeline/export.py` must be added to `app/lib/schema.ts` as `.optional()` first so existing APK installs never break.
@@ -23,12 +23,13 @@ For app changes:
 ```bash
 cd app
 npm install
+npm test
 npx tsc --noEmit
 npx expo-doctor
 ```
 
 ## Pull Request Checklist
 - Unit tests added for new parsing, filtering, or ranking behavior.
-- `pytest` passes with zero failures.
+- `pytest` and `cd app && npm test` pass with zero failures.
 - `npx tsc --noEmit` exits `0` (if touching `app/`).
 - No secrets, `.env`, or unrelated template files staged.

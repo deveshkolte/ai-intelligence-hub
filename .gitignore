@@ -8,14 +8,16 @@ __pycache__/
 .coverage
 node_modules/
 .expo/
+.vscode/
 dist/
 build/
+site/
+*.tsbuildinfo
 *.apk
 *.aab
 *.jks
 *.keystore
 *.egg-info/
-horizon-eval/
 data/
 .DS_Store
 
