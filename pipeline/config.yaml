@@ -22,6 +22,7 @@ budget:
   top_score_limit: 30
   score_batch_size: 5
   top_enrich_limit: 10
+  youtube_enrich_limit: 3
   per_source_cap: 3
   release_source_cap: 1
   concurrency: 1

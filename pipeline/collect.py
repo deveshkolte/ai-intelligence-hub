@@ -173,23 +173,35 @@ def is_minor_status_incident(title: str, snippet: str = "") -> bool:
     return any(phrase in hay for phrase in _MINOR_STATUS_PHRASES)
 
 
-_YT_URL_RE = re.compile(r"https?://[^\s<>\"')\]]+", re.IGNORECASE)
+_YT_URL_RE = re.compile(r"https?://[^\s<>\"')\]\[]+", re.IGNORECASE)
 _YT_PROMO_LINE_RE = re.compile(
-    r"(?:patreon|sponsorship|brand inquiries|business inquiries|follow me|subscribe to|free pdf|"
-    r"join my|my links|connect with me|instagram:|linkedin:|twitter:|tiktok:|newsletter:|"
-    r"affiliate|discount code|use code|merch|buy me a coffee|^[_=\-━─]{4,})",
+    r"(?:patreon|sponsorship|brand inquiries|business inquiries|follow me|subscribe to|"
+    r"free pdf|free playbook|free guide|free credits|try leading|launch your own|"
+    r"download\s+.+\s+for free|try cloudroom|join the\s+|ai advantage club|"
+    r"join my|my links|my skills|connect with me|instagram:|linkedin:|twitter:|tiktok:|"
+    r"newsletter:|affiliate|discount code|use code|coupon|merch|buy me a coffee|"
+    r"waitlist|^[_=\-━─]{4,})",
     re.IGNORECASE,
 )
 _YT_PROMO_HOST_RE = re.compile(
     r"(?:patreon\.com|instagram\.com|tiktok\.com|linkedin\.com|twitter\.com|x\.com|"
     r"facebook\.com|discord\.gg|discord\.com|beehiiv\.com|stan\.store|bit\.ly|linktr\.ee|"
-    r"skool\.com|ko-fi\.com|buymeacoffee\.com|youtube\.com|youtu\.be|t\.me)",
+    r"skool\.com|ko-fi\.com|buymeacoffee\.com|youtube\.com|youtu\.be|t\.me|"
+    r"stayingahead\.com|futuretools\.io|cloudroom\.dev/try|hostinger\.com|crusoecloud\.com|"
+    r"amzn\.to|amazon\.com)",
     re.IGNORECASE,
 )
 
 
+def is_yt_promo_url(url: str) -> bool:
+    """Return True for sponsor/funnel/social/malformed URLs inside YouTube descriptions."""
+    if not url or "[" in url or "]" in url:
+        return True
+    return bool(_YT_PROMO_HOST_RE.search(url))
+
+
 def extract_youtube_knowledge(raw_desc: str) -> tuple[str, list[str]]:
-    """Extract clean summary/chapters + non-promo primary source URLs from YouTube descriptions."""
+    """Extract newline-preserved summary/chapters + non-promo primary source URLs."""
     if not raw_desc:
         return "", []
     text = raw_desc.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
@@ -198,7 +210,7 @@ def extract_youtube_knowledge(raw_desc: str) -> tuple[str, list[str]]:
         cleaned_url = match.rstrip(".,;:!?")
         if not is_safe_http_url(cleaned_url):
             continue
-        if _YT_PROMO_HOST_RE.search(cleaned_url):
+        if is_yt_promo_url(cleaned_url):
             continue
         if cleaned_url not in links:
             links.append(cleaned_url)
@@ -215,8 +227,20 @@ def extract_youtube_knowledge(raw_desc: str) -> tuple[str, list[str]]:
         if re.fullmatch(r"https?://\S+", s):
             continue
         kept_lines.append(s)
-    snippet = " | ".join(kept_lines)[:600]
+    snippet = "\n".join(kept_lines)[:600]
     return snippet, links
+
+
+def _extract_yt_raw_summary(entry: Any) -> str:
+    summary = entry.get("summary") or entry.get("description") or ""
+    if summary:
+        return str(summary)
+    media_group = entry.get("media_group") or []
+    if isinstance(media_group, list):
+        for mg in media_group:
+            if isinstance(mg, dict) and mg.get("description"):
+                return str(mg["description"])
+    return ""
 
 
 def _collect_rss(
@@ -247,12 +271,11 @@ def _collect_rss(
             continue
         if skip_shorts and "/shorts/" in link.lower():
             continue
-        raw_summary = entry.get("summary") or entry.get("description") or ""
         other_links: list[str] = []
         if is_youtube:
-            snippet, other_links = extract_youtube_knowledge(raw_summary)
+            snippet, other_links = extract_youtube_knowledge(_extract_yt_raw_summary(entry))
         else:
-            snippet = strip_html(raw_summary)[:500]
+            snippet = strip_html(entry.get("summary") or entry.get("description") or "")[:500]
         title = strip_html(entry.get("title", ""))
         # Bluesky native RSS omits <title>; derive a clean headline from summary text.
         if not title and snippet:

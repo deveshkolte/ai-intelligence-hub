@@ -10,7 +10,14 @@ from typing import Any
 
 import yaml
 
-from .collect import collect_all, is_minor_status_incident, is_mostly_english, is_prerelease_tag
+from .collect import (
+    collect_all,
+    extract_youtube_knowledge,
+    is_minor_status_incident,
+    is_mostly_english,
+    is_prerelease_tag,
+    is_yt_promo_url,
+)
 from .export import export_feed, write_json_atomic
 from .process import dedupe_and_score, merge_with_cache, normalize_release_title, select_diverse_candidates, sort_items_ranked
 from .summarize import PROMPT_VERSION, sanitize_term, score_and_enrich
@@ -129,6 +136,17 @@ def _prune_stale_forum_noise(items: list[dict[str, Any]], sources: list[dict[str
             continue
         # Sanitize legacy malformed/non-AI terms so Daily Concept quiz stays clean.
         it["term"] = sanitize_term(it.get("term"))
+        # Retro-cap cached YouTube clickbait scores at 7.0 and strip legacy promo links/text.
+        if src_name.lower().startswith("youtube"):
+            if it.get("ai_score") is not None and float(it["ai_score"]) > 7.0:
+                it["ai_score"] = 7.0
+            if isinstance(it.get("other_links"), list):
+                it["other_links"] = [u for u in it["other_links"] if not is_yt_promo_url(str(u))]
+            raw_sn = str(it.get("snippet") or "")
+            if raw_sn:
+                cleaned_sn, _ = extract_youtube_knowledge(raw_sn.replace(" | ", "\n"))
+                it["snippet"] = cleaned_sn or raw_sn
+                it["_snippet"] = it["snippet"]
         # Prefix legacy bare build tags like "b13734" in cached items.
         if it.get("title") and src_name:
             it["title"] = normalize_release_title(str(it["title"]), src_name)

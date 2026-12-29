@@ -175,7 +175,7 @@ def dedupe_and_score(
                 "summary": None,
                 "why_it_matters": None,
                 "term": None,
-                "snippet": raw.snippet.strip()[:280] or None,
+                "snippet": raw.snippet.strip()[:600] or None,
                 "_weight": raw.weight,
                 "_snippet": raw.snippet,
             }
@@ -189,7 +189,7 @@ def dedupe_and_score(
             if raw.snippet and raw.snippet not in existing["_snippet"]:
                 combined = f"{existing['_snippet']} {raw.snippet}".strip()
                 existing["_snippet"] = combined[:600]
-                existing["snippet"] = existing["_snippet"][:280] or None
+                existing["snippet"] = existing["_snippet"][:600] or None
             if _parse_dt(raw.published_at) < _parse_dt(existing["published_at"]):
                 existing["published_at"] = raw.published_at
 
@@ -278,6 +278,16 @@ def merge_with_cache(
                 existing["title"] = item["title"]
                 existing["snippet"] = item["snippet"]
                 existing["_snippet"] = item.get("_snippet", item["snippet"])
+            # Upgrade previously 280-char-truncated YouTube snippets when fuller chapters arrive.
+            elif (
+                str(existing.get("source", "")).lower().startswith("youtube")
+                and len(str(item.get("snippet") or "")) > len(str(existing.get("snippet") or "")) + 20
+            ):
+                existing["snippet"] = item["snippet"]
+                existing["_snippet"] = item.get("_snippet", item["snippet"])
+                existing["other_links"] = [
+                    u for u in item.get("other_links", [])
+                ] or existing.get("other_links", [])
         else:
             retained[item_id] = item
             new_for_llm.append(item)

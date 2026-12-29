@@ -410,7 +410,23 @@ def score_and_enrich(
     )
 
     enriched_count = 0
-    for item in scored_items[:top_enrich_limit]:
+    enriched_ids: set[str] = set()
+    to_enrich: list[dict[str, Any]] = list(scored_items[:top_enrich_limit])
+    yt_enrich_limit = int(budget_cfg.get("youtube_enrich_limit", 0))
+    if yt_enrich_limit > 0:
+        yt_candidates = [
+            it
+            for it in scored_items
+            if str(it.get("source", "")).lower().startswith("youtube")
+            and it["id"] not in {x["id"] for x in to_enrich}
+        ]
+        yt_candidates.sort(key=lambda x: str(x.get("published_at", "")), reverse=True)
+        to_enrich.extend(yt_candidates[:yt_enrich_limit])
+
+    for item in to_enrich:
+        if item["id"] in enriched_ids:
+            continue
+        enriched_ids.add(item["id"])
         user_content, basis = _format_user_input(item)
         raw = _call_with_fallback(
             system_prompt=_SYSTEM_ENRICH,
