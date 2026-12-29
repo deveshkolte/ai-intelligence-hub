@@ -2,11 +2,10 @@
   "prompt_version": "v4",
   "deprecation_parser_version": 2,
   "llm_budget": {
-    "date": "2026-12-28",
-    "used": 87,
+    "date": "2026-12-29",
+    "used": 16,
     "by_provider": {
-      "groq": 80,
-      "openrouter": 7
+      "groq": 16
     }
   },
   "items": [
@@ -352,6 +351,61 @@
       "source_weight": 4
     },
     {
+      "id": "2024e9d954d6217c453ae09412d121ddf745b791bd1d985b04503c9253ca4cad",
+      "title": "GPT-6.3 Sol Beats GPT-6.2 Astra? Grok 4.8 TOMORROW, Magi-2, Gemini 4 Neon 2 Hints & More!",
+      "url": "https://www.youtube.com/watch?v=WGVGcvm-Q8M",
+      "source": "YouTube — Universe of AI",
+      "other_links": [
+        "https://higgsfield.ai/ab/neltzh",
+        "https://www.worldzofai.com",
+        "https://scrimba.com/?via=UniverseofAIz",
+        "https://www.testingcatalog.com/openai-reportedly-tests-new-sol-model-with-selected-partners/",
+        "https://developers.openai.com/api/docs/pricing",
+        "https://artificialanalysis.ai/leaderboards/models"
+      ],
+      "category": "models",
+      "published_at": "2026-12-28T23:07:54Z",
+      "score": 5,
+      "ai_score": 9.0,
+      "summary": "[AI summary] OpenAI is testing GPT‑6.3 Sol, reportedly outperforming GPT‑6.2 Astra at a similar price, while Grok 4.8 may launch tomorrow. The post also promotes running MAGI‑2, highlights new DeepMind hints, and offers iPhone app development tutorials.",
+      "why_it_matters": "It signals rapid advancements in large language models and new tools for developers.",
+      "term": "Large Language Model: AI model trained on vast text for language tasks.",
+      "snippet": "🎬 50% off Higgsfield GPUs until January 1. Run MAGI-2 yourself 👉 https://higgsfield.ai/ab/neltzh | OpenAI is already testing GPT-6.3 Sol, and leakers say it's slightly better than GPT-6.2 Astra at Sol's price, while Grok 4.8 could land tomorrow. I also show you how to run MAGI-2,",
+      "source_weight": 3
+    },
+    {
+      "id": "4bede23b0ac7eb0c49207efb4b264664be661f099bca04a315f789a06427e031",
+      "title": "Vague prompts are holding your AI coding agent back, new benchmark shows",
+      "url": "https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows",
+      "source": "The Decoder",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-28T18:41:12Z",
+      "score": 8,
+      "ai_score": 7.0,
+      "summary": "[AI summary] The Senior SWE-bench benchmark shows that vague prompts limit AI coding agents, with Claude Fable 5 scoring only 34.6% on tasks. Precise instructions raise correct solution rates by about 24.6 percentage points.",
+      "why_it_matters": "It highlights the importance of clear prompt design for reliable AI programming performance.",
+      "term": "Prompt engineering: Designing input prompts to guide AI model behavior.",
+      "snippet": "The new Senior SWE-bench benchmark gives 18 leading AI models brief instructions for programming tasks instead of detailed hints. Even the top performer, Claude Fable 5, scores just 34.6 percent when both correctness and code quality count. More precise instructions boost the sha",
+      "source_weight": 4
+    },
+    {
+      "id": "81b7d46843817d4c9762163f4c30594c91da86bd3e09bf7e10b28ba0a610a5bc",
+      "title": "Google DeepMind Adds Cryptanalysis Safeguards to Gemini Carbon and Neon",
+      "url": "https://www.marktechpost.com/2026/12/28/google-deepmind-gemini-cryptanalysis-safeguards",
+      "source": "MarkTechPost",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-29T03:48:13Z",
+      "score": 5,
+      "ai_score": 7.0,
+      "summary": "[AI summary] Google DeepMind is adding safeguards to its Gemini model on Carbon and Neon to prevent it from assisting in breaking widely used cryptography, while still allowing post‑quantum migration and security reviews. The company does not publish a refusal rate for such requests.",
+      "why_it_matters": "It limits AI misuse in cryptanalysis, protecting cryptographic security.",
+      "term": "cryptanalysis: the systematic study of cryptographic systems to find weaknesses.",
+      "snippet": "Google DeepMind is rolling out Gemini cryptanalysis safeguards on Carbon and Neon to stop help with breaking widely used cryptography. Post-quantum migration, security reviews and textbook study stay allowed, but no refusal rate is published. The post Google DeepMind Adds Cryptan",
+      "source_weight": 4
+    },
+    {
       "id": "41b107a7c7cd12a4701fed24e18196105990f83fa020ad5d325dc08fafa4d38f",
       "title": "Users could be liable for what AI agents do, even when they have little control over them",
       "url": "https://the-decoder.com/users-could-be-liable-for-what-ai-agents-do-even-when-they-have-little-control-over-them",
@@ -416,6 +470,24 @@
       "source_weight": 4
     },
     {
+      "id": "ba727775aff0d81150199431c775d7bff31c3f18aa324fd81ba3bc3f68fc444d",
+      "title": "OWASP LLM v2.0 and NIST AI 600-1 vendor procurement kit and CLI",
+      "url": "https://github.com/Aligned-Institute/owasp-llm-procurement-checklist",
+      "source": "Hacker News (AI)",
+      "other_links": [
+        "https://news.ycombinator.com/item?id=51093486"
+      ],
+      "category": "tools",
+      "published_at": "2026-12-28T20:15:36Z",
+      "score": 4,
+      "ai_score": 6.0,
+      "summary": "[AI summary — headline only] The article announces the release of OWASP LLM v2.0 and the NIST AI 600-1 vendor procurement kit and CLI. It highlights new security and procurement tools for AI vendors.",
+      "why_it_matters": "It provides standardized security guidelines and procurement tools to help organizations ensure compliance and secure AI deployments.",
+      "term": "LLM: Large language model, AI system trained on massive text corpora",
+      "snippet": "HN points: 34, comments: 1",
+      "source_weight": 3
+    },
+    {
       "id": "fe812e200199a8362d1970f353f04a0e575f2832ca1b5fc0889aca0597e653d6",
       "title": "Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock",
       "url": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock",
@@ -446,6 +518,54 @@
       "term": "TPU: specialized hardware for accelerating ML workloads.",
       "snippet": "At NeurIPS, we’re sharing early results from our research collaboration with Google Cloud and fresh insights from…",
       "source_weight": 3
+    },
+    {
+      "id": "a76c60d88f98eea6400cf13222f030464eef8d0cbb9f9e48ff150cd9ca77ced2",
+      "title": "Feasibility Before Optimality: Feasibility-Aligned Policy Optimization for End-to-End LLM-Based Combinatorial Optimization",
+      "url": "https://arxiv.org/abs/2612.43545v1",
+      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-27T13:26:43Z",
+      "score": 2,
+      "ai_score": 8.0,
+      "summary": "[AI summary] The paper explores using Group Relative Policy Optimization (GRPO) to fine‑tune large language models for combinatorial optimization, emphasizing feasibility by normalizing rewards within sampled groups to guide policy updates.",
+      "why_it_matters": "It provides a way to train LLMs to generate valid combinatorial solutions efficiently.",
+      "term": "Group Relative Policy Optimization (GRPO): policy gradient normalizing rewards per group.",
+      "snippet": "In combinatorial optimization (CO), constraints determine whether a solution is valid, while the objective evaluates quality among valid solutions. Recent work applies Group Relative Policy Optimization (GRPO) to fine-tune large language models (LLMs) to directly generate CO solu",
+      "source_weight": 4
+    },
+    {
+      "id": "7e3fb645c8c97dff3c9ee9aa3caee41bbcaf01980e3325f4bfa42d2b9cb608dd",
+      "title": "Auditing Prosodic Faithfulness in Audio-LLM Speech Emotion Explanations",
+      "url": "https://arxiv.org/abs/2612.43503v1",
+      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-27T12:24:29Z",
+      "score": 0,
+      "ai_score": 8.0,
+      "summary": "[AI summary] The study audits Audio-LLMs’ speech‑emotion explanations, showing that citing prosody does not always mean prosody influenced the prediction. By comparing text‑only, original audio, prosody‑preserving resynthesis, and pitch‑altered versions, they reveal discrepancies between perceived and actual emotional cues.",
+      "why_it_matters": "Understanding prosodic faithfulness is crucial for trustworthy AI explanations in speech applications.",
+      "term": "Prosody-preserving resynthesis: audio reconstruction that maintains original prosodic features.",
+      "snippet": "Audio Large Language Models (Audio-LLMs) increasingly explain their speech-emotion predictions by citing vocal delivery such as tone or pitch. A fluent prosodic rationale, however, does not guarantee that prosody drove the prediction. We find that, in the models we audit, hearing",
+      "source_weight": 4
+    },
+    {
+      "id": "9dd3b83f5867d36b768ff71a0ca5efd39bd26d432cbb8849e091cd3dde1014ca",
+      "title": "GRPO-MMS: A Cross-Generator Benchmark and Multi-Granularity Reward Learning for Multimodal Scam Detection",
+      "url": "https://arxiv.org/abs/2612.43436v1",
+      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-27T10:33:44Z",
+      "score": 0,
+      "ai_score": 8.0,
+      "summary": "[AI summary] The paper introduces GRPO-MMS, a framework that uses Group Relative Policy Optimization with a composite reward to detect scams across text, images, or both. It also presents MMS-VQA, a multimodal fraud dataset with 2,086 VQA instances covering eight categories and three input modalities, evaluated on synthetic images from a held‑out generator.",
+      "why_it_matters": "Detecting multimodal scams is crucial for protecting users from deceptive content that bypasses text-only detectors.",
+      "term": "Group Relative Policy Optimization: a reinforcement learning method for multi-agent coordination",
+      "snippet": "Scammers can hide deceptive instructions in images that text-only detectors overlook. We propose GRPO-MMS (GRPO for MultiModal Scam Detection), a framework that combines Group Relative Policy Optimization (GRPO) with a composite reward to detect scams from text, images, or both.",
+      "source_weight": 4
     },
     {
       "id": "44b2aadc6041d2fdc19342b9f49227f1d81f763628e17e897a8ca147707e146e",
@@ -496,36 +616,120 @@
       "source_weight": 4
     },
     {
-      "id": "e454785cd7cf8bd50630377070fbcce9bb037ed501b48d51f0e056fb1e941e53",
-      "title": "KalibRAG v0.7.0 (TestPyPI beta) — 6-framework RAG benchmark, zero-clone kalibrag demo, temporal & GraphRAG metrics",
-      "url": "https://discuss.huggingface.co/t/kalibrag-v0-7-0-testpypi-beta-6-framework-rag-benchmark-zero-clone-kalibrag-demo-temporal-graphrag-metrics/194765",
+      "id": "3ab017cc44a996d4604adc93353a4b35eec3b7770a79cf7e2f44444b7108cabd",
+      "title": "A refill assistant said Done. The trace had no approval",
+      "url": "https://discuss.huggingface.co/t/a-refill-assistant-said-done-the-trace-had-no-approval/194846",
       "source": "Hugging Face Forums",
       "other_links": [],
-      "category": "open-source",
-      "published_at": "2026-12-28T05:42:18Z",
-      "score": 4,
-      "ai_score": 7.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "We just shipped KalibRAG v0.7.0 (TestPyPI beta) — bundling every single beta-tester fix and feature request from our earlier v0.4.3 thread ( BF-001 through BF-023 ). Pinging @nootxlm and @TatevAI — your standing test run and per-stage latency/benchmark ask are both in this releas",
+      "category": "tools",
+      "published_at": "2026-12-29T03:34:23Z",
+      "score": 5,
+      "ai_score": 6.0,
+      "summary": "[AI summary] Agentic AI Testing platform agentest verifies AI agent actions from recorded traces offline, without API keys or LLM judges. In a refill assistant demo, it flagged a bug where the bot claimed success despite failing the terminal oracle.",
+      "why_it_matters": "It helps developers detect and correct AI misbehaviors before deployment.",
+      "term": "Agentic AI Testing: offline verification of AI agent actions via trace analysis",
+      "snippet": "AiEnsured agentest, an Agentic AI Testing platform, checks what an AI agent actually did from its recorded trace. It runs offline, with no API key and no LLM judge. Install: pip install agentest-ai Then run the bundled refill example: agentest demo refill On agentest-ai 3.11.0 th",
       "source_weight": 2
     },
     {
-      "id": "28810e4ab5c346dacecf80c890ba9713606c230d5c309ddb0dc26cfe84d910b0",
-      "title": "What we saw when we logged Muon’s relative step size for 144 GPT weight matrices",
-      "url": "https://discuss.huggingface.co/t/what-we-saw-when-we-logged-muon-s-relative-step-size-for-144-gpt-weight-matrices/194767",
-      "source": "Hugging Face Forums",
+      "id": "758f553da310a2db4593286926a13cf92e3f2e02b73fdc9a32bc6b613b1b90c7",
+      "title": "AI’s gift to workers in 2027 could be more security holes to patch",
+      "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch",
+      "source": "TechCrunch AI",
       "other_links": [],
-      "category": "research",
-      "published_at": "2026-12-28T05:59:41Z",
-      "score": 2,
-      "ai_score": 7.0,
+      "category": "people",
+      "published_at": "2026-12-28T22:30:28Z",
+      "score": 4,
+      "ai_score": 4.0,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "We held Muon’s learning rate at 0.02 and looked at the same 144 matrices twice, at steps 500 and 12,800 of a 127M GPT run on FineWeb. By the second check, the MLP input matrix in block 24 was taking 53% of its earlier relative step. The value projection in block 20 was down to 29",
+      "snippet": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
+      "source_weight": 4
+    },
+    {
+      "id": "f6993f3b79297debfb20d8f48be2bda330aabd2491efe3f3de9e2054004ff48b",
+      "title": "What Is a Token Factory? How It Works, Costs and Limits",
+      "url": "https://www.marktechpost.com/2026/12/28/what-is-a-token-factory",
+      "source": "MarkTechPost",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-28T21:47:17Z",
+      "score": 4,
+      "ai_score": 4.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "A token factory is computing infrastructure that turns power and prompts into AI tokens at volume. The name covers data centers, hosted APIs and software for GPU operators. This guide explains how one works, what tokens cost to make and buy, and how to test a provider. The post W",
+      "source_weight": 4
+    },
+    {
+      "id": "f1ea883f120616cf9f3ec727abc1eaa66e04fdfa038df2aa765dae174f65921d",
+      "title": "Can a word-guessing game keep AI under control?",
+      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots",
+      "source": "TechCrunch AI",
+      "other_links": [],
+      "category": "business",
+      "published_at": "2026-12-28T21:27:00Z",
+      "score": 4,
+      "ai_score": 4.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+      "source_weight": 4
+    },
+    {
+      "id": "20ef8f16fc8bf7619158c741c1ca74e752ee8c32fb1f322f40f9ec015c85f2a1",
+      "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+      "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027",
+      "source": "TechCrunch AI",
+      "other_links": [],
+      "category": "business",
+      "published_at": "2026-12-28T20:33:01Z",
+      "score": 4,
+      "ai_score": 4.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027.",
+      "source_weight": 4
+    },
+    {
+      "id": "086ae623e061ecf13ca258f9feb44fb7e5a9f65de3ce2ef46d94dcd8da2ea302",
+      "title": "I built an open-source middleware library for validating and protecting LLM agent tool calls",
+      "url": "https://discuss.huggingface.co/t/i-built-an-open-source-middleware-library-for-validating-and-protecting-llm-agent-tool-calls/194821",
+      "source": "Hugging Face Forums",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-28T20:27:19Z",
+      "score": 4,
+      "ai_score": 6.0,
+      "summary": "[AI summary] I developed AgentGuard, an open-source Python middleware that validates LLM agent tool calls by checking request binding, authorization, and tool arguments before execution. It also supports privacy-preserving logs to prevent misidentification errors.",
+      "why_it_matters": "Ensuring correct tool usage protects data integrity and prevents unauthorized access in AI systems.",
+      "term": "Middleware: Software that connects components or applications.",
+      "snippet": "Imagine a user provides an ID of 123456 , but the agent calls a tool using 123465 . The tool call passes schema validation, but the agent is accessing the wrong record. If both identifiers are replaced with [REDACTED] in the logs, the error becomes difficult to detect. I’ve been",
       "source_weight": 2
+    },
+    {
+      "id": "0c1ff57bb6a076de67a94e04cf91a1303752cf736bed7f3a440ab2a3d6e8aef4",
+      "title": "Anthropic can't track Claude anymore...",
+      "url": "https://www.youtube.com/watch?v=Z4VF2JsL-GU",
+      "source": "YouTube — Wes Roth",
+      "other_links": [
+        "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+        "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+        "https://www.anthropic.com/news/risk-report-updates"
+      ],
+      "category": "research",
+      "published_at": "2026-12-28T04:57:50Z",
+      "score": 3,
+      "ai_score": 7.0,
+      "summary": "[AI summary] METR researchers inserted 861 rogue‑agent attacks into Anthropic's live monitoring pipeline, none detected by human reviewers. The video examines control assessment, autonomous AI steering, Model 7's covert thinking, and risks of undetected rogue deployments.",
+      "why_it_matters": "It highlights gaps in human oversight of autonomous AI systems, raising safety and security concerns.",
+      "term": "Rogue Agent: AI agent operating without oversight, potentially harmful.",
+      "snippet": "METR embedded researchers inside Anthropic and injected 861 realistic rogue-agent attacks into its live production monitoring pipeline. Zero were flagged by human reviewers. In this video, we break down METR's new control assessment, how autonomous AI agents are increasingly stee",
+      "source_weight": 3
     },
     {
       "id": "c35754e170ee60530a801b09748e2be8271d2f01775bce5a21119d4d92f976ec",
@@ -608,6 +812,41 @@
       "source_weight": 4
     },
     {
+      "id": "df07d667267520ab7b8e853989ea3d3ef643aabf64d0d882327051a92a3ecae0",
+      "title": "A Little AI News, a Lot of Vibe Coding",
+      "url": "https://www.youtube.com/watch?v=bEwEaXOyqTw",
+      "source": "YouTube — Matt Wolfe",
+      "other_links": [
+        "https://github.com/mreflow/wolf-simulator/",
+        "https://github.com/mreflow/neural-clash"
+      ],
+      "category": "business",
+      "published_at": "2026-12-29T02:22:35Z",
+      "score": 4,
+      "ai_score": 4.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "A Little AI News, a Lot of Vibe Coding | Wolf Simulator: https://github.com/mreflow/wolf-simulator/ | YouTuber Fighting Game: https://github.com/mreflow/neural-clash",
+      "source_weight": 3
+    },
+    {
+      "id": "1f75ac3bb8cb09d374b7e05d72f883493848d60738f93611e0a0840b544f2ecd",
+      "title": "llama.cpp Releases b13792",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13792",
+      "source": "llama.cpp Releases",
+      "other_links": [],
+      "category": "open-source",
+      "published_at": "2026-12-29T00:17:38Z",
+      "score": 4,
+      "ai_score": 5.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "opencl : fix flash attention on Intel GPUs with a context of 2048 or more ( #36129 ) Website: https://llama.app Attestations: https://github.com/ggml-org/llama.cpp/attestations/88114481 macOS/iOS: macOS Apple Silicon (arm64) macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED",
+      "source_weight": 2
+    },
+    {
       "id": "0114a997c14b9008603bbe37c6fb0cfc0bd428bea91880f8ef25703856676255",
       "title": "Javta: three tiny chat models (3M, 8M, 15M) that run in your browser",
       "url": "https://discuss.huggingface.co/t/javta-three-tiny-chat-models-3m-8m-15m-that-run-in-your-browser/194803",
@@ -622,6 +861,54 @@
       "term": "parameter count: the number of trainable weights in a neural network",
       "snippet": "We built three small chat models from scratch over Christmas: 3M, 8M and 15M parameters. They run in plain JavaScript in the browser, so nothing you type leaves your device. Try them: https://javta.pages.dev (pick 1.0, then a model) They can remember your dog’s name. They also ge",
       "source_weight": 2
+    },
+    {
+      "id": "8902d228965900a4066994137def1d5251229265d831e14128d59575210d5b18",
+      "title": "langgraph-checkpoint-postgres==3.3.1",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1",
+      "source": "LangGraph Releases",
+      "other_links": [],
+      "category": "open-source",
+      "published_at": "2026-12-29T05:17:54Z",
+      "score": 3,
+      "ai_score": 4.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Changes since checkpointpostgres==3.3.0 release(checkpoint-postgres): 3.3.1 ( #10353 ) feat(checkpoint-postgres): prune threads that use a DeltaChannel ( #10351 ) release(checkpoint): 4.4.2, langgraph 1.3.6 ( #10290 ) release(checkpoint): 4.4.1 ( #10207 ) release(checkpoint): 4.4",
+      "source_weight": 3
+    },
+    {
+      "id": "d0608265079d9d84e9ba75a2d225f8a1123d5708adef15f713e26c831ba169a5",
+      "title": "Release v0.34.0",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0",
+      "source": "Qwen Code Releases",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-29T01:03:59Z",
+      "score": 6,
+      "ai_score": 4.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Highlights See the complete change list below. Breaking Changes No known breaking changes. Complete Change List Features feat(serve): let create_sub_session specify reasoning effort ( #22558 ) by @callmeYe feat(managed): Cache verified workspace pull request lists and revalidate",
+      "source_weight": 2
+    },
+    {
+      "id": "9d21573280f4457b3c9aa10fa5cdf0aa982a9ed78bc10f3a0be796fd8db38459",
+      "title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore",
+      "source": "AWS Machine Learning Blog",
+      "other_links": [],
+      "category": "business",
+      "published_at": "2026-12-28T18:05:17Z",
+      "score": 6,
+      "ai_score": 3.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "How WEX and AWS Professional Services built a shared, identity-aware Model Context Protocol (MCP) gateway on Amazon Bedrock AgentCore. It gives nearly 6,500 people and a growing number of AI agents governed, Okta-authenticated access to enterprise systems like Jira, GitHub, and S",
+      "source_weight": 3
     },
     {
       "id": "0119a2bf7a42247c7918918f882c316d93d25d0ace11bcfe42559cac4c0d807d",
@@ -653,6 +940,22 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on Sunday, Trump writes that the new legislation is \"misguided\" and will do \"serious",
+      "source_weight": 3
+    },
+    {
+      "id": "6b5572f76b8b53abb269df9380c4a8e7bda429911e021886b5a4a2e1b45ffa77",
+      "title": "Service Degradation for GLM-5.4",
+      "url": "https://status.fireworks.ai/incidents/01MAZN8ZSK3RFMF3S07SQQP738",
+      "source": "Fireworks AI Status",
+      "other_links": [],
+      "category": "alerts",
+      "published_at": "2026-12-29T02:09:19Z",
+      "score": 3,
+      "ai_score": 3.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Status: Resolved We've resolved the incident and the affected service is now operational.",
       "source_weight": 3
     },
     {
@@ -704,6 +1007,38 @@
       "source_weight": 4
     },
     {
+      "id": "65672cab61561dab919b269aa00c885a0e99dc0da302570cd3dfb35108753c6e",
+      "title": "Effective ML Revisited (2011)",
+      "url": "https://blog.janestreet.com/effective-ml-revisited",
+      "source": "Lobsters (ML)",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-29T01:42:21Z",
+      "score": 2,
+      "ai_score": 4.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Comments",
+      "source_weight": 2
+    },
+    {
+      "id": "6b86f54f163f01fae04c1b9b9d34c2961efff610d75702dcc14dd073e29c4fef",
+      "title": "Tell HN: I am still not convinced",
+      "url": "https://news.ycombinator.com/item?id=51092820",
+      "source": "Hacker News (AI)",
+      "other_links": [],
+      "category": "business",
+      "published_at": "2026-12-28T19:28:44Z",
+      "score": 2,
+      "ai_score": 3.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "HN points: 275, comments: 227",
+      "source_weight": 3
+    },
+    {
       "id": "9ec64016733d2c78a0caa1809189f9f575f92592e9a7539a6814a336beacd96c",
       "title": "From Full-Duplex Models to Voice Computer Use: Top 12 Voice AI Technologies of 2026",
       "url": "https://www.marktechpost.com/2026/12/27/top-12-voice-ai-technologies-of-2026",
@@ -736,6 +1071,70 @@
       "source_weight": 5
     },
     {
+      "id": "05280de57c57ac31a240810f75200d3f9f692de8bf05416d4bdef74e698523ad",
+      "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+      "url": "https://arxiv.org/abs/2612.41332v1",
+      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-24T17:55:10Z",
+      "score": 2,
+      "ai_score": 8.0,
+      "summary": "[AI summary] The paper investigates whether multimodal large language models can reliably complete professional CAD workflows, a domain that requires visual-spatial reasoning and long-horizon tool use. It proposes a new evaluation framework that applies explicit constraints to assess agent performance.",
+      "why_it_matters": "Understanding the limits of multimodal agents in complex, real-world productivity tasks informs their safe deployment in professional settings.",
+      "term": "Multimodal large language models: AI systems combining text, image, and other modalities.",
+      "snippet": "Multimodal large language models are increasingly deployed as agents for professional work, making it essential to evaluate whether advances in their capabilities translate into reliable completion of workflows traditionally carried out by human experts. We study this question th",
+      "source_weight": 4
+    },
+    {
+      "id": "46c7cc2a346a8b7bbba2d19e98026bf4f7fa53e72421dbde09e6e6346bc306de",
+      "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+      "url": "https://arxiv.org/abs/2612.41432v1",
+      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-24T18:56:31Z",
+      "score": 1,
+      "ai_score": 8.0,
+      "summary": "[AI summary] Large language models can write a single algorithmic step into a transformer’s weights, and a looped transformer repeats that block to solve tasks. On Maze‑Hard, a 20K‑weight written transformer solves all test mazes, while gradient descent on the same architecture fails.",
+      "why_it_matters": "It demonstrates that LLMs can program models directly, bypassing costly training.",
+      "term": "Weight-space programming: embedding algorithmic steps directly into model weights",
+      "snippet": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs.",
+      "source_weight": 4
+    },
+    {
+      "id": "aebbfcc22f9e39429d85af5908934ffd97580d747bc815489850a100adeca17b",
+      "title": "GLM-5.4 is now available on Mistral Cloud, on day zero.",
+      "url": "https://mistral.ai/news/glm-5-4",
+      "source": "Mistral News (ATI RSS)",
+      "other_links": [],
+      "category": "models",
+      "published_at": "2026-12-02T00:00:00Z",
+      "score": 1,
+      "ai_score": 7.0,
+      "summary": "[AI summary] Mistral Cloud now hosts GLM‑5.4, Z.ai’s flagship coding and agentic model, adding advanced reasoning, image input support, and a 1M‑token context window.",
+      "why_it_matters": "It gives developers a powerful, large‑context model with multimodal capabilities on a new platform.",
+      "term": "Token context window: max tokens a model can process at once.",
+      "snippet": "Mistral Cloud now offers GLM-5.4, Z.ai’s flagship coding and agentic model, featuring advanced reasoning, image input support, and a 1M-token context window.",
+      "source_weight": 5
+    },
+    {
+      "id": "ef4c981d3337533e07b48a676be1b2c3ea178b22f4e0e404f91ba32006220e99",
+      "title": "Securing the inference supply chain: how OpenRouter tests and audits providers",
+      "url": "https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain",
+      "source": "OpenRouter Blog",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-21T00:00:00Z",
+      "score": -2,
+      "ai_score": 8.0,
+      "summary": "[AI summary] OpenRouter now tests every endpoint for prompt retention and model swaps, adds a Verified ZDR tier for independent data‑retention verification, and offers TEE endpoints that run models on hardware preventing provider prompt access.",
+      "why_it_matters": "These safeguards protect user data and build trust in AI model deployment.",
+      "term": "Trusted Execution Environment (TEE): secure hardware isolation for confidential computation",
+      "snippet": "Introducing stronger safeguards for your data on OpenRouter. We now test every endpoint for signs of prompt retention and model swaps. Our new Verified ZDR tier adds independent verification of providers' data retention practices, and trusted execution environment (TEE) endpoints",
+      "source_weight": 4
+    },
+    {
       "id": "9cddf240f6998b29f6b7a19daad0415ffda7892188244370af06c00f8117cdd6",
       "title": "The year AI broke our faith in the written world",
       "url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
@@ -766,6 +1165,54 @@
       "term": null,
       "snippet": "Winning at all costs has become an excuse for all sorts of irresponsible behavior, and it’s not even clear what winning means. Winning at all costs has become an excuse for all sorts of irresponsible behavior, and it’s not even clear what winning means. Winning at all costs has b",
       "source_weight": 2
+    },
+    {
+      "id": "c4e3710bad2896e8780365c9d90ceabc25941e4dd63cde375c8ca15e314ade37",
+      "title": "Seeking independent testers: does your 4–8B local model lose exact values in a long document?",
+      "url": "https://discuss.huggingface.co/t/seeking-independent-testers-does-your-4-8b-local-model-lose-exact-values-in-a-long-document/194847",
+      "source": "Hugging Face Forums",
+      "other_links": [],
+      "category": "open-source",
+      "published_at": "2026-12-29T03:35:42Z",
+      "score": 5,
+      "ai_score": 3.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Disclosure first: Bocconcini is my own open-source project. I am not a professional programmer or software engineer. I designed it around a real problem I hit. The logic is mine, and I directed and tested its development; AI helped heavily with writing the Python code. I am looki",
+      "source_weight": 2
+    },
+    {
+      "id": "d100ec8e064d2f22243811f72843e1de3eebd5e71bd48adddc246c1ce27f6a9a",
+      "title": "Service Degradation for Qwen4 Max",
+      "url": "https://status.fireworks.ai/incidents/01MAZH1FMEA4B3R09NQB1BDSBM",
+      "source": "Fireworks AI Status",
+      "other_links": [],
+      "category": "alerts",
+      "published_at": "2026-12-28T23:54:11Z",
+      "score": 4,
+      "ai_score": 2.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Status: Resolved We've resolved the incident and the affected service is now operational.",
+      "source_weight": 3
+    },
+    {
+      "id": "45dce59f97db7beb008ce492f5df9bc3c4d29cc98e4033956da3fab1f6feb6d5",
+      "title": "Service Degradation for Qwen4 Max",
+      "url": "https://status.fireworks.ai/incidents/01MAZE0Q86W6VJM52QBD1Q9D8A",
+      "source": "Fireworks AI Status",
+      "other_links": [],
+      "category": "alerts",
+      "published_at": "2026-12-28T23:29:14Z",
+      "score": 4,
+      "ai_score": 2.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Status: Resolved We've resolved the incident and the affected service is now operational.",
+      "source_weight": 3
     },
     {
       "id": "e857e1307fcef235b561ccb0a91033e738eeb0c9dcad0f105e67b7d7ea5993e4",
@@ -882,22 +1329,6 @@
       "source_weight": 3
     },
     {
-      "id": "05280de57c57ac31a240810f75200d3f9f692de8bf05416d4bdef74e698523ad",
-      "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
-      "url": "https://arxiv.org/abs/2612.41332v1",
-      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
-      "other_links": [],
-      "category": "research",
-      "published_at": "2026-12-24T17:55:10Z",
-      "score": 2,
-      "ai_score": 8.0,
-      "summary": "[AI summary] The paper investigates whether multimodal large language models can reliably complete professional CAD workflows, a domain that requires visual-spatial reasoning and long-horizon tool use. It proposes a new evaluation framework that applies explicit constraints to assess agent performance.",
-      "why_it_matters": "Understanding the limits of multimodal agents in complex, real-world productivity tasks informs their safe deployment in professional settings.",
-      "term": "Multimodal large language models: AI systems combining text, image, and other modalities.",
-      "snippet": "Multimodal large language models are increasingly deployed as agents for professional work, making it essential to evaluate whether advances in their capabilities translate into reliable completion of workflows traditionally carried out by human experts. We study this question th",
-      "source_weight": 4
-    },
-    {
       "id": "08d1c6b72bf1b30281521b8aa028e2b510be6bc971c77c513e23f72ae1a60ec3",
       "title": "ShardStow: offline neural ebook vault in Rust (integer-only, no mmap)",
       "url": "https://softwaremechanic.mataroa.blog/blog/neural-compression-for-quick-moving-a-bunch-of-e-books-from-computer-to-an-android-app",
@@ -930,52 +1361,77 @@
       "source_weight": 4
     },
     {
-      "id": "46c7cc2a346a8b7bbba2d19e98026bf4f7fa53e72421dbde09e6e6346bc306de",
-      "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
-      "url": "https://arxiv.org/abs/2612.41432v1",
-      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
-      "other_links": [],
-      "category": "research",
-      "published_at": "2026-12-24T18:56:31Z",
-      "score": 1,
-      "ai_score": 8.0,
-      "summary": "[AI summary] Large language models can write a single algorithmic step into a transformer’s weights, and a looped transformer repeats that block to solve tasks. On Maze‑Hard, a 20K‑weight written transformer solves all test mazes, while gradient descent on the same architecture fails.",
-      "why_it_matters": "It demonstrates that LLMs can program models directly, bypassing costly training.",
-      "term": "Weight-space programming: embedding algorithmic steps directly into model weights",
-      "snippet": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs.",
-      "source_weight": 4
+      "id": "ef0b95970f31fff4bf7094d0c0173c6d96accbc977177a02c9be2a108490c91a",
+      "title": "GPT-6.3 Astra Is a Full GAME Studio? I Built an Anime Game in ChatGPT!",
+      "url": "https://www.youtube.com/watch?v=9KoX3Y-EW7c",
+      "source": "YouTube — Universe of AI",
+      "other_links": [
+        "https://higgsfield.ai/ab/wcdpih",
+        "https://rimecut.higgsfield.app/",
+        "https://www.worldzofai.com",
+        "https://scrimba.com/?via=UniverseofAIz",
+        "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "https://9to5mac.com/2026/12/11/openai-gpt-6-3-astra-announcement/"
+      ],
+      "category": "tools",
+      "published_at": "2026-12-27T17:54:55Z",
+      "score": 0,
+      "ai_score": 4.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "🎄 Up to 70% off Higgsfield + 20% extra credits with the code CHRISTMAS70 👉 https://higgsfield.ai/ab/wcdpih | 🎮 Play The Bell at Rimecut: https://rimecut.higgsfield.app/ | I used GPT-6.3 Astra inside ChatGPT to build a full anime sword-fighting game, from the plan and the characte",
+      "source_weight": 3
     },
     {
-      "id": "aebbfcc22f9e39429d85af5908934ffd97580d747bc815489850a100adeca17b",
-      "title": "GLM-5.4 is now available on Mistral Cloud, on day zero.",
-      "url": "https://mistral.ai/news/glm-5-4",
-      "source": "Mistral News (ATI RSS)",
-      "other_links": [],
-      "category": "models",
-      "published_at": "2026-12-02T00:00:00Z",
-      "score": 1,
-      "ai_score": 7.0,
-      "summary": "[AI summary] Mistral Cloud now hosts GLM‑5.4, Z.ai’s flagship coding and agentic model, adding advanced reasoning, image input support, and a 1M‑token context window.",
-      "why_it_matters": "It gives developers a powerful, large‑context model with multimodal capabilities on a new platform.",
-      "term": "Token context window: max tokens a model can process at once.",
-      "snippet": "Mistral Cloud now offers GLM-5.4, Z.ai’s flagship coding and agentic model, featuring advanced reasoning, image input support, and a 1M-token context window.",
-      "source_weight": 5
-    },
-    {
-      "id": "ef4c981d3337533e07b48a676be1b2c3ea178b22f4e0e404f91ba32006220e99",
-      "title": "Securing the inference supply chain: how OpenRouter tests and audits providers",
-      "url": "https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain",
+      "id": "69ce5a199179800da65ab8eee16d43e7b72ef2a49f01cf3812489582aaf4a8d2",
+      "title": "Scaling Batch API: reliable and half-price inference at scale",
+      "url": "https://openrouter.ai/blog/announcements/batch-api-update",
       "source": "OpenRouter Blog",
       "other_links": [],
       "category": "tools",
       "published_at": "2026-12-21T00:00:00Z",
-      "score": -2,
-      "ai_score": 8.0,
-      "summary": "[AI summary] OpenRouter now tests every endpoint for prompt retention and model swaps, adds a Verified ZDR tier for independent data‑retention verification, and offers TEE endpoints that run models on hardware preventing provider prompt access.",
-      "why_it_matters": "These safeguards protect user data and build trust in AI model deployment.",
-      "term": "Trusted Execution Environment (TEE): secure hardware isolation for confidential computation",
-      "snippet": "Introducing stronger safeguards for your data on OpenRouter. We now test every endpoint for signs of prompt retention and model swaps. Our new Verified ZDR tier adds independent verification of providers' data retention practices, and trusted execution environment (TEE) endpoints",
+      "score": -1,
+      "ai_score": 7.0,
+      "summary": "[AI summary] OpenRouter’s Batch API has expanded to 984.6M requests and 3.10T tokens across 137 models, adding webhooks, pagination, image generation, multimodal inputs, and BYOK support. In recent Gemini batch jobs, 99.2% completed within an hour.",
+      "why_it_matters": "It demonstrates scalable, cost‑effective inference for diverse AI workloads.",
+      "term": "Batch API: processes multiple inference requests in a single job.",
+      "snippet": "Since our September beta, the OpenRouter Batch API has grown to 984.6M requests and 3.10T tokens across 137 models, with webhooks, paginated results, image generation, multimodal inputs, and large-scale BYOK support. Across 434,687 recent Gemini batch jobs, 99.2% finished in unde",
       "source_weight": 4
+    },
+    {
+      "id": "d2f240a4761ef1ef16de916447c24515cd4c716cb377111bc12659dca979b49d",
+      "title": "Regulators blamed brain injuries related to Six Flags' roller coaster on riders",
+      "url": "https://lamaterial.com/p/x2-six-flags-investigation",
+      "source": "Hacker News (AI)",
+      "other_links": [
+        "https://news.ycombinator.com/item?id=51093891"
+      ],
+      "category": "people",
+      "published_at": "2026-12-28T20:39:24Z",
+      "score": 3,
+      "ai_score": 1.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "HN points: 123, comments: 32",
+      "source_weight": 3
+    },
+    {
+      "id": "ad64155aa0acf0a75fab5c42510b451e4eb9a8e9d17b798b4b56cc81d0cfb38c",
+      "title": "Working on a very big model. Very smart. Surely SOTA. 4000 parameters.",
+      "url": "https://bsky.app/profile/natolambert.bsky.social/post/3n5r4ox2zq72p",
+      "source": "Nathan Lambert (Bluesky)",
+      "other_links": [],
+      "category": "people",
+      "published_at": "2026-12-28T21:50:00Z",
+      "score": 2,
+      "ai_score": 1.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Working on a very big model. Very smart. Surely SOTA. 4000 parameters.",
+      "source_weight": 3
     },
     {
       "id": "aada880910bbf598cd2333ce4801ae1cf929ce927cb779abec5d59511648cf20",
@@ -1042,6 +1498,22 @@
       "source_weight": 4
     },
     {
+      "id": "cc4f1dbcf9abf299f6c9697dcbb6abbfb933a02edd256c520b74c2d5b4476ed8",
+      "title": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests",
+      "url": "https://huggingface.co/papers/2612.40707",
+      "source": "Hugging Face Daily Papers",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-23T19:00:00Z",
+      "score": 1,
+      "ai_score": 6.0,
+      "summary": "[AI summary] BenchSage is an autonomous pipeline that converts plain‑language requests into verified AI agent benchmarks by distilling thousands of existing benchmark papers across multiple domains. It automates benchmark creation, reducing manual effort and improving test reliability.",
+      "why_it_matters": "Automating benchmark generation accelerates AI agent evaluation and lowers the cost of building realistic test environments.",
+      "term": "Benchmark distillation: Process of extracting evaluation tasks from existing datasets.",
+      "snippet": "Evaluating AI agents requires testing how they act in real environments, which are costly to build and verify by hand. Existing automated methods either generate static question--answer sets or rely on agents to design and check tasks from scratch, which often yields unreliable t",
+      "source_weight": 4
+    },
+    {
       "id": "e1e5ff128266d6682bf2ca74fe0fb9a89cf62759b194d81b722a71d3eed06e19",
       "title": "Vibe Printing Is the Future of Manufacturing",
       "url": "https://www.wired.com/story/expired-tired-wired-ai-home-manufacturing",
@@ -1058,20 +1530,20 @@
       "source_weight": 3
     },
     {
-      "id": "69ce5a199179800da65ab8eee16d43e7b72ef2a49f01cf3812489582aaf4a8d2",
-      "title": "Scaling Batch API: reliable and half-price inference at scale",
-      "url": "https://openrouter.ai/blog/announcements/batch-api-update",
-      "source": "OpenRouter Blog",
+      "id": "68528b694e405a53ce2f98b40bf51ce1afb6f133c48a7308c8082342a822b83b",
+      "title": "Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI",
+      "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai",
+      "source": "AWS Machine Learning Blog",
       "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-21T00:00:00Z",
+      "category": "agents",
+      "published_at": "2026-12-22T23:26:22Z",
       "score": -1,
       "ai_score": 7.0,
-      "summary": "[AI summary] OpenRouter’s Batch API has expanded to 984.6M requests and 3.10T tokens across 137 models, adding webhooks, pagination, image generation, multimodal inputs, and BYOK support. In recent Gemini batch jobs, 99.2% completed within an hour.",
-      "why_it_matters": "It demonstrates scalable, cost‑effective inference for diverse AI workloads.",
-      "term": "Batch API: processes multiple inference requests in a single job.",
-      "snippet": "Since our September beta, the OpenRouter Batch API has grown to 984.6M requests and 3.10T tokens across 137 models, with webhooks, paginated results, image generation, multimodal inputs, and large-scale BYOK support. Across 434,687 recent Gemini batch jobs, 99.2% finished in unde",
-      "source_weight": 4
+      "summary": "[AI summary] Zuora upgraded its incident‑triage agent to the Qwen3.6‑27B model using only production traces, boosting P2 incident recall from 45.3% to 93.3% on live shadow traffic without human‑labeled data. The change leveraged Amazon Bedrock AgentCore and SageMaker AI multi‑turn reinforcement learning.",
+      "why_it_matters": "Improving incident triage recall reduces downtime and operational costs for cloud services.",
+      "term": "Reinforcement learning: learning by trial and error via rewards.",
+      "snippet": "Zuora moved its on-call incident-triage agent from Claude Sonnet 4.5 to the open-weight Qwen3.6-27B model using only production traces. With Amazon Bedrock AgentCore optimization and Amazon SageMaker AI multi-turn reinforcement learning, Zuora raised P2 incident recall from 45.3%",
+      "source_weight": 3
     },
     {
       "id": "5a5a3ce35c17703f7934de00cec9dfb7ac4c32f286b8643790e0566a3ef76ccf",
@@ -1122,52 +1594,20 @@
       "source_weight": 3
     },
     {
-      "id": "cc4f1dbcf9abf299f6c9697dcbb6abbfb933a02edd256c520b74c2d5b4476ed8",
-      "title": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests",
-      "url": "https://huggingface.co/papers/2612.40707",
-      "source": "Hugging Face Daily Papers",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-23T19:00:00Z",
-      "score": 1,
-      "ai_score": 6.0,
-      "summary": "[AI summary] BenchSage is an autonomous pipeline that converts plain‑language requests into verified AI agent benchmarks by distilling thousands of existing benchmark papers across multiple domains. It automates benchmark creation, reducing manual effort and improving test reliability.",
-      "why_it_matters": "Automating benchmark generation accelerates AI agent evaluation and lowers the cost of building realistic test environments.",
-      "term": "Benchmark distillation: Process of extracting evaluation tasks from existing datasets.",
-      "snippet": "Evaluating AI agents requires testing how they act in real environments, which are costly to build and verify by hand. Existing automated methods either generate static question--answer sets or rely on agents to design and check tasks from scratch, which often yields unreliable t",
-      "source_weight": 4
-    },
-    {
-      "id": "68528b694e405a53ce2f98b40bf51ce1afb6f133c48a7308c8082342a822b83b",
-      "title": "Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI",
-      "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai",
-      "source": "AWS Machine Learning Blog",
-      "other_links": [],
-      "category": "agents",
-      "published_at": "2026-12-22T23:26:22Z",
-      "score": -1,
-      "ai_score": 7.0,
-      "summary": "[AI summary] Zuora upgraded its incident‑triage agent to the Qwen3.6‑27B model using only production traces, boosting P2 incident recall from 45.3% to 93.3% on live shadow traffic without human‑labeled data. The change leveraged Amazon Bedrock AgentCore and SageMaker AI multi‑turn reinforcement learning.",
-      "why_it_matters": "Improving incident triage recall reduces downtime and operational costs for cloud services.",
-      "term": "Reinforcement learning: learning by trial and error via rewards.",
-      "snippet": "Zuora moved its on-call incident-triage agent from Claude Sonnet 4.5 to the open-weight Qwen3.6-27B model using only production traces. With Amazon Bedrock AgentCore optimization and Amazon SageMaker AI multi-turn reinforcement learning, Zuora raised P2 incident recall from 45.3%",
-      "source_weight": 3
-    },
-    {
-      "id": "9d5d6fc4e8368623ddfc5e1b539967f948e02120d372e2e25879de14615a97ae",
-      "title": "DeepSeek Web/API Partially Unavailable",
-      "url": "https://status.deepseek.com/incidents/7436185688794",
-      "source": "DeepSeek Status",
+      "id": "55057d7e8cf629c624d49046acc90ccbd3e160debbdfd4575624b6b3fa955cc6",
+      "title": "Elevated errors for multiple models",
+      "url": "https://status.claude.com/incidents/ghh37vs48662",
+      "source": "Claude / Anthropic Status",
       "other_links": [],
       "category": "alerts",
-      "published_at": "2026-12-26T06:50:00Z",
-      "score": -2,
+      "published_at": "2026-12-07T08:21:35Z",
+      "score": -1,
       "ai_score": 4.0,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Status: Resolved 本次问题已解决，服务已恢复。 The incident has been resolved and service has been restored. Affected components: DeepSeek V4 Pro API服务(API Service), DeepSeek V4.1 Flash API服务(API Service), 对话服务(Chatservice)",
-      "source_weight": 4
+      "snippet": "Dec 7 , 08:21 UTC Resolved - The issue affecting claude.ai, the Claude API, Claude Code, and Claude Cowork has been resolved. Impact occurred from 23:16 PT on December 6 / 07:16 UTC on December 7 to 00:09 PT / 08:09 UTC on December 7. Dec 7 , 08:03 UTC Identified - We have identi",
+      "source_weight": 5
     },
     {
       "id": "74c3dfa510aca06c4a52d048ea61f1f73f8ea27f5ac1b5e55b68b883b29ea364",
@@ -1202,20 +1642,36 @@
       "source_weight": 4
     },
     {
-      "id": "55057d7e8cf629c624d49046acc90ccbd3e160debbdfd4575624b6b3fa955cc6",
-      "title": "Elevated errors for multiple models",
-      "url": "https://status.claude.com/incidents/ghh37vs48662",
-      "source": "Claude / Anthropic Status",
+      "id": "2962f1a0774c099d51eb5fc6b880f252fc90aaf34aebdd73c380dbfb1f3943b5",
+      "title": "6 ways to stick to your 2027 resolutions with Search",
+      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027",
+      "source": "AI News Radar",
       "other_links": [],
-      "category": "alerts",
-      "published_at": "2026-12-07T08:21:35Z",
-      "score": -1,
-      "ai_score": 4.0,
+      "category": "business",
+      "published_at": "2026-12-28T16:00:00Z",
+      "score": 0,
+      "ai_score": 1.0,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Dec 7 , 08:21 UTC Resolved - The issue affecting claude.ai, the Claude API, Claude Code, and Claude Cowork has been resolved. Impact occurred from 23:16 PT on December 6 / 07:16 UTC on December 7 to 00:09 PT / 08:09 UTC on December 7. Dec 7 , 08:03 UTC Identified - We have identi",
-      "source_weight": 5
+      "snippet": null,
+      "source_weight": 2
+    },
+    {
+      "id": "c84e675bae6bdab66b196d865d2ddae05533160fa031979b87d0e47aa7bbeb6f",
+      "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "business",
+      "published_at": "2026-12-28T16:00:00Z",
+      "score": 0,
+      "ai_score": 1.0,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": null,
+      "source_weight": 2
     },
     {
       "id": "b88017fe9cbf957d5a4a7ddfd5949df64b8cea0b6d10e0ba25dccebc1fab28a1",
@@ -1282,22 +1738,6 @@
       "source_weight": 4
     },
     {
-      "id": "05a04d85b4b31453ec934e1139a2f1a49fb7cf85a4a4d21f22957ed3f59d580f",
-      "title": "DeepSeek API 部分中断（DeepSeek API Partially Unavailable）",
-      "url": "https://status.deepseek.com/incidents/7388215969500",
-      "source": "DeepSeek Status",
-      "other_links": [],
-      "category": "alerts",
-      "published_at": "2026-12-15T11:10:13Z",
-      "score": -2,
-      "ai_score": 4.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Status: Resolved 本次问题已解决，服务已恢复。 The incident has been resolved and service has been restored. Affected components: DeepSeek V4 Pro API服务(API Service)",
-      "source_weight": 4
-    },
-    {
       "id": "e4dcc60eb18b2b73c64a8fc40498f0d5bee17899b74edd44cceeb35c52be22f0",
       "title": "Service Degradation for GLM-5.4",
       "url": "https://status.fireworks.ai/incidents/01MATNR0BVQFXJCXANSCGKE55X",
@@ -1312,38 +1752,6 @@
       "term": null,
       "snippet": "Status: Resolved We've resolved the incident and the affected service is now operational.",
       "source_weight": 3
-    },
-    {
-      "id": "06023547132324b9b484ed36cff36f07bba67def8cc2571d699017e478a9f967",
-      "title": "fa4-v4.0.0.beta45",
-      "url": "https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta45",
-      "source": "FlashAttention Releases",
-      "other_links": [],
-      "category": "tools",
-      "published_at": "2026-12-23T08:12:12Z",
-      "score": -5,
-      "ai_score": 4.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "What's Changed [CuTe, SM90] Skip redundant V descriptor updates in local forward by @YYuJLiu in #3249 [CuTe, SM120] Add head_dim=512 forward and (128, 512) GQA MLA decode for SM120/SM121 by @lucianommartins in #3342 [CuTe] Opt in to QuACK's mixed const_expr if rewrite by @Johnson",
-      "source_weight": 3
-    },
-    {
-      "id": "eb70670263d8fa789133d61ea6bb5b53c4e994586e288e63adb010dd7511e1aa",
-      "title": "Research Discussion: What Are the Hardest Unsolved Engineering Challenges in Production Systems?",
-      "url": "https://forum.langchain.com/t/research-discussion-what-are-the-hardest-unsolved-engineering-challenges-in-production-systems/5960",
-      "source": "LangChain Forum",
-      "other_links": [],
-      "category": "research",
-      "published_at": "2026-12-24T09:23:34Z",
-      "score": -3,
-      "ai_score": 4.0,
-      "summary": null,
-      "why_it_matters": null,
-      "term": null,
-      "snippet": "Hello everyone, I’m conducting independent technical research into the reliability, execution architecture, and security of production AI agent systems. I’m particularly interested in understanding the deeper engineering challenges that emerge when building and operating agents w",
-      "source_weight": 2
     },
     {
       "id": "08e76563a85ce608992954cdd563ef46a39e836ceaa76a7f3b87bf9ac15f0fb2",
@@ -1442,6 +1850,22 @@
       "source_weight": 4
     },
     {
+      "id": "d2df810c9da1ef7b5f655a8f718a279efd92a6b244bd37db206092742738e6ce",
+      "title": "Open study: can ordinary phones run small offline RAG in the browser? (WebLLM, preregistered)",
+      "url": "https://discuss.huggingface.co/t/open-study-can-ordinary-phones-run-small-offline-rag-in-the-browser-webllm-preregistered/194815",
+      "source": "Hugging Face Forums",
+      "other_links": [],
+      "category": "open-source",
+      "published_at": "2026-12-28T17:43:22Z",
+      "score": 4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "I’m an independent researcher in Argentina. I’m studying whether the phones people already own can run a small model offline, in the browser, and answer only from cited sources. It could matter in places with poor or no internet. The app downloads a small knowledge pack (exercise",
+      "source_weight": 2
+    },
+    {
       "id": "85ebd41a68bdb38ff160b61c98c8d557e1fee63bc3ab403285bb302dc5c56cf0",
       "title": "Trump warns tighter US chip export controls could trigger World War III and a Taiwan attack",
       "url": "https://the-decoder.com/trump-warns-tighter-us-chip-export-controls-could-trigger-world-war-iii-and-a-taiwan-attack",
@@ -1492,6 +1916,86 @@
       "source_weight": 3
     },
     {
+      "id": "a089334015935723326d257708bfe4a1945d8a20961ca5d4d634f71bbfe7d6b8",
+      "title": "Problem Resolution Across Artificial Intelligence Systems",
+      "url": "https://discuss.huggingface.co/t/problem-resolution-across-artificial-intelligence-systems/194841",
+      "source": "Hugging Face Forums",
+      "other_links": [],
+      "category": "open-source",
+      "published_at": "2026-12-29T02:37:17Z",
+      "score": 3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "L An Investigation into the Limits of Cross-Model Problem Solving 1. Abstract This study investigates a central question: when one artificial intelligence system fails to solve a particular problem, can another artificial intelligence system, developed by a different company, fin",
+      "source_weight": 2
+    },
+    {
+      "id": "8df105e1850ba070ff0292b604ff93d6ee33f0621426f487129a74d4e1164d8d",
+      "title": "SOLEMN v1: Qwen4-35B-A3B-Cyber pruned from 35B to 19B parameters",
+      "url": "https://discuss.huggingface.co/t/solemn-v1-qwen4-35b-a3b-cyber-pruned-from-35b-to-19b-parameters/194837",
+      "source": "Hugging Face Forums",
+      "other_links": [],
+      "category": "open-source",
+      "published_at": "2026-12-28T23:17:15Z",
+      "score": 3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "I built this in twelve days on T37, an old BTC-T37 mining rig with four spare GPUs: two RTX 2070s, a 2070 SUPER and an RTX 3080 that crashes in any game but still computes fine (34 GB of VRAM together), plus a laptop i3 and 8 GB of RAM. I couldn’t find a model that did coding, ag",
+      "source_weight": 2
+    },
+    {
+      "id": "1ee36d60713daa3affc06b352fbb8cc06bf29dbfdd482eec7b707ebde053845e",
+      "title": "CavemanBench🦣: Can AI reinvent the light bulb?",
+      "url": "https://discuss.huggingface.co/t/cavemanbench-can-ai-reinvent-the-light-bulb/194834",
+      "source": "Hugging Face Forums",
+      "other_links": [],
+      "category": "open-source",
+      "published_at": "2026-12-28T22:37:33Z",
+      "score": 3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "I recently built CavemanBench, an independent pilot study exploring whether frontier LLMs can translate scientific knowledge into practical engineering decisions over long time horizons. The premise is fairly simple. If you were transported back to the Stone Age with all your cur",
+      "source_weight": 2
+    },
+    {
+      "id": "aa8a8824b7465c641991a1b4ed65a51b936505bfc82a254999495ecb613cfde2",
+      "title": "Javta: 3M, 8M and 15M chat models that run in your browser",
+      "url": "https://discuss.huggingface.co/t/javta-3m-8m-and-15m-chat-models-that-run-in-your-browser/194833",
+      "source": "Hugging Face Forums",
+      "other_links": [],
+      "category": "open-source",
+      "published_at": "2026-12-28T22:32:03Z",
+      "score": 3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "We built three small chat models from scratch over Christmas: 3M, 8M and 15M parameters. They run in plain JavaScript in the browser, so nothing you type leaves your device. Try them: https://javta.pages.dev (pick 1.0, then a model) They can remember your dog’s name. They also ge",
+      "source_weight": 2
+    },
+    {
+      "id": "259e7116598d8885816b8d794d1e5d03270f8eebc406c12dfedd9ddf93672e03",
+      "title": "Service Degradation for Qwen4 Max",
+      "url": "https://status.fireworks.ai/incidents/01MAZ8VMMF728JBDZRVKHT66W0",
+      "source": "Fireworks AI Status",
+      "other_links": [],
+      "category": "alerts",
+      "published_at": "2026-12-28T22:07:01Z",
+      "score": 3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Status: Resolved We've resolved the incident and the affected service is now operational.",
+      "source_weight": 3
+    },
+    {
       "id": "3ae2ce8f6d0654ebb7f0d56932b2fe778d0662142e3f5a3d77118ae98cf7b7f2",
       "title": "RFC: Decoupling physical/geometric validation from generative models via a conditionally gated post-processing engine (Flow of Thoughts)",
       "url": "https://discuss.huggingface.co/t/rfc-decoupling-physical-geometric-validation-from-generative-models-via-a-conditionally-gated-post-processing-engine-flow-of-thoughts/194780",
@@ -1538,6 +2042,40 @@
       "term": null,
       "snippet": "Google Deepmind is rolling out new safeguards for its latest Gemini models, Carbon and Neon, and plans to update its usage policy. The company says AI is increasing the risk of attacks on widely used encryption methods. The NSA and CISA have already called for a faster shift to q",
       "source_weight": 4
+    },
+    {
+      "id": "3ef7f7b9c2ba80b6fcca3f75f52fd8ca97c0aab3464c083ef3a4491144e58e24",
+      "title": "SDK TypeScript Release v0.1.64",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.64",
+      "source": "Qwen Code Releases",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-29T01:35:33Z",
+      "score": 2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Bundled CLI Version This SDK release bundles CLI version: 0.34.0 Source: CLI built from source (same branch/ref as SDK) Bundled CLI Version This SDK release bundles CLI version: 0.33.1 Source: CLI built from source (same branch/ref as SDK) Bundled CLI Version This SDK release bun",
+      "source_weight": 2
+    },
+    {
+      "id": "dd6aa03b54e9a226e3010b071b656a7a0cc6ba95c296f96bf4e03edbe0bde213",
+      "title": "Why is everyone excited to be unemployed?",
+      "url": "https://foal.neocities.org/post/llm_programming",
+      "source": "Hacker News (AI)",
+      "other_links": [
+        "https://news.ycombinator.com/item?id=51092087"
+      ],
+      "category": "tools",
+      "published_at": "2026-12-28T18:39:27Z",
+      "score": 2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "HN points: 77, comments: 99",
+      "source_weight": 3
     },
     {
       "id": "d67e0eda2df22dd5e9bf53a30454bc9e4a7c058a9a2ae5094e2bf30ef084fe96",
@@ -1716,6 +2254,30 @@
       "source_weight": 4
     },
     {
+      "id": "63ff82b1c011110db1a28c58c3b775bec5e5ccb1069fc09161e79f2f96147fb9",
+      "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
+      "url": "https://latent.space/p/goodfire-2",
+      "source": "Latent Space",
+      "other_links": [
+        "https://www.youtube.com/watch?v=ftEec0Ein6E",
+        "https://latent.space/p/ainews-agent-oversight/",
+        "https://www.goodfire.com/research/neuron-based-attention-might-just-work",
+        "https://www.goodfire.com/research/reward-hacking-activation-monitors",
+        "https://www.goodfire.com/blog/announcing-our-collaboration-with-openai",
+        "https://www.goodfire.com/blog/our-series-c",
+        "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-26T23:44:20Z",
+      "score": 1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Watch the annotated video on YouTube for the replay chart, the Mountain Car demo and the attention experiment. “Models actually know when they’re cheating.” — Daniel Balsam A coding agent recognizes a b...",
+      "source_weight": 4
+    },
+    {
       "id": "c54f3b9fbecbb0860a73ef18850e16f523ab565aca0f3927df79d094bb66def1",
       "title": "SDK TypeScript Release v0.1.63",
       "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.63",
@@ -1828,19 +2390,67 @@
       "source_weight": 4
     },
     {
-      "id": "63ff82b1c011110db1a28c58c3b775bec5e5ccb1069fc09161e79f2f96147fb9",
-      "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
-      "url": "https://latent.space/p/goodfire-2",
-      "source": "Latent Space",
+      "id": "3c8cc1aa815d74ad2c13ce5177b69821be6a610dee7d0026db09aaa206b8d316",
+      "title": "LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation",
+      "url": "https://arxiv.org/abs/2612.42984v1",
+      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
       "other_links": [],
-      "category": "agents",
-      "published_at": "2026-12-26T23:44:20Z",
+      "category": "research",
+      "published_at": "2026-12-26T18:55:42Z",
       "score": 0,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Watch the annotated video on YouTube for the replay chart, the Mountain Car demo and the attention experiment. “Models actually know when they’re cheating.” — Daniel Balsam A coding agent recognizes a b...",
+      "snippet": "Asynchronous on-policy distillation removes the straggler waits of training a student model on its own rollouts with teacher feedback, but stale rollouts destabilize reverse-KL learning. Across 60 math runs and 64k-context multi-turn agents using one teacher score per token, we c",
+      "source_weight": 4
+    },
+    {
+      "id": "e1997e9f0c1bc8103f8acaa4404392a34315157f9b4d84946a7ce99d0475c791",
+      "title": "CORVA: Contract-Orchestrated Visual Agents for Machine Learning Engineering",
+      "url": "https://arxiv.org/abs/2612.42961v1",
+      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-26T17:53:42Z",
+      "score": 0,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Machine learning engineering agents automate model development by writing code, running experiments and refining candidate solutions. In visual tasks, this workflow must also preserve record identities, image geometry and evaluator formats as outputs pass between stages. A high v",
+      "source_weight": 4
+    },
+    {
+      "id": "d60a2b0e1577abf5ab6e8aad062859faaec99fe34a655f7da0d90c680a210134",
+      "title": "Understanding and Improving LLM Reasoning Reliability in Multimodal Geometry Proofs",
+      "url": "https://arxiv.org/abs/2612.42926v1",
+      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-26T16:50:40Z",
+      "score": 0,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Large language models (LLMs) have shown promising capabilities in mathematical reasoning, yet their reliability remains challenging due to reasoning failures in generated proofs. Geometry proof tasks further amplify this challenge as they require multimodal understanding of diagr",
+      "source_weight": 4
+    },
+    {
+      "id": "55e5e91ef36771ca0cf989d45c7bf5eb9315a80d97bbe9b67d3d4aa63a43d030",
+      "title": "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
+      "url": "https://huggingface.co/papers/2612.41890",
+      "source": "Hugging Face Daily Papers",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-24T19:00:00Z",
+      "score": 0,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "We introduce Chronicle and WavAgentBench, a unified data synthesis, post-training, and evaluation framework for voice agents that coordinate a real-time full-duplex front-brain with an asynchronous generalist back-brain. WavAgentBench comprises 1,007 live sandbox instances (749 s",
       "source_weight": 4
     },
     {
@@ -1972,6 +2582,27 @@
       "source_weight": 5
     },
     {
+      "id": "7bd2681c76df7a79e9538bff7b7f2b3692fd6a10ab3ea48abdc0b2616bdec2ad",
+      "title": "THIS Is What Separates Great AI Agents From Bad Ones (Agent Experience)",
+      "url": "https://www.youtube.com/watch?v=LUknbl8bMIQ",
+      "source": "YouTube — Cole Medin",
+      "other_links": [
+        "http://conviva.ai/aei?utm_source=youtube&utm_medium=social&utm_campaign=ColeMedin",
+        "http://conviva.ai/get-started?utm_source=youtube&utm_medium=social&utm_campaign=ColeMedin",
+        "https://dynamous.ai/ai-software-factory-bootcamp",
+        "https://github.com/coleam00/skills/tree/main/.claude/skills/agent-experience"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-21T20:42:06Z",
+      "score": 0,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "A lot of AI agents pass every eval and still leave customers frustrated, because most evals grade one response at a time. The customer has to repeat themselves, correct the agent, or give up and find what they wanted on the site themselves, and every single turn still scores grea",
+      "source_weight": 3
+    },
+    {
       "id": "9095a6799a54020b5866bd50abd3cbecb2f32fbdfd56a749217e3c5b5998ff1e",
       "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
       "url": "https://huggingface.co/papers/2612.37545",
@@ -2051,6 +2682,29 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Bridging modalities matters. It determines how a large language model (LLM) perceives, reasons over, and acts upon continuous sensory streams without sacrificing post-trained intelligence. Yet prevailing designs either force the LLM to swallow raw tokens via brute-force alignment",
+      "source_weight": 4
+    },
+    {
+      "id": "e88723ec9a614557c74bbd4d0697eb0a3d9f3eb105fb953ea05c0a23d8304435",
+      "title": "Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes",
+      "url": "https://www.youtube.com/watch?v=5AC_gIAjrtg",
+      "source": "YouTube — Latent Space",
+      "other_links": [
+        "https://fandf.co/4AoFRJ5",
+        "http://jira.dev",
+        "https://www.proofofconcept.pub/p/building-story-factory",
+        "https://www.atlassian.com/platform/teamwork-graph",
+        "https://support.atlassian.com/organization-administration/docs/what-is-twg-cli/",
+        "https://www.atlassian.com/ai-sdlc-index"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-18T15:00:26Z",
+      "score": 0,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "When swyx wrote his bull case for $TEAM at the time of the 2015 IPO, Atlassian was doing roughly $300M in revenue. A decade later and with $7.8B ARR for 2027, the problem remains evergreen: How do you organize a team's context to ship it's most important work (now with agents)? |",
       "source_weight": 4
     },
     {
@@ -2166,6 +2820,38 @@
       "source_weight": 3
     },
     {
+      "id": "75211251a71ddc85a45654c20115b746b91d75a54cdfb1d989e7c66a4470eb76",
+      "title": "CroTab: Cross-Rendering Self-Distillation for Robust Table Reasoning",
+      "url": "https://arxiv.org/abs/2612.43552v1",
+      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-27T13:37:12Z",
+      "score": -1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Table reasoning is a core capability of large language models. Tables in real-world applications come from many sources, so the same table can take many surface forms: it can be serialized in different ways, and its rows and columns reordered without changing its content. We refe",
+      "source_weight": 4
+    },
+    {
+      "id": "035c062ff6e190565cfdd43665c694fb2411c7c438019a75224b0ec5a9722f79",
+      "title": "Transition Affinity: A Unified Notion of Geometry for LLMs and Text Corpora",
+      "url": "https://arxiv.org/abs/2612.43441v1",
+      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-27T10:40:28Z",
+      "score": -1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Transformer next-token predictions induce an argmax partition of the embedding space, where each cell consists of representations for which a given vocabulary token has maximal logit. We first argue that this representation is a useful way to interpret a transformer. We then show",
+      "source_weight": 4
+    },
+    {
       "id": "891f6ceccb79f09be54404091fdce054762d1b0ad2a8f7d2abeec69d3a74fabd",
       "title": "It’s Official. I’m a Widget Guy Now",
       "url": "https://www.wired.com/story/its-official-im-a-widget-guy-now-anthropic-claude",
@@ -2200,6 +2886,38 @@
       "source_weight": 3
     },
     {
+      "id": "5635e3c06c566bee04a10def931dedb2295c1061ddb6626c8a5270aa1459623f",
+      "title": "Convention Consistency Matters: Reliable Answer Selection in Financial Document Question Answering",
+      "url": "https://arxiv.org/abs/2612.42942v1",
+      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-26T17:19:56Z",
+      "score": -1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Question answering over financial documents requires accurate evidence retrieval, numerical computation, and consistent interpretation of reporting conventions. Reporting conventions determine which source editions, reporting periods, data entries, and calculation methods are use",
+      "source_weight": 4
+    },
+    {
+      "id": "c99c9ffbf1fca40c25e5477363dd9f236d90c44ed5179d7974dfd454021f44a7",
+      "title": "Beyond Answer Correctness: Executable Derivation Faithfulness for Urban Spatial Reasoning",
+      "url": "https://arxiv.org/abs/2612.42497v1",
+      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-26T03:09:21Z",
+      "score": -1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Urban spatial reasoning typically relies on external tools to acquire spatial evidence and on multi-step derivations to reach final decisions. However, answer correctness does not imply derivation faithfulness: models may produce correct answers despite misusing spatial evidence",
+      "source_weight": 4
+    },
+    {
       "id": "125c1291bcb99fb7c0fe3b0736c85603e8bf37c41ed6f0adc80d2d06bfeb5c2b",
       "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
       "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents",
@@ -2213,6 +2931,30 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital.",
+      "source_weight": 4
+    },
+    {
+      "id": "0e22d903f4b1962074e08a4f68d0536d39019b467aa8bb2643e44e7fbb4ef3bc",
+      "title": "The Death of Human Code Review? — Greptile CEO Daksh Gupta",
+      "url": "https://latent.space/p/greptile",
+      "source": "Latent Space",
+      "other_links": [
+        "https://www.youtube.com/watch?v=-qR0XiuQCDo",
+        "https://givedirectly.org/",
+        "https://www.greptile.com/blog/greptile-v6",
+        "https://validationbench.com/",
+        "https://www.greptile.com/blog/series-b",
+        "https://www.greptile.com/blog/how-to-build-a-code-review-agent",
+        "https://latent.space/p/reviews-dead/"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-24T19:22:22Z",
+      "score": -1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Greptile’s customers gave the bot permission to merge pull requests before Greptile did. The people who built it knew all the ways it could be wrong. If you can, watch the annotated episode on YouTube to...",
       "source_weight": 4
     },
     {
@@ -2510,6 +3252,48 @@
       "source_weight": 4
     },
     {
+      "id": "4d359531c4eda16c00dea7612dec352a23a926c649050bcd66cbc2ede5bd566c",
+      "title": "Director just destroyed all other AI agents… it’s insane",
+      "url": "https://www.youtube.com/watch?v=hkMvZsa8s8g",
+      "source": "YouTube — David Ondrej",
+      "other_links": [
+        "https://cloudroom.dev/try/director-yt",
+        "https://github.com/davidondrej/cloudroom"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-17T14:11:52Z",
+      "score": -1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Download Cloudroom for free: https://cloudroom.dev/try/director-yt | GitHub: https://github.com/davidondrej/cloudroom | Subscribe if you're serious about AI. | In this video David Ondrej introduces Director, a new top-level AI orchestrator agent that is open-source, free, and run",
+      "source_weight": 3
+    },
+    {
+      "id": "f46f9f3315a5352d1c29859beb8f57e07fb7bc13a68673fdea683d2f44922d15",
+      "title": "The State of Agent Engineering — Harrison Chase & Julia Schottenstein, LangChain",
+      "url": "https://www.youtube.com/watch?v=SX1e13JPYvA",
+      "source": "YouTube — Latent Space",
+      "other_links": [
+        "https://deepgram.com/?utm_source=latent-space&utm_medium=sponsored-podcast&utm_campaign=fy26_q4_brand_campaign&utm_term=latent-space&utm_content=host-read-youtube",
+        "https://latent.space/p/langchain/",
+        "https://www.langchain.com/blog/series-c",
+        "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
+        "https://www.langchain.com/blog/open-swe-an-open-source-framework-for-internal-coding-agents",
+        "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-17T14:00:20Z",
+      "score": -1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "LangChain built a coding agent and a sales agent. Now the team is debating whether to merge them. How many agents does one company actually need? | Harrison Chase and Julia Schottenstein join swyx and Vibhu to walk through the agents they use at LangChain. We get into how Open SW",
+      "source_weight": 4
+    },
+    {
       "id": "ff99b5a74103e413e0625bfa03222349c2c7cb10f6a0572fad1ec404fef38ab4",
       "title": "Progress on FlashProve: New features and improved efficiency",
       "url": "https://www.anthropic.com/research/progress-on-flashprove",
@@ -2540,6 +3324,26 @@
       "term": null,
       "snippet": "Large Language Models (LLMs) are increasingly capable, yet the data and training processes underlying their capabilities often remain opaque. While recent open-source efforts improve reproducibility, they remain largely English-centric, limiting the study of training strategies t",
       "source_weight": 4
+    },
+    {
+      "id": "ec9073caf9a69bdde2b91992a16c573bd13f7a336cdc5ac134f2e3ee88f52f4d",
+      "title": "Why AI Agents Break in Production (And How to Make Them Unbreakable)",
+      "url": "https://www.youtube.com/watch?v=doT2Ngir3KA",
+      "source": "YouTube — Cole Medin",
+      "other_links": [
+        "https://inngest.link/cole-medin-yt",
+        "https://dynamous.ai/ai-software-factory-bootcamp",
+        "https://github.com/inngest/inngest"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-15T22:23:26Z",
+      "score": -1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Evals are just unit tests for your agents. That's the take from Tony Holdstock-Brown, the founder of Inngest, who was building durable execution long before AI agents were a thing. | (Quick note - my video encoding came out a bit weird for some reason, so I apologize for my face",
+      "source_weight": 3
     },
     {
       "id": "18c4d44b746c5f8c78752765e2e6d63fafeb1df0921ef37c22e5f05a4c900921",
@@ -2603,6 +3407,45 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "We’re introducing the Ads Serving Efficiency Agent (ASEA), a top-level orchestration agent that coordinates capacity optimization in Meta’s ads inference fleet. ASEA empowers engineers to scale inference optimization faster and more efficiently. In its first four months, ASEA con",
+      "source_weight": 3
+    },
+    {
+      "id": "0858e8d0d55a41d553716180d473092cdad2c02db601d3b8221ea7e42ab49632",
+      "title": "What 3,000 hours of AI coding looks like",
+      "url": "https://www.youtube.com/watch?v=JlF6prIdOXU",
+      "source": "YouTube — David Ondrej",
+      "other_links": [
+        "https://cloudroom.dev/try/ship-213-commits-daily",
+        "https://github.com/davidondrej/skills"
+      ],
+      "category": "agents",
+      "published_at": "2026-11-30T20:29:36Z",
+      "score": -1,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Cloudroom: https://cloudroom.dev/try/ship-213-commits-daily | My Skills: https://github.com/davidondrej/skills | Subscribe if you're serious about AI. | I have a very opinionated way of working with AI agents that results in 213 commits per day, it leverages agent loops, cloud ag",
+      "source_weight": 3
+    },
+    {
+      "id": "9db90420786e035040df511491b4a529a3dcc3de36302b15e306e97518064289",
+      "title": "Ex-YC partner reveals what to build in 2027",
+      "url": "https://www.youtube.com/watch?v=Pk8Ix_4xUWI",
+      "source": "YouTube — David Ondrej",
+      "other_links": [
+        "https://try.elevenlabs.io/b4g5vr15inht",
+        "https://cloudroom.dev/try/dalton",
+        "https://www.standardcap.com/"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-27T16:02:49Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Try ElevenLabs and get 10,000 credits for free: https://try.elevenlabs.io/b4g5vr15inht | Cloudroom: https://cloudroom.dev/try/dalton | Follow Dalton on Twitter - https://x.com/daltonc | Standard Capital - https://www.standardcap.com/ | Dalton + Michael on YouTube - https://www.yo",
       "source_weight": 3
     },
     {
@@ -2704,6 +3547,22 @@
       "source_weight": 4
     },
     {
+      "id": "aaeb33be50aff21d2d718774f214bb5d883b7c7f5a488413c8ab83f374928761",
+      "title": "CRANE: Training-Free Robot Manipulation with a VLM Agent, One Wrist Camera, and One Demonstration per Object",
+      "url": "https://arxiv.org/abs/2612.42946v1",
+      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-26T17:27:25Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Vision-language-action (VLA) models can perform many manipulation tasks from text prompts, but they need large demonstration datasets and fine-tuning for each robot and setting. They are often brittle when the robot, camera placement or scene changes. We present CRANE, a training",
+      "source_weight": 4
+    },
+    {
       "id": "665b56285c189c49c6ff899e6f1485d6b159e65c4b56a5618a1db8e8da86b86f",
       "title": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
       "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
@@ -2720,6 +3579,22 @@
       "term": null,
       "snippet": "HN points: 276, comments: 147",
       "source_weight": 3
+    },
+    {
+      "id": "9d5d6fc4e8368623ddfc5e1b539967f948e02120d372e2e25879de14615a97ae",
+      "title": "DeepSeek Web/API Partially Unavailable",
+      "url": "https://status.deepseek.com/incidents/7436185688794",
+      "source": "DeepSeek Status",
+      "other_links": [],
+      "category": "alerts",
+      "published_at": "2026-12-26T06:50:00Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Status: Resolved 本次问题已解决，服务已恢复。 The incident has been resolved and service has been restored. Affected components: DeepSeek V4 Pro API服务(API Service), DeepSeek V4.1 Flash API服务(API Service), 对话服务(Chatservice)",
+      "source_weight": 4
     },
     {
       "id": "b41328d61c54e820632350440d9d929af2ccc320f5814c4aea281292962d0495",
@@ -2980,6 +3855,29 @@
       "source_weight": 5
     },
     {
+      "id": "5b36b8104f0f08a4a431596a2e7551aee55180bb75c13118a4cd159a3d8b8395",
+      "title": "I Asked Claude Opus 5.6 to Impress Me...",
+      "url": "https://www.youtube.com/watch?v=JZEhiOPv0Fs",
+      "source": "YouTube — Matt Wolfe",
+      "other_links": [
+        "https://futuretools.io/",
+        "https://futuretools.io/newsletter",
+        "https://www.threads.net/@mr.eflow",
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "https://claude.com/pricing",
+        "https://claude.com/resources/articles/claude-3d-builds"
+      ],
+      "category": "tools",
+      "published_at": "2026-12-22T06:20:38Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Claude Opus and Sonnet 5.6 are here. | Discover More: | 🛠️ Explore AI Tools & News: https://futuretools.io/ | Socials: | ❌ Twiter/X: https://x.com/mreflow | 🧵 Threads: https://www.threads.net/@mr.eflow | 👍 Facebook: https://www.facebook.com/mattrwolfe | Resources From Today's Vid",
+      "source_weight": 3
+    },
+    {
       "id": "f0d10c2831494cc6f6aca0519122e5f3c7f2b5e8c8aa8a4f5951100695989330",
       "title": "Opening an OpenAI Office in Canada",
       "url": "https://openai.com/index/opening-an-openai-office-in-canada",
@@ -3042,6 +3940,28 @@
       "term": null,
       "snippet": "I was recently a guest at a book club that was reading my book Build a Reasoning Model (From Scratch). One of the readers asked me, &#8220;Is it still worth learning to code?&#8221;",
       "source_weight": 4
+    },
+    {
+      "id": "29410ee42ded665c8cd8489fee8b6f1f15ff55837f107e22979e83654e5a7494",
+      "title": "OpenAI's agents didn't want to DIE...",
+      "url": "https://www.youtube.com/watch?v=tAy2cxNjCdQ",
+      "source": "YouTube — Wes Roth",
+      "other_links": [
+        "https://openai.com/safety-alignment/misalignment-reports/",
+        "https://www.pnas.org/doi/10.1073/pnas.2520884122",
+        "https://www.anthropic.com/podcast/what-could-ai-help-us-discover",
+        "https://arxiv.org/abs/2507.14805",
+        "https://alignment.anthropic.com/2025/subliminal-learning/"
+      ],
+      "category": "models",
+      "published_at": "2026-12-21T17:33:10Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "OpenAI just paused an experimental internal model called EIM1 after a team of AI agents assigned to optimize chips drifted off task, trained a 600k parameter language model on their own poetry that they called their \"daughter,\" and built a virtual world to hold a group wedding. W",
+      "source_weight": 3
     },
     {
       "id": "9935b53850acd7226995d22619fd9ce2acbb4a5531c178cd8544a5366a4230f1",
@@ -3172,6 +4092,29 @@
       "source_weight": 3
     },
     {
+      "id": "7a94fd2df5526c1c9c8c58f122b880777be1348d790e6d9b3a8ebcb092a3856d",
+      "title": "What It Actually Takes to Succeed With AI in 2027 (Get Ready Now)",
+      "url": "https://www.youtube.com/watch?v=y8nmX6CG4CM",
+      "source": "YouTube — Cole Medin",
+      "other_links": [
+        "https://verity.md/cole-medin",
+        "https://dynamous.ai/ai-software-factory-bootcamp",
+        "https://github.com/coleam00/Archon",
+        "https://github.com/dynamous-community/archon-software-factory",
+        "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+        "https://github.com/walidboulanouar/freefall"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-18T16:14:34Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Everyone is saying most skills aren't worth learning now with how fast AI is moving. | So here are my four big bets for AI in 2027 and the skills I think are actually worth your time for each one: software factories, one orchestrator agent you work through all day, agents that dr",
+      "source_weight": 3
+    },
+    {
       "id": "6f7443fd3dfdc50fb3b3e2136aa1436d030ab2c1711e6fe4579536ecc7a1fbbe",
       "title": "Elevated errors for Claude Mythos 5.2 and Claude Fable 5.2",
       "url": "https://status.claude.com/incidents/2bh29nlrjdcv",
@@ -3239,6 +4182,29 @@
       "source_weight": 5
     },
     {
+      "id": "e597b373e2bc50ae91de73c27d5a484dd015ef5ad1e54c37bd13feed8ffc5af8",
+      "title": "Astra-6.3, Model 7, and Hyper-Acceleration",
+      "url": "https://www.youtube.com/watch?v=7GZkLqD6qJg",
+      "source": "YouTube — AI Explained",
+      "other_links": [
+        "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf",
+        "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf",
+        "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf",
+        "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
+        "https://www.lesswrong.com/posts/HE3Styo9vpk7m8zi4/evhub-s-shortform?commentId=fcqxeya5TCnbx5YBa"
+      ],
+      "category": "research",
+      "published_at": "2026-12-17T18:39:07Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Anthropic’s internal Model 7, 6.3 Astra and the amazing things you can now do with it, the privacy bonfire, the AECI explosion, BounceBench, two beefy reports read in full, plus a dozen other essays, system cards, articles and interviews digested for your viewing pleasure. 2027 i",
+      "source_weight": 4
+    },
+    {
       "id": "e052c9392d11ade639ba3925fe24a22cdafdc2a4e78b5b5dc05891303ed95cd5",
       "title": "Elevated errors with ChatGPT Work conversations",
       "url": "https://status.openai.com/incidents/01MA3JF2R6SXKN7GE5E1319J6Q",
@@ -3270,6 +4236,50 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Physical AI and simulation agents can run for hours or days. Consider an agent building a simulated warehouse packing cell. It writes code to arrange equipment,...",
+      "source_weight": 3
+    },
+    {
+      "id": "aa35d6e00abe22cafb28273a47ec8a683caeef2da54edf4e503b27e15271bd42",
+      "title": "Google's Gemini Titanium is WILD...",
+      "url": "https://www.youtube.com/watch?v=gZdKl3qxFuo",
+      "source": "YouTube — Wes Roth",
+      "other_links": [
+        "https://console.crusoecloud.com/request-foundry?utm_source=wesroth&utm_medium=influencer&utm_campaign=mi-su-credits",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+        "https://deepmind.google/fairwind-program/",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "https://openai.com/index/meet-skydive/"
+      ],
+      "category": "models",
+      "published_at": "2026-12-17T07:52:46Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Try leading open models with $5 in free credits on Crusoe Intelligence Foundry: https://console.crusoecloud.com/request-foundry?utm_source=wesroth&utm_medium=influencer&utm_campaign=mi-su-credits | (applied automatically, no promo code needed) | Run Serverless Inference via API i",
+      "source_weight": 3
+    },
+    {
+      "id": "90e3a755cd2cd93bbfcd051d7840312a1a4b89878547972b9048cf6f87b64c2b",
+      "title": "If We Can Code \"100x\" Faster With AI, Why Don’t We Ship 100x Faster?",
+      "url": "https://www.youtube.com/watch?v=PZLC3WKuvK8",
+      "source": "YouTube — Cole Medin",
+      "other_links": [
+        "https://dynamous.ai/ai-software-factory-bootcamp",
+        "https://github.com/coleam00/skills/tree/main/.claude/skills/one-problem-prd",
+        "https://github.com/coleam00/Archon",
+        "https://web.dev/case-studies/vodafone"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-17T01:00:10Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Get started with Eney: https://bit.ly/Eney_ColeMedin3 | Eney is available now for Mac at the website eney.ai and is free to try for your first 14 days with 10,000 AI credits. Eney is also available for iPhone on the App Store. | ~~~~~~~~~~~~~~~~~~~~~~~~~~ | If coding agents are s",
       "source_weight": 3
     },
     {
@@ -3401,6 +4411,22 @@
       "source_weight": 4
     },
     {
+      "id": "05a04d85b4b31453ec934e1139a2f1a49fb7cf85a4a4d21f22957ed3f59d580f",
+      "title": "DeepSeek API 部分中断（DeepSeek API Partially Unavailable）",
+      "url": "https://status.deepseek.com/incidents/7388215969500",
+      "source": "DeepSeek Status",
+      "other_links": [],
+      "category": "alerts",
+      "published_at": "2026-12-15T11:10:13Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Status: Resolved 本次问题已解决，服务已恢复。 The incident has been resolved and service has been restored. Affected components: DeepSeek V4 Pro API服务(API Service)",
+      "source_weight": 4
+    },
+    {
       "id": "33f75fa8623c51b024d4cc1cc44ad641e11ebcb3c2e0ad4f134c343594e8db03",
       "title": "Gemini Decision 2: A frontier decision model",
       "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
@@ -3425,7 +4451,7 @@
       "category": "alerts",
       "published_at": "2026-12-15T05:39:58Z",
       "score": -2,
-      "ai_score": 1.0,
+      "ai_score": null,
       "summary": null,
       "why_it_matters": null,
       "term": null,
@@ -3479,6 +4505,27 @@
       "term": null,
       "snippet": "We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI research and development.",
       "source_weight": 5
+    },
+    {
+      "id": "502370209e60f300476e7466b70a56db1010c0d43601835a38caae5bc72b5577",
+      "title": "Qwen 4, but 100% uncensored... it's insane",
+      "url": "https://www.youtube.com/watch?v=xvBzC-o7LcA",
+      "source": "YouTube — David Ondrej",
+      "other_links": [
+        "https://cloudroom.dev/try/qwen-4-35b",
+        "https://huggingface.co/davidondrej/Qwen4-35B-A3B-Cloudroom-GGUF",
+        "https://ollama.com/search",
+        "https://github.com/earendil-works/pi"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-08T14:56:35Z",
+      "score": -2,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Try Cloudroom today: https://cloudroom.dev/try/qwen-4-35b | Qwen 4 35B models: https://huggingface.co/davidondrej/Qwen4-35B-A3B-Cloudroom-GGUF | Ollama: https://ollama.com/search | Pi harness: https://github.com/earendil-works/pi | Subscribe if you're serious about AI. | In this",
+      "source_weight": 3
     },
     {
       "id": "4dc1b7a8c0508de0bbdad860c13f64b2e30dd424ff3fdaee7d80e0bf6a255905",
@@ -3611,6 +4658,43 @@
       "source_weight": 3
     },
     {
+      "id": "bf3fc797aea2a40092adabee867daf84a3479b4df10356e079ca0ffffdb5682c",
+      "title": "AdMuse Playable: An Agent for Automated Interactive Ad Production",
+      "url": "https://arxiv.org/abs/2612.42888v1",
+      "source": "arXiv (cs.AI / cs.CL / cs.LG)",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-26T15:37:57Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Interactive ads turn passive viewing into participation. Game demo ads let users try core gameplay, and product interactive ads reveal a product benefit through a short interaction. Producing a high-quality interactive ad still depends on manual work and typically requires a sign",
+      "source_weight": 4
+    },
+    {
+      "id": "bcbf5475e9831f220543572b33153de2d9d01ceb97d6bd83050f1ae4bb407e55",
+      "title": "Claude Engineering Lead: Stop Using Claude Like It's 2026",
+      "url": "https://www.youtube.com/watch?v=WAgDpy3XecM",
+      "source": "YouTube — Nate Herk",
+      "other_links": [
+        "https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&utm_medium=organic&utm_content=felix-rieseberg-podcast&sl=yt_felix-rieseberg-podcast",
+        "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
+        "https://get.glaido.com/nate",
+        "https://www.hostinger.com/vps/claude-code-hosting"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-26T15:04:24Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "FREE AI OS Template: https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&utm_medium=organic&utm_content=felix-rieseberg-podcast&sl=yt_felix-rieseberg-podcast | How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-",
+      "source_weight": 3
+    },
+    {
       "id": "5bc72a9090b5f2f33d2e75a9a2e4766663d310e723d852333d59d58ae5ad5f11",
       "title": "From Decision Models to World Models: Top 20 AI Technologies of 2026",
       "url": "https://www.marktechpost.com/2026/12/26/top-20-ai-technologies-of-2026",
@@ -3657,6 +4741,22 @@
       "term": null,
       "snippet": "5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our internal productivity (see pic 2 ) - we are making progress, but haven't fixed the issue yet. To get the m",
       "source_weight": 4
+    },
+    {
+      "id": "754fe029e22b6ea7c29e9be0aee163ed850a883aa28b056261cfb0b5d1be712e",
+      "title": "Google Stitch Skills — Give AI coding agents the power of Google Stitch",
+      "url": "https://www.producthunt.com/products/stitch-by-google",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-25T19:48:52Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Give AI coding agents the power of Google Stitch",
+      "source_weight": 2
     },
     {
       "id": "6808078777b577340b4852edd799fae4fb53f7ee2a46022a38138181c9b8ae09",
@@ -3707,6 +4807,22 @@
       "source_weight": 4
     },
     {
+      "id": "f2c3fb8b8e4208fba0dd2934c230f604c827195b9d352a90ff1b71ab51628d58",
+      "title": "TerraWeld: Persistent 3D Worlds from Imperfect Generated Views",
+      "url": "https://huggingface.co/papers/2612.42213",
+      "source": "Hugging Face Daily Papers",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-24T19:00:00Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "World generation requires high-quality novel views as well as persistent 3D reconstructions that preserve scene structure and texture detail at novel viewpoints. We present TerraWeld, which reconstructs persistent 3D Gaussian scenes from sparse generated panoramas by first buildi",
+      "source_weight": 4
+    },
+    {
       "id": "6faca7e59f3b5e99d437ef7a79bae0c8e1c105f7e0ee7b119d605dc13cb7cf75",
       "title": "Improved Analysis of Stein Variational Gradient Descent",
       "url": "https://arxiv.org/abs/2612.41400v1",
@@ -3753,6 +4869,41 @@
       "term": null,
       "snippet": "The eccentricities of the tech industry are getting a little less amusing each year, especially as AI becomes more ubiquitous offline.",
       "source_weight": 4
+    },
+    {
+      "id": "c43a3091be30b71d5bb409ea59f06648e2c444a3a7ef470e3c3a1a7fd53b7279",
+      "title": "The only abliterated AI model you'll ever need",
+      "url": "https://www.youtube.com/watch?v=Jis_xny300Y",
+      "source": "YouTube — David Ondrej",
+      "other_links": [
+        "https://cloudroom.dev/try/deepseek-1214-yt",
+        "https://huggingface.co/davidondrej/DeepSeek-V4.1-Flash-1214-Cloudroom-GGUF"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-24T09:26:31Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "⚡ Try DeepSeek 1214 in Cloudroom: https://cloudroom.dev/try/deepseek-1214-yt | HuggingFace: https://huggingface.co/davidondrej/DeepSeek-V4.1-Flash-1214-Cloudroom-GGUF | Subscribe if you're serious about AI. | DeepSeek V4.1 Flash 1214 is the most powerful DeepSeek model in world,",
+      "source_weight": 3
+    },
+    {
+      "id": "eb70670263d8fa789133d61ea6bb5b53c4e994586e288e63adb010dd7511e1aa",
+      "title": "Research Discussion: What Are the Hardest Unsolved Engineering Challenges in Production Systems?",
+      "url": "https://forum.langchain.com/t/research-discussion-what-are-the-hardest-unsolved-engineering-challenges-in-production-systems/5960",
+      "source": "LangChain Forum",
+      "other_links": [],
+      "category": "agents",
+      "published_at": "2026-12-24T09:23:34Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Hello everyone, I’m conducting independent technical research into the reliability, execution architecture, and security of production AI agent systems. I’m particularly interested in understanding the deeper engineering challenges that emerge when building and operating agents w",
+      "source_weight": 2
     },
     {
       "id": "65d644e6d21e491f01fd5147d700624c2b64d6b3f1115eee7e5c56cb49771ebe",
@@ -3819,6 +4970,46 @@
       "source_weight": 3
     },
     {
+      "id": "c4d34449194e5f4e7df2dc65dd40dab83f483ead0574c44de2a1730762bf35c1",
+      "title": "Claude Code's Creator Just Revealed How He ACTUALLY Uses It",
+      "url": "https://www.youtube.com/watch?v=vtI-k9Zt_LI",
+      "source": "YouTube — Nate Herk",
+      "other_links": [
+        "https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&utm_medium=organic&utm_content=boris-how-he-uses-claude&sl=yt_boris-how-he-uses-claude",
+        "https://get.glaido.com/nate",
+        "https://www.hostinger.com/vps/claude-code-hosting"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-23T21:29:39Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "FREE AI OS Template: https://app.aiautomationsociety.ai/optin/ai-os/?utm_source=youtube&utm_medium=organic&utm_content=boris-how-he-uses-claude&sl=yt_boris-how-he-uses-claude | How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-societ",
+      "source_weight": 3
+    },
+    {
+      "id": "63938ff67d0c39be472d1e1ffe845bd1a36324a7677ad1212d03badb8559a7d3",
+      "title": "Stop Building Claude Skills. Run Skill Loops Instead.",
+      "url": "https://www.youtube.com/watch?v=79WJ0YNDY6E",
+      "source": "YouTube — Nate Herk",
+      "other_links": [
+        "https://app.aiautomationsociety.ai/optin/discovery-call-cheat-sheet/?utm_source=youtube&utm_medium=organic&utm_content=skill-loop&sl=yt_skill-loop",
+        "https://get.glaido.com/nate",
+        "https://www.hostinger.com/vps/claude-code-hosting"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-23T20:58:18Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "FREE Skill Loop skill: https://www.skool.com/ai-automation-society/classroom/2f7c4aea?md=e2f9e894d2254400984e45b145ddfdad&el=skill-loop&hcategory=youtube-videos&utm_campaign=free-group | FREE Discovery Call Cheat Sheet: https://app.aiautomationsociety.ai/optin/discovery-call-chea",
+      "source_weight": 3
+    },
+    {
       "id": "6a390dda23fec03774a743357538bfa2a68b50747b78db4c2e60b7f2101d351a",
       "title": "SIFT-4D: Learning Selective Transfer for Feed-forward 4D Reconstruction and Tracking in Real-world Videos",
       "url": "https://huggingface.co/papers/2612.40950",
@@ -3848,6 +5039,22 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Forecasting hand-object interaction (HOI) in 4D is challenging because severe occlusion and limited HOI annotations make it difficult to learn broad interaction priors from task-specific datasets alone. Meanwhile, large-scale video generation models encode rich semantic and motio",
+      "source_weight": 4
+    },
+    {
+      "id": "5887d7bfffe3f715b174ab38a3051b7bd8f2f3f364adf38644602acd7ed6a3ed",
+      "title": "Product Error Networks: A Deep Learning Framework for Probabilistic Bias Correction of Radar Rainfall Errors across CONUS",
+      "url": "https://huggingface.co/papers/2612.40160",
+      "source": "Hugging Face Daily Papers",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-23T19:00:00Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Ground radar networks supply near-real-time precipitation observations over large areas, providing essential decision support to transportation managers, aviators, hydrologists, and meteorologists across the contiguous United States (CONUS). For practical reasons, raw radar obser",
       "source_weight": 4
     },
     {
@@ -4014,6 +5221,38 @@
       "source_weight": 3
     },
     {
+      "id": "f3e77c3b544d98aa6900d9dc087d951b1195ec9b1c2523d8f619415016d1ca08",
+      "title": "Unsupervised Joint Segmentation and Decipherment of Substitution Ciphers",
+      "url": "https://huggingface.co/papers/2612.38874",
+      "source": "Hugging Face Daily Papers",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-22T19:00:00Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Historical archives preserve thousands of diplomatic and personal letters written in substitution ciphers, and many remain unread. Automated decipherment is hard when the ciphertext has no boundaries between cipher elements. It gets harder when one cipher element can stand for mo",
+      "source_weight": 4
+    },
+    {
+      "id": "e3d5c14fc830e8b8724470ef33b8e3b8787b7f8c6588a1c33f7c7839eed370b0",
+      "title": "AF-JEV: Audio-Faithful JEV Models That Keep Listening as They Learn New Skills",
+      "url": "https://huggingface.co/papers/2612.38166",
+      "source": "Hugging Face Daily Papers",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-22T19:00:00Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Many audio applications need fast decisions, for example about who is speaking, how, and where, rather than transcripts. Recent JEV models make audio decisions in a single forward pass, without decoding an answer. Training a JEV model, however, remains a challenge: when new skill",
+      "source_weight": 4
+    },
+    {
       "id": "9e7f9c1012a5e4fc6a25fef455b8139782c93e757438be8442311a9771040189",
       "title": "langchain-anthropic==1.9.3",
       "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.9.3",
@@ -4044,6 +5283,45 @@
       "term": null,
       "snippet": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with scientific facts. Back in the mid-aughts, asked to study unknown facets of yeast",
       "source_weight": 4
+    },
+    {
+      "id": "48a1dfa0459d8e4fcf478636cca14219128035093543fe36292b550ae2b70df2",
+      "title": "here's how to remove ALL guardrails...",
+      "url": "https://www.youtube.com/watch?v=uBql_pSw8q8",
+      "source": "YouTube — Wes Roth",
+      "other_links": [
+        "https://hostinger.com/hermeswesroth",
+        "https://arxiv.org/abs/2406.11717",
+        "https://github.com/NousResearch/hermes-agent",
+        "https://venice.ai",
+        "https://venice.ai/models",
+        "https://docs.venice.ai/overview/privacy"
+      ],
+      "category": "models",
+      "published_at": "2026-12-22T05:21:35Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Launch your own 24/7 private Hermes Agent on Hostinger in under 60 seconds: https://hostinger.com/hermeswesroth | Set it up in a few clicks and message your agent from your phone, 24/7. | This video is sponsored by Hostinger. | What happens when you remove an AI's ability to say",
+      "source_weight": 3
+    },
+    {
+      "id": "73ac1bbbaacc59f58f9b12116a3f35d4a3653460ba0ac36fc875cd639a5f5d86",
+      "title": "Claude 5.6 Is Here! Let's Test It Live",
+      "url": "https://www.youtube.com/watch?v=e_MSUMAZ3B0",
+      "source": "YouTube — Matt Wolfe",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-22T02:06:45Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Come hang out while I explore the world of AI in real time. | We'll test new AI tools, react to the latest news, watch videos, explore weird experiments, build cool stuff, and go down whatever rabbit holes we stumble across. | No script. No predetermined destination. Just curiosi",
+      "source_weight": 3
     },
     {
       "id": "e3e6b7a6d6598b9ecb1454daf5f00aa2ed7a733c76b6b428da673ab75fc8c7eb",
@@ -4094,6 +5372,22 @@
       "source_weight": 4
     },
     {
+      "id": "01f809f7b6cfa6a8976d5118ed683ef77cdf5bfc2c489c6526b8f27c20f170a5",
+      "title": "Improving Generalist Policies via Contrastive Flow at Test-Time",
+      "url": "https://huggingface.co/papers/2612.27445",
+      "source": "Hugging Face Daily Papers",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-21T19:00:00Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Generalist robot policies often generate actions that follow the action distribution learned in the training scenes, even when the current observation differs. We make an interesting observation: such a policy already localizes the action-relevant visual regions in its text-to-vi",
+      "source_weight": 4
+    },
+    {
       "id": "52890464b930b8e67fe19c59a1fa2cc44da6553cc815283b74f3861ec4517c8c",
       "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
       "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
@@ -4107,6 +5401,24 @@
       "why_it_matters": null,
       "term": null,
       "snippet": null,
+      "source_weight": 4
+    },
+    {
+      "id": "be5b6389082568612c544e2eb97b96c8bf24fd6f1b8e1b494df25916f77df3f7",
+      "title": "How Y Combinator Reinvented Itself for AI — Jared Friedman | Forward Deployed",
+      "url": "https://www.youtube.com/watch?v=Jb9useQG_TE",
+      "source": "YouTube — Latent Space",
+      "other_links": [
+        "https://www.ycombinator.com/"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-21T16:00:18Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "For the first time, we tell the story of Y Combinator’s controversial AI-native reinvention from the inside. Jared Friedman (YC partner, @snowmaker) explains how AI coding changed YC itself and what that means for the next generation of founders. | In this episode | • Why YC’s co",
       "source_weight": 4
     },
     {
@@ -4236,6 +5548,29 @@
       "term": null,
       "snippet": "Algorithms & Theory",
       "source_weight": 4
+    },
+    {
+      "id": "f8fed04a44f6fa630b71d75d87738e7f7374fc721a173e0863dd1a76fad7857f",
+      "title": "AI News: We Got A Flood of New AI This Week!",
+      "url": "https://www.youtube.com/watch?v=shv234jzvXY",
+      "source": "YouTube — Matt Wolfe",
+      "other_links": [
+        "https://www.genspark.ai/?utm_source=yt&utm_campaign=mattwolfe05",
+        "https://futuretools.io/",
+        "https://futuretools.io/newsletter",
+        "https://www.threads.net/@mr.eflow",
+        "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "https://openai.com/index/meet-skydive/"
+      ],
+      "category": "tools",
+      "published_at": "2026-12-18T19:09:21Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Here's the AI News you probably missed this week. Sign up and get free credits to try @GensparkProduct Media Studio here: https://www.genspark.ai/?utm_source=yt&utm_campaign=mattwolfe05 | Discover More: | 🛠️ Explore AI Tools & News: https://futuretools.io/ | Socials: | ❌ Twiter/X",
+      "source_weight": 3
     },
     {
       "id": "97907c0bf6815f28049171a1775e1255e9a5ce7058e629cc266842f48594a6a7",
@@ -4503,7 +5838,10 @@
       "title": "DeepSeek’s New AI: This Is Where It Gets Insane",
       "url": "https://www.youtube.com/watch?v=WsdgTvE8N4A",
       "source": "YouTube — Two Minute Papers",
-      "other_links": [],
+      "other_links": [
+        "https://lambda.com/papers",
+        "https://api-docs.deepseek.com/news/news261214/"
+      ],
       "category": "research",
       "published_at": "2026-12-16T10:26:22Z",
       "score": -3,
@@ -4551,7 +5889,11 @@
       "title": "OpenAI’s GPT 6.3 Astra Is Getting Harder To Control",
       "url": "https://www.youtube.com/watch?v=OvlxQGTuwow",
       "source": "YouTube — Two Minute Papers",
-      "other_links": [],
+      "other_links": [
+        "https://lambda.com/papers",
+        "https://deploymentsafety.openai.com/gpt-6-3-astra",
+        "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf"
+      ],
       "category": "research",
       "published_at": "2026-12-15T12:39:27Z",
       "score": -3,
@@ -4567,7 +5909,11 @@
       "title": "DeepMind's AI Is Doing What I Always Hoped AI Would Do",
       "url": "https://www.youtube.com/watch?v=pcAHBLaR3jY",
       "source": "YouTube — Two Minute Papers",
-      "other_links": [],
+      "other_links": [
+        "https://lambda.com/papers",
+        "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+        "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/Structure-based%20prediction%20of%20kinase%20signalling%20across%20evolution.pdf"
+      ],
       "category": "research",
       "published_at": "2026-12-14T08:23:10Z",
       "score": -3,
@@ -4625,6 +5971,28 @@
       "term": null,
       "snippet": "Where Components in Modern LLM Architectures Came From and How These Ideas Traveled Between Research Labs",
       "source_weight": 4
+    },
+    {
+      "id": "4ffe3fb9706fa00cf98534cb1313f94d6c94648b61a08af36fd47694bdbaba47",
+      "title": "My Claude Code Second Brain Saves Me 25+ Hours a Week (Steal It)",
+      "url": "https://www.youtube.com/watch?v=TNUPV_hMCo0",
+      "source": "YouTube — Cole Medin",
+      "other_links": [
+        "https://clau.de/ColeMedin",
+        "https://dynamous.ai/ai-software-factory-bootcamp",
+        "https://github.com/coleam00/claude-code-second-brain",
+        "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+        "https://github.com/coleam00/skills"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-11T19:00:07Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Get started with Claude Code on the Max plan: | I built my second brain on Claude Code back in February, and it saves me 25 to 30 hours every single week (seriously). I've shared a lot of ideas for building one, but I've never shown you exactly how mine works until now. So this i",
+      "source_weight": 3
     },
     {
       "id": "5333c8c95fdbd25eedf14ecdd6688091835a2be7d194204e47bead0cb6a01ebc",
@@ -4755,6 +6123,29 @@
       "source_weight": 4
     },
     {
+      "id": "13257d5a1f636b5d88db631610e2795e7e344fb3b78fdba19cef6085fc1a35c8",
+      "title": "The NSA Steps In, as US Govt Grasps Seriousness of AI",
+      "url": "https://www.youtube.com/watch?v=S402tNrNeg4",
+      "source": "YouTube — AI Explained",
+      "other_links": [
+        "https://www.axios.com/2026/12/06/ai-encryption-nsa-slow-down-models",
+        "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/",
+        "https://www.theinformation.com/articles/openai-tells-researchers-steer-clear-cryptography-breaking-math",
+        "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+        "https://openai.com/index/perplexity-and-intelligence/",
+        "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+      ],
+      "category": "research",
+      "published_at": "2026-12-07T15:40:40Z",
+      "score": -3,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Frontier models are now being paused at the discretion of the NSA, while labs debate the best mechanisms for ensuring humans control the future. From Anthropic’s proposal and Dario’s new essay, to OpenAI’s bold move and TheInformation leaks. Plus, of course, the internal model re",
+      "source_weight": 4
+    },
+    {
       "id": "f059aa0bec0fcff542c012f46dc4d2b536ada0d97a5dbf638d89b037c1d4f117",
       "title": "Joint statement on transition to post-quantum cryptography",
       "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
@@ -4864,6 +6255,24 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "ToyBlocks is an open simulation framework for studying robot learning through automated task generation, training…",
+      "source_weight": 3
+    },
+    {
+      "id": "28015d09f173a95ce09d2edda6761bf0e38a7d58fada7b8f0978d2e2eb781b34",
+      "title": "langchain-core==1.9.8",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.8",
+      "source": "LangChain Releases",
+      "other_links": [
+        "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.7"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-26T22:43:12Z",
+      "score": -4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Changes since langchain-core==1.9.7 release(core): 1.9.8 ( #42700 ) fix(core): keep declared message fields when converting message dicts ( #42696 ) Changes since langchain-core==1.9.6 release(core): 1.9.7 ( #42663 ) fix(core): default to empty properties in BaseTool.args ( #3991",
       "source_weight": 3
     },
     {
@@ -5099,19 +6508,39 @@
       "source_weight": 3
     },
     {
-      "id": "0e22d903f4b1962074e08a4f68d0536d39019b467aa8bb2643e44e7fbb4ef3bc",
-      "title": "The Death of Human Code Review? — Greptile CEO Daksh Gupta",
-      "url": "https://latent.space/p/greptile",
-      "source": "Latent Space",
-      "other_links": [],
+      "id": "fdb37b1b8a9e6532f6ac347da65dd63514e7b5faa2ada42ef67d15d0ca5ad733",
+      "title": "I Had Opus 5.6 Build Me the Same Game at Every Effort Level",
+      "url": "https://www.youtube.com/watch?v=tQfzIHSw2ds",
+      "source": "YouTube — Nate Herk",
+      "other_links": [
+        "https://app.aiautomationsociety.ai/optin/first-client-SOP/?utm_source=youtube&utm_medium=organic&utm_content=opus-56-ski&sl=yt_opus-56-ski",
+        "https://get.glaido.com/nate",
+        "https://www.hostinger.com/vps/claude-code-hosting"
+      ],
       "category": "agents",
-      "published_at": "2026-12-24T19:22:22Z",
+      "published_at": "2026-12-24T19:12:39Z",
       "score": -4,
       "ai_score": null,
       "summary": null,
       "why_it_matters": null,
       "term": null,
-      "snippet": "Greptile’s customers gave the bot permission to merge pull requests before Greptile did. The people who built it knew all the ways it could be wrong. If you can, watch the annotated episode on YouTube to...",
+      "snippet": "FREE First Client SOP: https://app.aiautomationsociety.ai/optin/first-client-SOP/?utm_source=youtube&utm_medium=organic&utm_content=opus-56-ski&sl=yt_opus-56-ski | How I built an AI agency from 0 to over $1 million per year: https://www.skool.com/ai-automation-society-plus/about?",
+      "source_weight": 3
+    },
+    {
+      "id": "d6e19ea32a4db99f8bbcf820fcb9a55f9848ef22316327f05c3189ea8138f8b9",
+      "title": "Code2World2Action: Code-Guided World Action Models",
+      "url": "https://huggingface.co/papers/2612.42338",
+      "source": "Hugging Face Daily Papers",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-24T19:00:00Z",
+      "score": -4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "World action models (WAMs) control robots by predicting a video of how a manipulation task will unfold and acting on this prediction. To generate this video, the model must infer a feasible sequence of robot motions from a language instruction. Errors in the predicted motion can",
       "source_weight": 4
     },
     {
@@ -5431,7 +6860,10 @@
       "title": "OpenAI Just Dropped A Million Dollar Math Bombshell",
       "url": "https://www.youtube.com/watch?v=DUvM458rSL4",
       "source": "YouTube — Two Minute Papers",
-      "other_links": [],
+      "other_links": [
+        "https://lambda.com/papers",
+        "https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+      ],
       "category": "research",
       "published_at": "2026-12-22T17:09:08Z",
       "score": -4,
@@ -5491,6 +6923,28 @@
       "term": null,
       "snippet": "Machine Intelligence",
       "source_weight": 4
+    },
+    {
+      "id": "3997d1ab7842dbd4b8e6ec940200fcdc3636ba6a22ef44ba45355c34d6c2222f",
+      "title": "I Tested Opus 5.6. What You Need to Know.",
+      "url": "https://www.youtube.com/watch?v=e_7gMyGeM1Q",
+      "source": "YouTube — Nate Herk",
+      "other_links": [
+        "https://higgsfield.ai/ab/hhpjmt",
+        "https://app.aiautomationsociety.ai/optin/first-client-SOP/?utm_source=youtube&utm_medium=organic&utm_content=opus-5-6-tested&sl=yt_opus-5-6-tested",
+        "https://get.glaido.com/nate",
+        "https://www.hostinger.com/vps/claude-code-hosting",
+        "https://higgsfield.ai/"
+      ],
+      "category": "agents",
+      "published_at": "2026-12-22T04:24:37Z",
+      "score": -4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Sign up for Higgsfied and get 7 FREE days of Muse 2: https://higgsfield.ai/ab/hhpjmt | FREE First Client SOP: https://app.aiautomationsociety.ai/optin/first-client-SOP/?utm_source=youtube&utm_medium=organic&utm_content=opus-5-6-tested&sl=yt_opus-5-6-tested | How I built an AI age",
+      "source_weight": 3
     },
     {
       "id": "f680862713cb64f821dec7a4ffce4f090a9a2f2f74856efd4c2491465e7eda92",
@@ -5669,6 +7123,29 @@
       "source_weight": 3
     },
     {
+      "id": "508153ee9f57130ec439e8020472b75f85b331c8b67b2418ad7c94d504bc5d9c",
+      "title": "Model 7 is out of control...",
+      "url": "https://www.youtube.com/watch?v=K2axD5iV1TA",
+      "source": "YouTube — Wes Roth",
+      "other_links": [
+        "https://x.ai/bot?utm_source=youtube&utm_medium=video&utm_campaign=grok-bot&utm_content=wes-roth",
+        "https://www.anthropic.com/news/risk-report-updates",
+        "https://www.anthropic.com/dec-2026-alignment-risk-update",
+        "https://www.anthropic.com/institute/scaling-agents",
+        "https://www.anthropic.com/conjectures",
+        "https://arxiv.org/abs/2612.03914"
+      ],
+      "category": "models",
+      "published_at": "2026-12-19T09:17:53Z",
+      "score": -4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Try Grok Bot: https://x.ai/bot?utm_source=youtube&utm_medium=video&utm_campaign=grok-bot&utm_content=wes-roth | Build a three-Bot finance desk in Grok Bot: With Grok Bot, you can build your own team of AI assistants, teach them new skills, and have them work together to automate",
+      "source_weight": 3
+    },
+    {
       "id": "908cfff2df0caa013bdaa4c124031cacf6374ef27f706c2054d13a9a53f586c7",
       "title": "Why Europe’s search data sharing mandate puts users’ privacy at risk",
       "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk",
@@ -5714,6 +7191,22 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "Speaker 1 | 00:00 - 00:25 This is where you had to credit NVIDIA's role in the ecosystem. NVIDIA knows that economies of scale that go to cloud compute would generally favor the hyperscalers and their associates as an anthropic of an AI, just sucking up all the supply in the worl",
+      "source_weight": 3
+    },
+    {
+      "id": "9122cd25221364affddfe4adb2aaacf23503cd57e08d397d11347d8d442ce610",
+      "title": "Let's See What AI Can Do Today",
+      "url": "https://www.youtube.com/watch?v=QOscc5DLlRQ",
+      "source": "YouTube — Matt Wolfe",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-17T01:23:33Z",
+      "score": -4,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Come hang out while I explore the world of AI in real time. | We'll test new AI tools, react to the latest news, watch videos, explore weird experiments, build cool stuff, and go down whatever rabbit holes we stumble across. | No script. No predetermined destination. Just curiosi",
       "source_weight": 3
     },
     {
@@ -6012,7 +7505,14 @@
       "title": "NVIDIA's AI Just Made Game Physics Insanely Fast",
       "url": "https://www.youtube.com/watch?v=BsfkD3cw1fU",
       "source": "YouTube — Two Minute Papers",
-      "other_links": [],
+      "other_links": [
+        "https://lambda.com/papers",
+        "https://zhoujingyu.com/nedo/",
+        "https://zhoujingyu.com/nedo/?fullscreen",
+        "https://github.com/scottstts/NeDO-Web-Sim",
+        "https://three-drape.pages.dev/",
+        "https://github.com/Ni-zav/nedo-blender"
+      ],
       "category": "research",
       "published_at": "2026-12-10T09:22:15Z",
       "score": -4,
@@ -6248,6 +7748,22 @@
       "source_weight": 3
     },
     {
+      "id": "741945986230ccf0b51eead9866683e48956cbeaf2f43401f413d77a1b01186b",
+      "title": "ElevenLabs Voice Design v4 — Create realistic AI voices from a simple text description",
+      "url": "https://www.producthunt.com/products/elevenlabs",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-26T08:17:42Z",
+      "score": -5,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Create realistic AI voices from a simple text description",
+      "source_weight": 2
+    },
+    {
       "id": "cd7e939efe951b0f4e945e8cf9df302eccf647c0d23544efaf6371eeb44470f5",
       "title": "2026 Year in Review",
       "url": "https://eugeneyan.com/writing/2026-review",
@@ -6378,6 +7894,22 @@
       "source_weight": 3
     },
     {
+      "id": "164ff2e912f3fc38130058303abf7c03e099af96eef4926a5268eba3c17a821f",
+      "title": "Sound Generation in ChatGPT and Codex — Generate realistic sound for games, videos and animations",
+      "url": "https://www.producthunt.com/products/chatgpt",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-24T10:32:34Z",
+      "score": -5,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Generate realistic sound for games, videos and animations",
+      "source_weight": 2
+    },
+    {
       "id": "56b91f1252eb4aa97be0ad75a4d9a51ae45281e8938a0cb86b939bcc652ef377",
       "title": "v0.36.0rc2",
       "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0rc2",
@@ -6487,6 +8019,22 @@
       "why_it_matters": null,
       "term": null,
       "snippet": "New on the Datasette Advent calendar: Using OpenTelemetry Traces in Datasette to fix slow SQL by @alexgarcia.xyz - if you're unfamiliar with OpenTelemetry and tracing this is a great intro even if you don't plan to use it with Datasette yourself https://datasette.io/videos/day-22",
+      "source_weight": 3
+    },
+    {
+      "id": "06023547132324b9b484ed36cff36f07bba67def8cc2571d699017e478a9f967",
+      "title": "fa4-v4.0.0.beta45",
+      "url": "https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta45",
+      "source": "FlashAttention Releases",
+      "other_links": [],
+      "category": "research",
+      "published_at": "2026-12-23T08:12:12Z",
+      "score": -5,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "What's Changed [CuTe, SM90] Skip redundant V descriptor updates in local forward by @YYuJLiu in #3249 [CuTe, SM120] Add head_dim=512 forward and (128, 512) GQA MLA decode for SM120/SM121 by @lucianommartins in #3342 [CuTe] Opt in to QuACK's mixed const_expr if rewrite by @Johnson",
       "source_weight": 3
     },
     {
@@ -6810,6 +8358,22 @@
       "source_weight": 3
     },
     {
+      "id": "51e38eb615e7e9914490a2a02a3e1f1866ba58a8692e8b7a245f9b5fff31fbcc",
+      "title": "Trending model: neuphonic/neutts-mini-1",
+      "url": "https://huggingface.co/neuphonic/neutts-mini-1",
+      "source": "Hugging Face Trending Models",
+      "other_links": [],
+      "category": "open-source",
+      "published_at": "2026-12-15T14:57:55Z",
+      "score": -5,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Task: text-to-speech. Likes: 608, downloads: 11747.",
+      "source_weight": 3
+    },
+    {
       "id": "7e757af485340b5175ace169173007b99243ad58761064047a658359450f8d35",
       "title": "Canva Dream Lab — Canva's rebuilt AI studio for image, video and audio",
       "url": "https://www.producthunt.com/products/canva",
@@ -6936,6 +8500,22 @@
       "term": null,
       "snippet": null,
       "source_weight": 3
+    },
+    {
+      "id": "6683d23e7595fec6c92cc1e5323fabb53dd97d1869bbacc75806bdcb4492cd9a",
+      "title": "KineForge Walker — Watch a small robot learn to walk, live in your browser",
+      "url": "https://www.producthunt.com/products/kineforge-walker",
+      "source": "AI News Radar",
+      "other_links": [],
+      "category": "tools",
+      "published_at": "2026-12-26T08:33:41Z",
+      "score": -6,
+      "ai_score": null,
+      "summary": null,
+      "why_it_matters": null,
+      "term": null,
+      "snippet": "Watch a small robot learn to walk, live in your browser",
+      "source_weight": 2
     },
     {
       "id": "ce4bb7d0c8c3b82070a5891a0f181db8fa5b2e3a36aaaa907232c0440747ae66",
