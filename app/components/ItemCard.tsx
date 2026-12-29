@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  Image,
   Pressable,
   Share,
   StyleSheet,
@@ -15,7 +16,7 @@ import {
   formatRelativeTime,
 } from '@/lib/schema';
 import { useFeed } from '@/lib/FeedContext';
-import { openArticleInApp } from '@/lib/personalization';
+import { getYouTubeThumbnailUrl, openArticleInApp } from '@/lib/personalization';
 import { DS, sourceInitials, sourceMarkStyle } from '@/lib/theme';
 
 export function ItemCard({ item }: { item: FeedItem }) {
@@ -31,6 +32,7 @@ export function ItemCard({ item }: { item: FeedItem }) {
     item.source.toLowerCase().startsWith('youtube') ||
     domain.includes('youtube.com') ||
     domain === 'youtu.be';
+  const thumbUrl = isVideo ? getYouTubeThumbnailUrl(item.url) : null;
   const hasAiSummary = Boolean(item.summary);
   const highSignal = item.ai_score !== null && item.ai_score >= 7;
 
@@ -100,12 +102,21 @@ export function ItemCard({ item }: { item: FeedItem }) {
         {item.title}
       </Text>
 
+      {thumbUrl ? (
+        <Image
+          source={{ uri: thumbUrl }}
+          style={styles.videoThumb}
+          resizeMode="cover"
+          accessibilityLabel={`Thumbnail for ${item.title}`}
+        />
+      ) : null}
+
       {preview ? (
         <Text
           style={[styles.body, !hasAiSummary && styles.bodyMuted]}
           numberOfLines={3}
         >
-          {preview}
+          {preview.replace(/\n+/g, ' · ')}
         </Text>
       ) : null}
 
@@ -340,6 +351,14 @@ const styles = StyleSheet.create({
   },
   headlineRead: {
     color: DS.quietChrome,
+  },
+  videoThumb: {
+    width: '100%',
+    aspectRatio: 16 / 9,
+    backgroundColor: DS.surface,
+    marginBottom: 12,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: DS.chrome,
   },
   body: {
     color: '#D4D4D4',

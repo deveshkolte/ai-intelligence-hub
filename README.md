@@ -2,7 +2,7 @@
 
 [![Update AI Intelligence Feed](https://github.com/deveshkolte/ai-intelligence-hub/actions/workflows/update-feed.yml/badge.svg)](https://github.com/deveshkolte/ai-intelligence-hub/actions/workflows/update-feed.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/pytest-62%20passed-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/pytest-65%20passed-brightgreen.svg)](tests/)
 [![Feed](https://img.shields.io/badge/feed.json-Schema%20v1-D304C7.svg)](https://deveshkolte.github.io/ai-intelligence-hub/feed.json)
 
 A free, zero-server **AI news aggregator, LLM triage pipeline, and Expo Android reader app**. Collects from **83 zero-auth sources** (official AI labs, daily news outlets, GitHub Releases, arXiv, Hugging Face, Hacker News, Lobsters, Bluesky, 12 active AI YouTube channels + 5 CDN-backed AI podcasts, real-time AI status feeds, and model deprecation pages), deduplicates across 4 layers, batch-scores under per-provider free-tier daily budgets (**Groq `80/day` + OpenRouter `40/day`**), and publishes a static Schema v1 `feed.json` on GitHub Pages.
@@ -56,7 +56,7 @@ A free, zero-server **AI news aggregator, LLM triage pipeline, and Expo Android 
 - **Research & community:** arXiv (`cs.AI`, `cs.CL`, `cs.LG` with `3s` delay), Hugging Face Daily Papers & Trending Models, Hacker News (`min_points: 30`), Lobsters (`ai`, `ml`), Bluesky native RSS, Discourse forums (keyword + exclusion filtered), Latent Space, The Decoder, Ben's Bites, and `follow-builders` X/podcast digests.
 - **Structured deprecation alerts:** Header-aware HTML table parser for **Groq**, **OpenAI**, and **Anthropic** deprecation tables + **OpenAI Status RSS**. Alerts are locked strictly to official sources (zero random news pollution).
 - **Per-provider free-tier LLM budget:** Batch scores `5` items per request (`~16 reqs/run`). Tracks `groq` (`80/day`) and `openrouter` (`40/day`) separately in `state.json` — automatically switching to OpenRouter `liquid/lfm-3-1.7b:free` when Groq hits its cap.
-- **Security & reliability:** Untrusted article text prompt guard, strict JSON validation (`response_format: json_object` with HTTP 400 fallback), `http/https`-only URL enforcement, HTML stripped before export, SHA-pinned GitHub Actions, and `pytest` gate (**62 unit tests**).
+- **Security & reliability:** Untrusted article text prompt guard, strict JSON validation (`response_format: json_object` with HTTP 400 fallback), `http/https`-only URL enforcement, HTML stripped before export, SHA-pinned GitHub Actions, and `pytest` gate (**65 unit tests**).
 
 ### Android App (`app/`)
 - **Poster-editorial OLED dark UI:** High-contrast `#000000` canvas, `#FCFCFC` ink, flat `#D304C7` fuchsia / `#7638FB` violet / `#B588FE` lilac accents, square geometry, crisp `Ionicons`, haptics, skeleton loading.
@@ -78,7 +78,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 pip install --no-deps -e .
 
-pytest                             # 62 passing unit tests
+pytest                             # 65 passing unit tests
 python -m pipeline.run --dry-run   # fetch + dedupe + rank without LLM calls
 ```
 
@@ -145,7 +145,7 @@ Allowed categories: `models`, `research`, `agents`, `tools`, `open-source`, `bus
 
 ```text
 pipeline/     Python aggregation, deduplication, LLM scoring, export, and diagnostics
-tests/        62 pytest unit tests covering parsing, dedupe, budgets, fallback, and schema
+tests/        65 pytest unit tests covering parsing, dedupe, budgets, fallback, and schema
 app/          Expo SDK 58 + TypeScript + Expo Router Android reader app
 scripts/      Optional local MacBook runner for Altimis/Scweet
 .github/      SHA-pinned Actions workflow (test -> data branch -> GitHub Pages)

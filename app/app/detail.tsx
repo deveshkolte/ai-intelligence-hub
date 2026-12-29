@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  Image,
   Pressable,
   ScrollView,
   Share,
@@ -11,7 +12,11 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useLocalSearchParams } from 'expo-router';
 import { useFeed } from '@/lib/FeedContext';
-import { openArticleInApp, parseTermCard } from '@/lib/personalization';
+import {
+  getYouTubeThumbnailUrl,
+  openArticleInApp,
+  parseTermCard,
+} from '@/lib/personalization';
 import { extractDomain, formatFullDate } from '@/lib/schema';
 import { DS, sourceInitials, sourceMarkStyle } from '@/lib/theme';
 import { EmptyView } from '@/components/StateBanner';
@@ -61,6 +66,7 @@ export default function DetailScreen() {
     item.source.toLowerCase().startsWith('youtube') ||
     domain.includes('youtube.com') ||
     domain === 'youtu.be';
+  const thumbUrl = isVideo ? getYouTubeThumbnailUrl(item.url) : null;
   const mark = sourceMarkStyle(item.source);
   const provenance = item.summary
     ? item.summary.toLowerCase().includes('headline only')
@@ -121,6 +127,20 @@ export default function DetailScreen() {
       </View>
 
       {/* Primary flat fuchsia slab CTA */}
+      {thumbUrl ? (
+        <Pressable
+          onPress={() => openArticleInApp(item.url)}
+          accessibilityRole="button"
+          accessibilityLabel={`Watch ${item.title} on YouTube`}
+        >
+          <Image
+            source={{ uri: thumbUrl }}
+            style={styles.heroThumb}
+            resizeMode="cover"
+          />
+        </Pressable>
+      ) : null}
+
       <Pressable
         onPress={() => openArticleInApp(item.url)}
         style={styles.primarySlab}
@@ -352,6 +372,13 @@ const styles = StyleSheet.create({
     color: DS.mutedChrome,
     fontSize: 12,
     fontWeight: '400',
+  },
+  heroThumb: {
+    width: '100%',
+    aspectRatio: 16 / 9,
+    backgroundColor: DS.surface,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: DS.chrome,
   },
   primarySlab: {
     flexDirection: 'row',

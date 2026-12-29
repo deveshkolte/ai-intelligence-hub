@@ -278,10 +278,40 @@ export function pickWeeklyDigest(
   return picked;
 }
 
+const YT_VIDEO_ID_RE =
+  /(?:youtube\.com\/watch\?[^\s]*v=|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[&#?/]|$)/i;
+
+export function getYouTubeVideoId(url: string): string | null {
+  if (!url) return null;
+  const match = YT_VIDEO_ID_RE.exec(url.trim());
+  return match ? match[1] : null;
+}
+
+export function getYouTubeThumbnailUrl(url: string): string | null {
+  const id = getYouTubeVideoId(url);
+  return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
+}
+
+export function isYouTubeUrl(url: string): boolean {
+  return Boolean(getYouTubeVideoId(url));
+}
+
 export async function openArticleInApp(url: string): Promise<void> {
   if (!isSafeHttpUrl(url)) {
     Alert.alert('Blocked link', 'Only http:// and https:// links are allowed.');
     return;
+  }
+  // Open YouTube links natively so Android hands off to the YouTube app instead of Chrome tabs.
+  if (isYouTubeUrl(url)) {
+    try {
+      const ok = await Linking.canOpenURL(url);
+      if (ok) {
+        await Linking.openURL(url);
+        return;
+      }
+    } catch {
+      // Fall through to in-app browser.
+    }
   }
   try {
     await WebBrowser.openBrowserAsync(url, {
