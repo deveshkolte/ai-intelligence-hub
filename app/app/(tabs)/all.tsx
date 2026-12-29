@@ -28,7 +28,7 @@ import {
   StaleFeedBanner,
 } from '@/components/StateBanner';
 
-type FilterCat = 'all' | Category;
+type FilterCat = 'all' | 'videos' | Category;
 type SortMode = 'latest' | 'top';
 type TimeWindow = '24h' | '7d' | '30d' | 'all';
 
@@ -68,7 +68,14 @@ export default function AllScreen() {
     const cutoffMs = maxHours !== null ? nowMs - maxHours * 3600000 : null;
 
     const matched = items.filter((item) => {
-      if (selectedCat !== 'all' && item.category !== selectedCat) return false;
+      if (selectedCat === 'videos') {
+        const isVideo =
+          item.source.toLowerCase().startsWith('youtube') ||
+          item.url.toLowerCase().includes('youtube.com/watch');
+        if (!isVideo) return false;
+      } else if (selectedCat !== 'all' && item.category !== selectedCat) {
+        return false;
+      }
       if (selectedSource !== 'all' && item.source !== selectedSource) return false;
       if (cutoffMs !== null) {
         const ts = Date.parse(item.published_at);
@@ -243,7 +250,7 @@ export default function AllScreen() {
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.tabs}
         >
-          {(['all', ...ALLOWED_CATEGORIES] as FilterCat[]).map((cat) => {
+          {(['all', 'videos', ...ALLOWED_CATEGORIES] as FilterCat[]).map((cat) => {
             const active = selectedCat === cat;
             return (
               <Pressable

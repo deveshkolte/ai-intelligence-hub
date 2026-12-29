@@ -27,6 +27,10 @@ export function ItemCard({ item }: { item: FeedItem }) {
   const mark = sourceMarkStyle(item.source);
   const preview = item.summary ?? item.snippet ?? null;
   const domain = extractDomain(item.url);
+  const isVideo =
+    item.source.toLowerCase().startsWith('youtube') ||
+    domain.includes('youtube.com') ||
+    domain === 'youtu.be';
   const hasAiSummary = Boolean(item.summary);
   const highSignal = item.ai_score !== null && item.ai_score >= 7;
 
@@ -83,6 +87,11 @@ export function ItemCard({ item }: { item: FeedItem }) {
         </Text>
         <Text style={styles.sep}>/</Text>
         <Text style={styles.time}>{formatRelativeTime(item.published_at)}</Text>
+        {isVideo ? (
+          <View style={styles.videoTag}>
+            <Text style={styles.videoTagText}>VIDEO</Text>
+          </View>
+        ) : null}
         {!isRead ? <View style={styles.unreadNode} /> : null}
       </View>
 
@@ -114,7 +123,15 @@ export function ItemCard({ item }: { item: FeedItem }) {
           {domain}
         </Text>
         <Text style={styles.linkBasis}>
-          {hasAiSummary ? 'AI SUMMARY' : preview ? 'SOURCE SNIPPET' : 'HEADLINE'}
+          {hasAiSummary
+            ? 'AI SUMMARY'
+            : isVideo && item.other_links.length > 0
+              ? `${item.other_links.length} SOURCES`
+              : preview
+                ? isVideo
+                  ? 'CHAPTERS'
+                  : 'SOURCE SNIPPET'
+                : 'HEADLINE'}
         </Text>
         {item.ai_score !== null ? (
           <View
@@ -299,6 +316,19 @@ const styles = StyleSheet.create({
     borderRadius: 3,
     backgroundColor: DS.fuchsia,
     marginLeft: 'auto',
+  },
+  videoTag: {
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: DS.fuchsia,
+    paddingHorizontal: 5,
+    paddingVertical: 1,
+    marginLeft: 2,
+  },
+  videoTagText: {
+    color: DS.fuchsia,
+    fontSize: 9,
+    fontWeight: '600',
+    letterSpacing: 0.7,
   },
   headline: {
     color: DS.ink,

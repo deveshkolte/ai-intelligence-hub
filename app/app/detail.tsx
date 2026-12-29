@@ -57,6 +57,10 @@ export default function DetailScreen() {
   const termLearned = item.term ? isTermLearned(item.term) : false;
   const parsedTerm = item.term ? parseTermCard(item.term) : null;
   const domain = extractDomain(item.url);
+  const isVideo =
+    item.source.toLowerCase().startsWith('youtube') ||
+    domain.includes('youtube.com') ||
+    domain === 'youtu.be';
   const mark = sourceMarkStyle(item.source);
   const provenance = item.summary
     ? item.summary.toLowerCase().includes('headline only')
@@ -123,7 +127,7 @@ export default function DetailScreen() {
         accessibilityRole="button"
       >
         <Text style={styles.primarySlabText}>
-          READ FULL ARTICLE ON {domain.toUpperCase()}
+          {isVideo ? 'WATCH VIDEO ON YOUTUBE' : `READ FULL ARTICLE ON ${domain.toUpperCase()}`}
         </Text>
         <Ionicons name="open-outline" size={16} color={DS.ink} />
       </Pressable>
@@ -213,7 +217,9 @@ export default function DetailScreen() {
 
       {item.snippet && item.snippet !== item.summary ? (
         <View style={styles.section}>
-          <Text style={styles.sectionLabel}>EXCERPT / {domain.toUpperCase()}</Text>
+          <Text style={styles.sectionLabel}>
+            {isVideo ? 'VIDEO NOTES & CHAPTERS' : `EXCERPT / ${domain.toUpperCase()}`}
+          </Text>
           <Text style={styles.mutedBody}>{item.snippet}</Text>
         </View>
       ) : null}
@@ -283,7 +289,9 @@ export default function DetailScreen() {
       {item.other_links.length > 0 ? (
         <View style={styles.section}>
           <Text style={styles.sectionLabel}>
-            RELATED LINKS ({item.other_links.length})
+            {isVideo
+              ? `SOURCES & SIDE KNOWLEDGE (${item.other_links.length})`
+              : `RELATED LINKS (${item.other_links.length})`}
           </Text>
           {item.other_links.map((link) => (
             <Pressable
