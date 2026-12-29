@@ -1024,6 +1024,77 @@ sources:
     skip_shorts: true
     enabled: true
 
+  # Reliable CDN-backed daily AI podcasts & deep roundups (never 503 like YouTube RSS; verified HTTP 200 Dec 20–28, 2026)
+  - id: pod-ai-daily-brief
+    name: The AI Daily Brief
+    type: rss
+    url: "https://anchor.fm/s/f7cac464/podcast/rss"
+    category: models
+    weight: 4
+    max_items: 5
+    max_age_days: 5
+    enabled: true
+
+  - id: zvi-ai-roundup
+    name: Zvi Mowshowitz (AI Roundup)
+    type: rss
+    url: "https://thezvi.substack.com/feed"
+    category: research
+    weight: 4
+    max_items: 4
+    max_age_days: 10
+    enabled: true
+
+  - id: pod-mlst
+    name: Machine Learning Street Talk
+    type: rss
+    url: "https://rss.art19.com/machine-learning-street-talk"
+    category: research
+    weight: 4
+    max_items: 4
+    max_age_days: 14
+    enabled: true
+
+  - id: pod-hard-fork
+    name: Hard Fork (NYT)
+    type: rss
+    url: "https://feeds.simplecast.com/l2i9YnTd"
+    category: business
+    weight: 3
+    max_items: 4
+    max_age_days: 14
+    enabled: true
+
+  - id: pod-dwarkesh
+    name: Dwarkesh Podcast
+    type: rss
+    url: "https://www.dwarkesh.com/feed"
+    category: people
+    weight: 4
+    max_items: 4
+    max_age_days: 21
+    enabled: true
+
+  - id: pod-no-priors
+    name: No Priors Podcast
+    type: rss
+    url: "https://feeds.megaphone.fm/nopriors"
+    category: people
+    weight: 3
+    max_items: 4
+    max_age_days: 14
+    enabled: true
+
+  - id: pod-lex-fridman
+    name: Lex Fridman Podcast
+    type: rss
+    url: "https://lexfridman.com/feed/podcast/"
+    category: people
+    weight: 3
+    max_items: 3
+    max_age_days: 21
+    enabled: true
+
   # Optional X (Twitter) collector via Altimis/Scweet (MIT, v5.9.0+).
   # Requires burner account auth_token in secret X_AUTH_TOKEN or X_COOKIES ("auth_token=...").
   # Skips cleanly when unset so the rest of the feed never fails.

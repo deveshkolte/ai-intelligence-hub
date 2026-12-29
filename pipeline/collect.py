@@ -102,6 +102,9 @@ def parse_timestamp(value: Any) -> str:
         return _now_iso()
 
 
+_YT_LAST_CALL_TS = [0.0]
+
+
 def _http_get(
     session: requests.Session,
     url: str,
@@ -111,10 +114,28 @@ def _http_get(
     backoff_sec: float,
     params: dict[str, Any] | None = None,
 ) -> requests.Response:
+    is_youtube = "youtube.com/feeds" in url
+    headers = None
+    if is_youtube:
+        headers = {
+            "User-Agent": (
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
+            ),
+            "Accept": "application/atom+xml,application/xml,text/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
+        }
+        max_retries = max(max_retries, 3)
+        backoff_sec = max(backoff_sec, 2.5)
     last_exc: Exception | None = None
     for attempt in range(max_retries + 1):
+        if is_youtube:
+            elapsed = time.monotonic() - _YT_LAST_CALL_TS[0]
+            if _YT_LAST_CALL_TS[0] > 0 and elapsed < 1.2:
+                time.sleep(1.2 - elapsed)
+            _YT_LAST_CALL_TS[0] = time.monotonic()
         try:
-            resp = session.get(url, params=params, timeout=timeout_sec)
+            resp = session.get(url, params=params, headers=headers, timeout=timeout_sec)
             resp.raise_for_status()
             return resp
         except requests.RequestException as exc:

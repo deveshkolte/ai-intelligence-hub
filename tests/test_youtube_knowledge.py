@@ -24,3 +24,15 @@ def test_extract_youtube_knowledge_keeps_chapters_and_primary_links_drops_promo(
     assert "https://www.anthropic.com/research/paper.pdf" in links
     assert "https://openai.com/index/gpt-6-3-astra/" in links
     assert all("patreon.com" not in u and "x.com" not in u for u in links)
+
+
+def test_youtube_clickbait_scores_capped_at_7():
+    from pipeline.summarize import _apply_validated_score
+
+    it = {
+        "title": "GPT-6.3 Beats Everything? Grok 4.8 TOMORROW!",
+        "source": "YouTube — Universe of AI",
+        "category": "models",
+    }
+    _apply_validated_score(it, (9.0, "models"), "snippet")
+    assert it["ai_score"] == 7.0

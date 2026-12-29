@@ -295,6 +295,9 @@ def _apply_validated_score(
     source_text = (item.get("source") or "").lower()
     if "releases" in source_text and _PATCH_OR_BUILD_TITLE_RE.search(title_text) and ai_score > 5.0:
         ai_score = 5.0
+    # Cap YouTube roundup/commentary titles at 7.0 so clickbait doesn't outrank primary papers/launches.
+    if source_text.startswith("youtube") and ai_score > 7.0:
+        ai_score = 7.0
     item["ai_score"], item["category"] = ai_score, cat
 
 
