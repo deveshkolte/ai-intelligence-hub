@@ -84,6 +84,12 @@ jobs:
           X_COOKIES: ${{ secrets.X_COOKIES }}
         run: python -m pipeline.run --state-dir data --output data/feed.json
 
+      - name: Validate feed.json against app Zod schema
+        if: steps.restore.outputs.skip != 'true'
+        run: |
+          npm ci --prefix app --omit=dev --ignore-scripts
+          node app/scripts/validate-feed.ts data/feed.json
+
       - name: Prepare Pages artifact
         if: steps.restore.outputs.skip != 'true'
         run: |

@@ -234,9 +234,15 @@ export function parseTermCard(raw: string): { term: string; definition: string }
   }
   const idx = cleaned.indexOf(':');
   if (idx < 2 || idx > 50) return null;
-  const term = cleaned.slice(0, idx).trim();
+  let term = cleaned.slice(0, idx).trim();
   const definition = cleaned.slice(idx + 1).trim();
   if (term.length < 2 || definition.length < 8) return null;
+  // Capitalize plain lowercase prose heads (e.g. "cryptanalysis") while keeping
+  // technical identifiers ("tts-1-hd", "vLLM", "llama.cpp") untouched.
+  const firstWord = term.split(/\s+/, 1)[0];
+  if (/^[a-z]{3,}$/.test(firstWord)) {
+    term = term[0].toUpperCase() + term.slice(1);
+  }
   return { term, definition };
 }
 

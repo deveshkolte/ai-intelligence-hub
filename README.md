@@ -2,7 +2,7 @@
 
 [![Update AI Intelligence Feed](https://github.com/deveshkolte/ai-intelligence-hub/actions/workflows/update-feed.yml/badge.svg)](https://github.com/deveshkolte/ai-intelligence-hub/actions/workflows/update-feed.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-71%20pytest%20%7C%206%20node-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-73%20pytest%20%7C%206%20node-brightgreen.svg)](tests/)
 [![Feed](https://img.shields.io/badge/feed.json-Schema%20v1-D304C7.svg)](https://deveshkolte.github.io/ai-intelligence-hub/feed.json)
 [![Release](https://img.shields.io/github/v/release/deveshkolte/ai-intelligence-hub?color=7638FB)](https://github.com/deveshkolte/ai-intelligence-hub/releases/tag/v0.1.0)
 
@@ -69,7 +69,7 @@ A free, zero-server **AI news aggregator, LLM triage pipeline, and Expo Android 
 - **Research & community:** arXiv (`cs.AI`, `cs.CL`, `cs.LG` with `3s` delay), Hugging Face Daily Papers & Trending Models, Hacker News (`min_points: 30`), Lobsters (`ai`, `ml`), Bluesky native RSS, LangChain Forum (keyword + exclusion filtered), Latent Space, The Decoder, 12 AI YouTube channels + 5 CDN-backed podcasts, and `follow-builders` X digest.
 - **Structured deprecation & outage alerts:** Header-aware HTML table parser for **Groq**, **OpenAI**, and **Anthropic** deprecation tables + **7 live status feeds** (OpenAI, Claude/Anthropic, OpenRouter, SpaceXAI/Grok, Fireworks AI, DeepSeek, GitHub). Alerts are locked strictly to official sources (zero random news pollution).
 - **Per-provider free-tier LLM budget:** Batch scores `5` items per request (`~16 reqs/run`). Tracks `groq` (`80/day`) and `openrouter` (`40/day`) separately in `state.json` — automatically switching to OpenRouter `liquid/lfm-3-1.7b:free` when Groq hits its cap.
-- **Security & reliability:** Untrusted article text prompt guard, strict JSON validation (`response_format: json_object` with HTTP 400 fallback), `http/https`-only URL enforcement, HTML stripped before export, SHA-pinned GitHub Actions, and automated test gates (**71 Python + 6 TypeScript unit tests**).
+- **Security & reliability:** Untrusted article text prompt guard, strict JSON validation (`response_format: json_object` with HTTP 400 fallback), `http/https`-only URL enforcement, HTML stripped before export, SHA-pinned GitHub Actions, and automated test gates (**73 Python + 6 TypeScript unit tests**).
 
 ### Android App (`app/`)
 - **Poster-editorial OLED dark UI:** High-contrast `#000000` canvas, `#FCFCFC` ink, flat `#D304C7` fuchsia / `#7638FB` violet / `#B588FE` lilac accents, square geometry, crisp `Ionicons`, haptics, skeleton loading.
@@ -91,7 +91,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 pip install --no-deps -e .
 
-pytest                             # 71 passing unit tests
+pytest                             # 73 passing unit tests
 python -m pipeline.run --dry-run   # fetch + dedupe + rank without LLM calls
 ```
 
@@ -163,7 +163,7 @@ Allowed categories: `models`, `research`, `agents`, `tools`, `open-source`, `bus
 
 ```text
 pipeline/     Python aggregation, deduplication, LLM scoring, export, and eval tool
-tests/        71 pytest unit tests covering parsing, dedupe, budgets, fallback, and schema
+tests/        73 pytest unit tests covering parsing, dedupe, budgets, fallback, and schema
 app/          Expo SDK 58 + TypeScript + Expo Router Android reader app
 docs/         Screenshots from the shipped v0.1.0 Android APK
 scripts/      Optional local MacBook runner for Altimis/Scweet

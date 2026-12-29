@@ -71,10 +71,18 @@ test('applyVoteToPrefs toggles and adjusts clamped weights', () => {
   assert.equal(cleared.sourceWeights['The Decoder'], 0);
 });
 
-test('parseTermCard strips Term prefix and rejects noise/malformed terms', () => {
+test('parseTermCard strips Term prefix, capitalizes prose heads, and rejects noise', () => {
   assert.deepEqual(
     parseTermCard('Term: KV cache: stores attention keys and values.'),
     { term: 'KV cache', definition: 'stores attention keys and values.' },
+  );
+  assert.deepEqual(
+    parseTermCard('cryptanalysis: the systematic study of cryptographic systems.'),
+    { term: 'Cryptanalysis', definition: 'the systematic study of cryptographic systems.' },
+  );
+  assert.deepEqual(
+    parseTermCard('tts-1-hd: OpenAI text-to-speech model slated for retirement.'),
+    { term: 'tts-1-hd', definition: 'OpenAI text-to-speech model slated for retirement.' },
   );
   assert.equal(parseTermCard('Hidden trigger without colon'), null);
   assert.equal(parseTermCard('keyword mining: extracting SEO search terms'), null);

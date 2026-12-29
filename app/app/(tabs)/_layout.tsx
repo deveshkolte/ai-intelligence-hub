@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs, useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFeed } from '@/lib/FeedContext';
 import { DS } from '@/lib/theme';
 import { UpdateBanner } from '@/components/UpdateBanner';
@@ -32,6 +33,7 @@ function HealthChromeButton() {
 }
 
 export default function TabLayout() {
+  const insets = useSafeAreaInsets();
   const { feed, bookmarks, readIds } = useFeed();
   const unreadAlerts = (feed?.items ?? []).filter(
     (item) => item.category === 'alerts' && !readIds.has(item.id),
@@ -61,9 +63,9 @@ export default function TabLayout() {
           backgroundColor: DS.canvas,
           borderTopWidth: StyleSheet.hairlineWidth,
           borderTopColor: DS.chrome,
-          height: 60,
+          height: 60 + insets.bottom,
           paddingTop: 6,
-          paddingBottom: 6,
+          paddingBottom: Math.max(6, insets.bottom),
         },
         tabBarActiveTintColor: DS.ink,
         tabBarInactiveTintColor: DS.mutedChrome,

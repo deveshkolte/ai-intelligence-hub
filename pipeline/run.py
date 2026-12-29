@@ -169,10 +169,16 @@ def _prune_stale_forum_noise(items: list[dict[str, Any]], sources: list[dict[str
             str(it.get("title") or ""), str(it.get("snippet") or "")
         ):
             continue
-        # Dedupe exact duplicate alert titles (e.g. 5x Fireworks Qwen4 Max outages).
+        # Dedupe exact duplicate alert titles (e.g. 5x Fireworks Qwen4 Max outages)
+        # and normalize stray spaces before commas from deprecation HTML tables.
         if it.get("category") == "alerts":
             import re as _re
-            norm_t = _re.sub(r"[^a-z0-9]+", " ", str(it.get("title") or "").lower()).strip()
+            clean_at = _re.sub(r"\s+,", ",", str(it.get("title") or ""))
+            it["title"] = clean_at
+            if it.get("snippet"):
+                it["snippet"] = _re.sub(r"\s+,", ",", str(it["snippet"]))
+                it["_snippet"] = it["snippet"]
+            norm_t = _re.sub(r"[^a-z0-9]+", " ", clean_at.lower()).strip()
             akey = (src_name.lower(), norm_t)
             if akey in seen_alert_keys:
                 continue

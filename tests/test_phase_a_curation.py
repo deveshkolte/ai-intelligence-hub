@@ -65,7 +65,10 @@ def test_sanitize_term_enforces_format_and_rejects_noise():
     assert sanitize_term("keyword mining: extracting high-value search terms for SEO") is None
     assert sanitize_term("anti-detect fingerprinting: techniques to avoid browser tracking.") is None
     assert sanitize_term("Term: system prompt: a pre-defined instruction guiding AI behavior.") == (
-        "system prompt: a pre-defined instruction guiding AI behavior."
+        "System prompt: a pre-defined instruction guiding AI behavior."
+    )
+    assert sanitize_term("tts-1-hd: OpenAI text-to-speech model slated for retirement.") == (
+        "tts-1-hd: OpenAI text-to-speech model slated for retirement."
     )
     assert sanitize_term("a: short") is None
     assert sanitize_term(None) is None

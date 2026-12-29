@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import random
 import re
 import time
 from dataclasses import dataclass, field
@@ -131,17 +132,27 @@ def _http_get(
     for attempt in range(max_retries + 1):
         if is_youtube:
             elapsed = time.monotonic() - _YT_LAST_CALL_TS[0]
-            if _YT_LAST_CALL_TS[0] > 0 and elapsed < 1.2:
-                time.sleep(1.2 - elapsed)
+            if _YT_LAST_CALL_TS[0] > 0 and elapsed < 1.8:
+                time.sleep(1.8 - elapsed + random.uniform(0.0, 0.5))
             _YT_LAST_CALL_TS[0] = time.monotonic()
         try:
             resp = session.get(url, params=params, headers=headers, timeout=timeout_sec)
             resp.raise_for_status()
             return resp
+        except requests.HTTPError as exc:
+            last_exc = exc
+            status = exc.response.status_code if exc.response is not None else 0
+            # Fail fast on permanent client errors instead of wasting retries.
+            if status in (400, 401, 403, 404, 410):
+                raise RuntimeError(f"GET failed with HTTP {status}: {url}") from exc
+            if attempt < max_retries:
+                jitter = random.uniform(0.0, 0.7) if is_youtube else 0.0
+                time.sleep(backoff_sec * (2**attempt) + jitter)
         except requests.RequestException as exc:
             last_exc = exc
             if attempt < max_retries:
-                time.sleep(backoff_sec * (2**attempt))
+                jitter = random.uniform(0.0, 0.7) if is_youtube else 0.0
+                time.sleep(backoff_sec * (2**attempt) + jitter)
     raise RuntimeError(f"GET failed after {max_retries + 1} attempts: {last_exc}")
 
 
@@ -628,7 +639,8 @@ def parse_deprecation_entries(raw_text: str) -> dict[str, dict[str, str]]:
             return
         if col_map["model"] >= len(cleaned):
             return
-        model = cleaned[col_map["model"]][:120].strip()
+        model = re.sub(r"\s+,", ",", cleaned[col_map["model"]][:120].strip())
+        model = re.sub(r"\s{2,}", " ", model)
         if not model or len(model) < 3 or model.lower() in {"model", "n/a", "—", "-"}:
             return
         # Guard against accidentally treating a bare date as a model name.
@@ -650,7 +662,7 @@ def parse_deprecation_entries(raw_text: str) -> dict[str, dict[str, str]]:
         if 0 <= col_map["replacement"] < len(cleaned):
             cand = cleaned[col_map["replacement"]].strip()
             if cand and cand not in {"—", "-", "N/A", "n/a"}:
-                replacement = cand[:120]
+                replacement = re.sub(r"\s+,", ",", cand[:120])
 
         status = ""
         if 0 <= col_map["status"] < len(cleaned):

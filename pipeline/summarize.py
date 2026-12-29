@@ -88,6 +88,9 @@ def sanitize_term(raw: str | None) -> str | None:
     def_part = def_part.strip()
     if not (2 <= len(term_part) <= 50) or len(def_part) < 8:
         return None
+    first_word = term_part.split(None, 1)[0]
+    if re.fullmatch(r"[a-z]{3,}", first_word):
+        term_part = term_part[0].upper() + term_part[1:]
     return f"{term_part}: {def_part}"[:120]
 
 

@@ -92,3 +92,66 @@ def test_distinct_deprecation_alerts_are_not_merged():
     assert len(items) == 2
     assert is_minor_status_incident("Some users unable to make purchases in the Claude iOS app")
     assert is_minor_status_incident("Scheduled site maintenance")
+
+
+def test_deprecation_model_normalizes_space_before_comma():
+    soon = (datetime.now(timezone.utc) + timedelta(days=12)).strftime("%b %d, %Y")
+    html = f"""
+    <table>
+      <tr><th>Shutdown date</th><th>Affected model</th><th>Status</th><th>Recommended replacement</th></tr>
+      <tr><td>{soon}</td><td>gpt-4.1-mini , gpt-4.1-mini-2025-04-14</td><td>Deprecated</td><td>gpt-6-luna , gpt-6-mini</td></tr>
+    </table>
+    """
+
+    class FakeResp:
+        text = html
+        def raise_for_status(self):
+            return None
+
+    class FakeSession:
+        def get(self, *args, **kwargs):
+            return FakeResp()
+
+    src = {
+        "id": "openai-deprecations",
+        "name": "OpenAI Deprecations",
+        "url": "https://platform.openai.com/docs/deprecations",
+        "weight": 5,
+    }
+    items, state = _collect_deprecation_page(
+        FakeSession(), src, {"timeout_sec": 5, "max_retries": 0, "backoff_sec": 0}, {}
+    )
+    assert len(items) == 1
+    assert " , " not in items[0].title
+    assert "gpt-4.1-mini, gpt-4.1-mini-2025-04-14" in items[0].title
+    entry = next(iter(state.values()))
+    assert entry["replacement"] == "gpt-6-luna, gpt-6-mini"
+
+
+def test_http_get_fails_fast_on_404():
+    import pytest
+    import requests
+    from pipeline.collect import _http_get
+
+    calls = 0
+
+    class Fake404Resp:
+        status_code = 404
+        def raise_for_status(self):
+            raise requests.HTTPError("404 Not Found", response=self)
+
+    class FakeSession:
+        def get(self, *args, **kwargs):
+            nonlocal calls
+            calls += 1
+            return Fake404Resp()
+
+    with pytest.raises(RuntimeError, match="HTTP 404"):
+        _http_get(
+            FakeSession(),
+            "https://example.com/missing.xml",
+            timeout_sec=5,
+            max_retries=3,
+            backoff_sec=0.0,
+        )
+    assert calls == 1

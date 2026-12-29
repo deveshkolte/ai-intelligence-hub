@@ -1,6 +1,6 @@
 {
   "name": "app",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
@@ -37,7 +37,8 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "test": "node --test lib/ranking.test.ts"
+    "test": "node --test lib/ranking.test.ts",
+    "validate-feed": "node scripts/validate-feed.ts"
   },
   "private": true
 }

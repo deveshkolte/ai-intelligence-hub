@@ -19,7 +19,7 @@ budget:
   max_requests: 120
   primary_max_requests: 80
   fallback_max_requests: 40
-  top_score_limit: 30
+  top_score_limit: 50
   score_batch_size: 5
   top_enrich_limit: 12
   youtube_enrich_limit: 3
