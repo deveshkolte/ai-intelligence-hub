@@ -10,6 +10,18 @@ A free, zero-server **AI news aggregator, LLM triage pipeline, and Expo Android 
 
 > **No server. No database. No login. No paid APIs.**
 
+## Screenshots (`v0.1.0` Android APK)
+
+| Today (7-Story Brief) | Discover (625 Stories) | Alerts (Official Shutdowns) | Library (Learned Terms) |
+|---|---|---|---|
+| [<img src="docs/screenshots/today.png" alt="AI Intelligence Hub Today screen showing poster header, 7-story daily brief, progress bar, and YouTube video card" width="210">](docs/screenshots/today.png) | [<img src="docs/screenshots/discover.png" alt="Discover screen with search, Latest/Top sort, freshness filters, and category tabs" width="210">](docs/screenshots/discover.png) | [<img src="docs/screenshots/alerts.png" alt="Alerts screen showing official OpenAI model deprecation dates and replacements" width="210">](docs/screenshots/alerts.png) | [<img src="docs/screenshots/library.png" alt="Library Terms tab showing learned AI concepts extracted from daily stories" width="210">](docs/screenshots/library.png) |
+
+## When to Use This Repo
+- You want a **\$0/month, zero-server** AI news aggregator (only **3** core Python deps — runs on GitHub Actions + Pages, no Docker/Postgres/Redis).
+- You need **strict free-tier LLM budget protection** (batch scoring 5 items/req, per-provider daily caps `Groq 80 + OpenRouter 40`, automatic fallback, noise score caps).
+- You want a **shipped Expo SDK 58 Android APK** backed by a static Schema v1 `feed.json`, offline cache, swipe gestures, and free `expo-updates` OTA updates.
+- You want **official API deprecation & outage tracking** (Groq, OpenAI, Anthropic tables + 7 live status feeds) separated from general AI news.
+
 ## Why This vs. Alternatives
 
 | Feature | AI Intelligence Hub | Heavy Multi-Platform Aggregators | Paid AI News Apps |
@@ -153,6 +165,7 @@ Allowed categories: `models`, `research`, `agents`, `tools`, `open-source`, `bus
 pipeline/     Python aggregation, deduplication, LLM scoring, export, and eval tool
 tests/        71 pytest unit tests covering parsing, dedupe, budgets, fallback, and schema
 app/          Expo SDK 58 + TypeScript + Expo Router Android reader app
+docs/         Screenshots from the shipped v0.1.0 Android APK
 scripts/      Optional local MacBook runner for Altimis/Scweet
 .github/      SHA-pinned Actions workflow (test -> data branch -> GitHub Pages)
 llms.txt      Machine-readable summary for LLM discovery
