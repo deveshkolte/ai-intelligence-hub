@@ -1043,7 +1043,8 @@ sources:
     weight: 4
     max_items: 4
     max_age_days: 10
-    enabled: true
+    # Disabled: Substack returns 403 Forbidden on GitHub Actions IPs.
+    enabled: false
 
   - id: pod-mlst
     name: Machine Learning Street Talk
@@ -1083,7 +1084,8 @@ sources:
     weight: 3
     max_items: 4
     max_age_days: 14
-    enabled: true
+    # Disabled: Megaphone RSS returned STALE (1278d old) on CI.
+    enabled: false
 
   - id: pod-lex-fridman
     name: Lex Fridman Podcast
