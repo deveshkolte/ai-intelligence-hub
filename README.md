@@ -4,6 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-71%20pytest%20%7C%206%20node-brightgreen.svg)](tests/)
 [![Feed](https://img.shields.io/badge/feed.json-Schema%20v1-D304C7.svg)](https://deveshkolte.github.io/ai-intelligence-hub/feed.json)
+[![Release](https://img.shields.io/github/v/release/deveshkolte/ai-intelligence-hub?color=7638FB)](https://github.com/deveshkolte/ai-intelligence-hub/releases/tag/v0.1.0)
 
 A free, zero-server **AI news aggregator, LLM triage pipeline, and Expo Android reader app**. Collects from **103 zero-auth sources** (official AI labs including OpenAI/DeepMind/Anthropic/Apple ML/Microsoft Research/BAIR/Epoch AI, daily tech news, GitHub Releases, arXiv, Hugging Face, Hacker News, Lobsters, Bluesky, 12 AI YouTube channels + 5 CDN-backed podcasts, 7 live AI status feeds, and structured deprecation tables), deduplicates across 4 layers, batch-scores under per-provider free-tier daily budgets (**Groq `80/day` + OpenRouter `40/day`**), and publishes a static Schema v1 `feed.json` on GitHub Pages.
 
@@ -95,6 +96,9 @@ cd app
 npm install
 npx expo start
 ```
+
+### Install Android APK (Latest Release)
+Download `ai-intelligence-hub-v0.1.0.apk` from [GitHub Releases (`v0.1.0`)](https://github.com/deveshkolte/ai-intelligence-hub/releases/tag/v0.1.0) (SHA-256 verified, zero API keys bundled).
 
 ### Build Standalone Android APK & Ship OTA Updates
 ```bash
