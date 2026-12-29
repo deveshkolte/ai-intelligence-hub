@@ -13,9 +13,11 @@ from .url_utils import canonicalize_url, is_safe_http_url, item_id_from_url
 
 _ARXIV_ID_RE = re.compile(r"\b(\d{4}\.\d{4,5})(?:v\d+)?\b")
 _VERSION_ONLY_RE = re.compile(
-    r"^(?:[vbr]\d+(?:\.\d+){0,3}(?:[-+][A-Za-z0-9.]+)?|\d+(?:\.\d+){1,3}(?:[-+][A-Za-z0-9.]+)?)$",
+    r"^(?:(?:(?:patch\s+)?release|foundry-sdk|bedrock-sdk|vertex-sdk|[a-z0-9._-]+==)\s*[-:]?\s*)?"
+    r"[vbr]?\d+(?:\.\d+){0,3}(?:[-+][A-Za-z0-9.]+)?$",
     re.IGNORECASE,
 )
+_PACKAGE_PIN_RE = re.compile(r"^[a-z0-9._-]+==\d+(?:\.\d+){0,3}(?:[-+][A-Za-z0-9.]+)?$", re.IGNORECASE)
 
 
 def extract_arxiv_id(url: str) -> str | None:
@@ -25,7 +27,9 @@ def extract_arxiv_id(url: str) -> str | None:
 
 def normalize_release_title(title: str, source: str) -> str:
     clean = title.strip()
-    if _VERSION_ONLY_RE.fullmatch(clean):
+    if clean.lower().startswith(source.lower()):
+        return clean
+    if _VERSION_ONLY_RE.fullmatch(clean) or _PACKAGE_PIN_RE.fullmatch(clean):
         return f"{source} {clean}"
     return clean
 
@@ -133,6 +137,7 @@ def dedupe_and_score(
     """Normalize URLs, merge duplicates across sources, and compute prefilter scores."""
     ref_now = now or datetime.now(timezone.utc)
     by_id: dict[str, dict[str, Any]] = {}
+    alert_key_to_id: dict[tuple[str, str], str] = {}
     arxiv_to_id: dict[str, str] = {}
     sources_seen: dict[str, set[str]] = {}
 
@@ -143,6 +148,13 @@ def dedupe_and_score(
         clean_title = normalize_release_title(raw.title, raw.source)
         arxiv_id = extract_arxiv_id(canonical)
         item_id = arxiv_to_id.get(arxiv_id) if arxiv_id else None
+
+        norm_alert_key: tuple[str, str] | None = None
+        if raw.category == "alerts":
+            norm_title = re.sub(r"[^a-z0-9]+", " ", clean_title.lower()).strip()
+            norm_alert_key = (raw.source.lower(), norm_title)
+            if item_id is None and norm_alert_key in alert_key_to_id:
+                item_id = alert_key_to_id[norm_alert_key]
 
         if item_id is None:
             candidate_id = item_id_from_url(canonical)
@@ -156,12 +168,18 @@ def dedupe_and_score(
             if item_id is None:
                 item_id = candidate_id
 
+        if norm_alert_key is not None:
+            alert_key_to_id[norm_alert_key] = item_id
+
         if arxiv_id:
             arxiv_to_id[arxiv_id] = item_id
         safe_other = [u for u in raw.other_links if is_safe_http_url(u)]
 
         if item_id not in by_id:
             sources_seen[item_id] = {raw.source}
+            deterministic_ai: float | None = None
+            if raw.category == "alerts":
+                deterministic_ai = 9.0 if "deprecat" in raw.source.lower() else 7.0
             by_id[item_id] = {
                 "id": item_id,
                 "title": clean_title,
@@ -171,7 +189,7 @@ def dedupe_and_score(
                 "category": raw.category,
                 "published_at": raw.published_at,
                 "score": 0,
-                "ai_score": None,
+                "ai_score": deterministic_ai,
                 "summary": None,
                 "why_it_matters": None,
                 "term": None,
@@ -290,7 +308,9 @@ def merge_with_cache(
                 ] or existing.get("other_links", [])
         else:
             retained[item_id] = item
-            new_for_llm.append(item)
+            # Official alerts get deterministic scores; never waste LLM budget on them.
+            if item.get("category") != "alerts":
+                new_for_llm.append(item)
 
     all_items = sort_items_ranked(list(retained.values()), now=ref_now)
     new_for_llm.sort(key=lambda x: (x["score"], x["published_at"]), reverse=True)

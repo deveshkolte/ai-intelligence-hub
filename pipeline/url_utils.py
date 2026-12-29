@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import html
 import re
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
@@ -82,8 +83,10 @@ def item_id_from_url(url: str) -> str:
 
 
 def strip_html(text: str | None) -> str:
-    """Remove HTML tags and collapse whitespace into plain text."""
+    """Remove HTML tags, decode entities (even double-encoded), and collapse whitespace."""
     if not text:
         return ""
-    cleaned = _HTML_TAG_RE.sub(" ", text)
+    unescaped = html.unescape(str(text))
+    cleaned = _HTML_TAG_RE.sub(" ", unescaped)
+    cleaned = html.unescape(cleaned).replace("\xa0", " ")
     return _WS_RE.sub(" ", cleaned).strip()

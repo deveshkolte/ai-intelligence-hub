@@ -175,12 +175,12 @@ def is_minor_status_incident(title: str, snippet: str = "") -> bool:
 
 _YT_URL_RE = re.compile(r"https?://[^\s<>\"')\]\[]+", re.IGNORECASE)
 _YT_PROMO_LINE_RE = re.compile(
-    r"(?:patreon|sponsorship|brand inquiries|business inquiries|follow me|subscribe to|"
-    r"free pdf|free playbook|free guide|free credits|try leading|launch your own|"
-    r"download\s+.+\s+for free|try cloudroom|join the\s+|ai advantage club|"
-    r"join my|my links|my skills|connect with me|instagram:|linkedin:|twitter:|tiktok:|"
-    r"newsletter:|affiliate|discount code|use code|coupon|merch|buy me a coffee|"
-    r"waitlist|^[_=\-━─]{4,})",
+    r"(?:patreon|sponsored by|brought to you by|sponsorship|brand inquiries|business inquiries|"
+    r"follow me|subscribe to|free pdf|free playbook|free guide|free credits|try leading|"
+    r"launch your own|download\s+.+\s+for free|try cloudroom|^cloudroom\s*:|join the\s+|"
+    r"ai advantage club|join my|my links|my skills|connect with me|instagram:|linkedin:|"
+    r"twitter:|tiktok:|newsletter:|affiliate|discount code|use code|coupon|merch|"
+    r"buy me a coffee|waitlist|^[_=\-━─]{4,})",
     re.IGNORECASE,
 )
 _YT_PROMO_HOST_RE = re.compile(
@@ -231,6 +231,44 @@ def extract_youtube_knowledge(raw_desc: str) -> tuple[str, list[str]]:
     return snippet, links
 
 
+_WP_FOOTER_RE = re.compile(r"\s*The post\s+.+?\s+appeared first on\s+.+?(?:\.)?\s*$", re.IGNORECASE)
+_TCO_URL_RE = re.compile(r"\s*https?://t\.co/[A-Za-z0-9]+\s*", re.IGNORECASE)
+_BILINGUAL_EN_PAREN_RE = re.compile(r"[（(]\s*([A-Za-z0-9][^）)]{4,140})\s*[）)]")
+
+
+def clean_bilingual_status(text: str) -> str:
+    """For bilingual status feeds (e.g. DeepSeek CJK + English parens), extract the English phrase."""
+    if not text:
+        return ""
+    if not is_mostly_english(text):
+        match = _BILINGUAL_EN_PAREN_RE.search(text)
+        if match:
+            return match.group(1).strip()
+    return text.strip()
+
+
+def clean_rss_boilerplate(snippet: str, source: str = "") -> str:
+    """Strip useless boilerplate snippets (Lobsters 'Comments', WP footers, bare category tags)."""
+    s = (snippet or "").strip()
+    if not s:
+        return ""
+    s = _WP_FOOTER_RE.sub("", s).strip()
+    sl = s.lower()
+    src_l = (source or "").lower()
+    if sl in {"comments", "comment", "read more", "continue reading"}:
+        return ""
+    if "lobsters" in src_l and sl.startswith("comments"):
+        return ""
+    if "google research" in src_l and len(s) < 40 and "." not in s and ":" not in s:
+        return ""
+    return s
+
+
+def clean_follow_builders_text(raw: str) -> str:
+    """Strip trailing/inline t.co links and whitespace from follow-builders X previews."""
+    if not raw:
+        return ""
+    return _TCO_URL_RE.sub(" ", raw).strip()
 def _extract_yt_raw_summary(entry: Any) -> str:
     summary = entry.get("summary") or entry.get("description") or ""
     if summary:
@@ -275,8 +313,14 @@ def _collect_rss(
         if is_youtube:
             snippet, other_links = extract_youtube_knowledge(_extract_yt_raw_summary(entry))
         else:
-            snippet = strip_html(entry.get("summary") or entry.get("description") or "")[:500]
+            snippet = clean_rss_boilerplate(
+                strip_html(entry.get("summary") or entry.get("description") or "")[:500],
+                src["name"],
+            )
         title = strip_html(entry.get("title", ""))
+        if is_status_feed:
+            title = clean_bilingual_status(title)
+            snippet = clean_bilingual_status(snippet)
         # Bluesky native RSS omits <title>; derive a clean headline from summary text.
         if not title and snippet:
             head = snippet[:110]
@@ -364,6 +408,7 @@ def _collect_hf_trending_models(
     http_cfg: dict[str, Any],
 ) -> list[RawItem]:
     limit = int(src.get("max_items", 10))
+    min_likes = int(src.get("min_likes", 0))
     resp = _http_get(
         session,
         src["url"],
@@ -379,20 +424,25 @@ def _collect_hf_trending_models(
         if not model_id:
             continue
         url = f"https://huggingface.co/{model_id}"
-        downloads = row.get("downloads", 0)
-        likes = row.get("likes", 0)
+        downloads = int(row.get("downloads") or 0)
+        likes = int(row.get("likes") or 0)
+        if min_likes > 0 and likes < min_likes:
+            continue
         pipeline_tag = row.get("pipeline_tag") or "model"
         ts = parse_timestamp(row.get("lastModified") or row.get("createdAt"))
+        stats = f"{likes:,} likes"
+        if downloads > 0:
+            stats += f" · {downloads:,} downloads"
         items.append(
             RawItem(
-                title=f"Trending model: {model_id}",
+                title=f"Trending open-weight model: {model_id}",
                 url=url,
                 source=src["name"],
                 source_id=src["id"],
                 category=src["category"],
                 weight=int(src.get("weight", 3)),
                 published_at=ts,
-                snippet=f"Task: {pipeline_tag}. Likes: {likes}, downloads: {downloads}.",
+                snippet=f"Open-weight {pipeline_tag} model trending on Hugging Face ({stats}).",
             )
         )
     return items
@@ -857,16 +907,17 @@ def _collect_follow_builders_x(
                 pass
             seen_post_ids.add(tid)
             url = f"https://x.com/{handle}/status/{tid}"
-            raw_text = strip_html(str(tw.get("text") or "")).strip()
-            if raw_text and not is_mostly_english(raw_text):
+            raw_text = clean_follow_builders_text(strip_html(str(tw.get("text") or "")))
+            if not raw_text or len(raw_text) < 24:
                 continue
-            if raw_text:
-                headline = raw_text[:110] + ("…" if len(raw_text) > 110 else "")
-                title = f"@{handle}: {headline}"
-                snippet = raw_text[:500]
-            else:
-                title = f"X post by {display_name} (@{handle})"
-                snippet = f"View original post by @{handle} on x.com."
+            if not is_mostly_english(raw_text):
+                continue
+            fb_keywords = [str(k).lower() for k in (src.get("keywords") or [])]
+            if fb_keywords and not any(k in raw_text.lower() for k in fb_keywords):
+                continue
+            headline = raw_text[:110] + ("…" if len(raw_text) > 110 else "")
+            title = f"@{handle}: {headline}"
+            snippet = raw_text[:500]
             items.append(
                 RawItem(
                     title=title,

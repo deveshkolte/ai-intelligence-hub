@@ -171,6 +171,7 @@ sources:
     category: open-source
     weight: 3
     max_items: 10
+    min_likes: 50
     enabled: true
 
   - id: arxiv-ai
@@ -382,6 +383,7 @@ sources:
     url: "https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-x.json"
     category: people
     weight: 3
+    keywords: ["ai", "llm", "gpt", "claude", "gemini", "model", "agent", "openai", "anthropic", "meta", "google", "deepseek", "qwen", "mistral", "benchmark", "eval", "inference", "training", "weights", "coding", "cursor", "mcp", "rag", "api", "prompt", "paper", "research", "open source", "open-source", "gpu", "cuda", "vllm"]
     max_items: 20
     max_age_hours: 48
     max_age_days: 2

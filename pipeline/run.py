@@ -11,6 +11,9 @@ from typing import Any
 import yaml
 
 from .collect import (
+    clean_bilingual_status,
+    clean_follow_builders_text,
+    clean_rss_boilerplate,
     collect_all,
     extract_youtube_knowledge,
     is_minor_status_incident,
@@ -21,6 +24,7 @@ from .collect import (
 from .export import export_feed, write_json_atomic
 from .process import dedupe_and_score, merge_with_cache, normalize_release_title, select_diverse_candidates, sort_items_ranked
 from .summarize import PROMPT_VERSION, sanitize_term, score_and_enrich
+from .url_utils import strip_html
 
 DEPRECATION_PARSER_VERSION = 2
 
@@ -94,20 +98,35 @@ def _load_daily_budget(state: dict[str, Any], today_utc: str) -> tuple[int, dict
 
 
 def _prune_stale_forum_noise(items: list[dict[str, Any]], sources: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Apply current source keywords, exclude_keywords, alert noise filter, and future-date clamp."""
+    """Apply enabled-source, entity, boilerplate, keyword, alert-dedupe, and YT hygiene to cache."""
     rules_by_name: dict[str, tuple[list[str], list[str]]] = {}
     weights_by_name: dict[str, int] = {}
+    enabled_names: set[str] = set()
     for src in sources:
-        weights_by_name[src.get("name", "")] = int(src.get("weight", 3))
+        sname = src.get("name", "")
+        if src.get("enabled", True):
+            enabled_names.add(sname)
+        weights_by_name[sname] = int(src.get("weight", 3))
         kw = [str(k).lower() for k in (src.get("keywords") or [])]
         ex = [str(k).lower() for k in (src.get("exclude_keywords") or [])]
-        if (kw or ex) and "forum" in src.get("name", "").lower():
-            rules_by_name[src.get("name", "")] = (kw, ex)
+        if kw or ex:
+            rules_by_name[sname] = (kw, ex)
 
     now_dt = datetime.now(timezone.utc)
     now_iso = now_dt.isoformat().replace("+00:00", "Z")
+    seen_alert_keys: set[tuple[str, str]] = set()
     kept: list[dict[str, Any]] = []
     for it in items:
+        src_name = str(it.get("source") or "")
+        # Drop ghost items from sources that are currently disabled in sources.yaml.
+        if enabled_names and src_name not in enabled_names:
+            continue
+        # Decode lingering HTML entities across title and snippet.
+        if it.get("title"):
+            it["title"] = strip_html(str(it["title"]))
+        if it.get("snippet") and not src_name.lower().startswith("youtube"):
+            it["snippet"] = clean_rss_boilerplate(strip_html(str(it["snippet"])), src_name) or None
+            it["_snippet"] = it["snippet"] or ""
         # Clamp legacy future-dated cached items (e.g. AllenAI 2026-12-31).
         pub = str(it.get("published_at") or "")
         if pub:
@@ -119,10 +138,26 @@ def _prune_stale_forum_noise(items: list[dict[str, Any]], sources: list[dict[str
                     it["published_at"] = now_iso
             except ValueError:
                 pass
-        # Drop cached non-English CJK items (e.g. from bilingual ai_news_radar).
+        # Clean bilingual status items (e.g. DeepSeek Chinese + English parens).
+        if src_name in _OFFICIAL_ALERT_SOURCES:
+            it["title"] = clean_bilingual_status(str(it.get("title") or ""))
+            if it.get("snippet"):
+                it["snippet"] = clean_bilingual_status(str(it["snippet"]))
+        # Drop cached legacy pre-?aih_dep= deprecation rows so they don't duplicate.
+        if "deprecat" in src_name.lower() and "aih_dep=" not in str(it.get("url") or ""):
+            continue
+        # Clean Follow Builders (X Links) cached t.co URLs and drop off-topic/short memes.
+        if src_name == "Follow Builders (X Links)":
+            cleaned_t = clean_follow_builders_text(str(it.get("title") or ""))
+            cleaned_s = clean_follow_builders_text(str(it.get("snippet") or ""))
+            body_no_handle = cleaned_t.split(":", 1)[1].strip() if ":" in cleaned_t else cleaned_t
+            if len(body_no_handle) < 24:
+                continue
+            it["title"] = cleaned_t
+            it["snippet"] = cleaned_s or None
+        # Drop cached non-English CJK items (after DeepSeek English extraction above).
         if not is_mostly_english(f"{it.get('title', '')} {it.get('snippet', '')}"):
             continue
-        src_name = str(it.get("source") or "")
         # Refresh source_weight from current pyramid config.
         if src_name in weights_by_name:
             it["source_weight"] = weights_by_name[src_name]
@@ -134,6 +169,15 @@ def _prune_stale_forum_noise(items: list[dict[str, Any]], sources: list[dict[str
             str(it.get("title") or ""), str(it.get("snippet") or "")
         ):
             continue
+        # Dedupe exact duplicate alert titles (e.g. 5x Fireworks Qwen4 Max outages).
+        if it.get("category") == "alerts":
+            import re as _re
+            norm_t = _re.sub(r"[^a-z0-9]+", " ", str(it.get("title") or "").lower()).strip()
+            akey = (src_name.lower(), norm_t)
+            if akey in seen_alert_keys:
+                continue
+            seen_alert_keys.add(akey)
+            it["ai_score"] = 9.0 if "deprecat" in src_name.lower() else 7.0
         # Sanitize legacy malformed/non-AI terms so Daily Concept quiz stays clean.
         it["term"] = sanitize_term(it.get("term"))
         # Retro-cap cached YouTube clickbait scores at 7.0 and strip legacy promo links/text.
@@ -147,11 +191,11 @@ def _prune_stale_forum_noise(items: list[dict[str, Any]], sources: list[dict[str
                 cleaned_sn, _ = extract_youtube_knowledge(raw_sn.replace(" | ", "\n"))
                 it["snippet"] = cleaned_sn or raw_sn
                 it["_snippet"] = it["snippet"]
-        # Prefix legacy bare build tags like "b13734" in cached items.
+        # Prefix legacy bare build tags like "b13734" or "foundry-sdk-v1.2.3" in cached items.
         if it.get("title") and src_name:
             it["title"] = normalize_release_title(str(it["title"]), src_name)
         rules = rules_by_name.get(src_name)
-        if rules:
+        if rules and ("forum" in src_name.lower() or src_name == "Follow Builders (X Links)"):
             kw, ex = rules
             hay = f"{it.get('title', '')} {it.get('snippet', '')}".lower()
             if ex and any(bad in hay for bad in ex):

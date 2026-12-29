@@ -72,7 +72,8 @@ def test_prune_stale_forum_noise():
             "name": "OpenAI Developer Forum",
             "keywords": ["breaking", "deprecation", "api"],
             "exclude_keywords": ["request for free", "mfa lockout"],
-        }
+        },
+        {"name": "OpenAI News", "enabled": True},
     ]
     items = [
         {"source": "OpenAI Developer Forum", "title": "Request for Free access", "snippet": "api", "published_at": "2026-12-27T01:00:00Z"},
